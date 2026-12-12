@@ -1,49 +1,51 @@
 # OFELTA — Personas
 
-Cuatro personas derivan cada decisión de diseño. La primera viene de una **simulación rol-play** ejecutada en la conversación de diseño (subagente `bodeguero-persona`): es una interpretación informada por el contexto real del fundador (familia bodeguera, trabajo ambulante), **no** una entrevista con un bodeguero real. Está marcada como tal en cada ficha. Validarla con personas reales es tarea de HANDOFF.
+> Historical design record. For current behavior, see the [documentation map](../docs/README.md).
+
+Four personas drive every design decision. The first comes from a **role-play simulation** run during the design conversation (subagent `bodeguero-persona`). It’s an interpretation informed by the founder’s real-life background (family of shopkeepers, work as a street vendor), **not** an interview with an actual shopkeeper. It’s labeled as such on every persona card. Validating it with real people is a HANDOFF task.
 
 ---
 
-## P1 · Miguel Ángel Quispe Torres, 54 — el bodeguero *(de la simulación)*
+## P1 · Miguel Ángel Quispe Torres, 54 — the shopkeeper *(from the simulation)*
 
-- **Contexto:** Bodega Quispe, esquina en San Juan de Lurigancho, 18 años. Antes ambulante en mercados: sabe lo que cuesta comprar de a pocos y lo que duele madrugar al mayorista. La bodega sostiene a la familia.
-- **Dispositivo:** Samsung Galaxy A14. Huella lateral que **falla por manos resecas** de cargar cajas (en la simulación falló 2 veces seguidas y lo salvó el patrón). Datos móviles limitados; WiFi de la bodega. Lentes para leer de cerca; letras chicas lo cansan.
-- **Cuentas:** Yape lo maneja a diario (cobra con QR/parlante). Su correo Google lo creó su hijo Diego: **no recuerda la contraseña** y vive con la sesión abierta. Desconfía de links porque conoce las estafas de capturas falsas de Yape.
-- **Miedos (en su voz):** *“¿Dónde queda mi plata exactamente? ¿La agarra el campeón? ¿Y si pierdo el celular?”* Si algo demora con clientes en cola, abandona.
-- **Pantalla suya crítica:** B-01/B-02 (registrarme y ver el precio). En la simulación abandonó el flujo con Google en menos de un minuto y completó el de huella con ayuda del patrón.
-- **Qué exige del diseño:** cero contraseñas que recordar, huella **o patrón** sin callejones, montos en soles gigantes, y la fecha de devolución siempre a la vista.
+- **Background:** Has run Bodega Quispe, a corner store in San Juan de Lurigancho, for 18 years. Formerly a street vendor at local markets, he knows the cost of buying in small quantities and the pain of getting up early to go to the wholesaler. The store supports his family.
+- **Device:** Samsung Galaxy A14. The side-mounted fingerprint reader **fails because carrying boxes dries out his hands** (in the simulation, it failed twice in a row, and his unlock pattern saved him). Limited mobile data; store WiFi. Wears reading glasses; small print tires his eyes.
+- **Accounts:** Uses Yape daily (accepts payments via QR code/speaker). His son Diego set up his Google email account: he **doesn’t remember the password** and stays signed in. He distrusts links because he knows about scams involving fake Yape screenshots.
+- **Fears (in his own words):** *“Where exactly does my money go? Does the champion get it? What if I lose my phone?”* If anything takes too long while customers are waiting in line, he gives up.
+- **Critical screens:** B-01/B-02 (Sign up and View price). In the simulation, he abandoned the Google sign-up flow in under a minute and completed the fingerprint flow using his unlock pattern as a fallback.
+- **Design requirements:** No passwords to remember, fingerprint **or pattern** with no dead ends, amounts in soles in extra-large type, and the refund date always visible.
 
-## P2 · Rosa Quispe, 51 — la esposa que abre la tienda
+## P2 · Rosa Quispe, 51 — the wife who opens the store
 
-- **Contexto:** atiende la bodega las mañanas mientras Miguel compra mercadería. Lleva la caja y el fiado en un cuaderno. Es quien firma menos pantallas y quien más rápido detecta un precio raro.
-- **Dispositivo:** el mismo Android familiar en turnos + su propio celular básico con Yape. Menos paciente con menús que Miguel; más directa: si no entiende en 5 segundos, deja el teléfono y atiende.
-- **Miedos:** que le cobren dos veces, que el pedido “se pierda” sin papel que lo pruebe. Valora el comprobante simple (el check grande + la frase de estado) más que cualquier explicación.
-- **Pantalla suya crítica:** B-04 (plaza guardada) y B-05 (mis pedidos): necesita ver en una frase *cuánto puso, cuándo cierra y qué día le devuelven si no se junta*.
-- **Qué exige del diseño:** estados en palabras de cuaderno (“guardada”, “te devuelven el viernes”), sin chips ambiguos ni grises técnicos.
+- **Background:** Runs the store in the mornings while Miguel buys stock. Tracks cash and customer tabs in a notebook. She signs off on the fewest screens and is the quickest to spot an odd price.
+- **Device:** Takes turns using the same family Android phone and has a basic phone of her own with Yape. Less patient with menus than Miguel and more direct: if she doesn’t understand something in 5 seconds, she puts down the phone and serves customers.
+- **Fears:** Being charged twice or having an order “go missing” with no paper record to prove it existed. She values a simple confirmation (a large checkmark + a status message) more than any explanation.
+- **Critical screens:** B-04 (Spot reserved) and B-05 (My orders). She needs one sentence telling her *how much she put in, when the order closes, and what day she’ll get her money back if the group falls short*.
+- **Design requirements:** Status messages in the plain language she’d use in her notebook (“Reserved,” “You’ll get your money back on Friday”), with no ambiguous chips or technical shades of gray.
 
-## P3 · El campeón de la asociación, 47 — el que recluta
+## P3 · The association champion, 47 — the recruiter
 
-- **Contexto:** bodeguero mayor del mercado/zona, lleva la lista de puestos y organiza el pedido grupal en persona (grupo de WhatsApp, avisos en papel en el mercado). Es el canal de onboarding: OFELTA llega a las bodegas por su link, no por una tienda de apps.
-- **Dispositivo:** Android con datos, WhatsApp todo el día, laptop vieja para descargar reportes los domingos.
-- **Miedos:** que el proyecto lo haga quedar mal si la plata se pierde o el reembolso se demora. Su reputación es su capital.
-- **Pantalla suya crítica:** P-07 (invitar bodegas) y P-04 (cerrar el pedido con checklist). Necesita ver, sin pedirle a nadie, cuántas bodegas van y cuánto se juntó.
-- **Qué exige del diseño:** link/QR para repartir sin explicar tecnología; una vista de “faltan N” que pueda leer en voz alta en la asamblea.
+- **Background:** A senior shopkeeper in the market/area who keeps the list of stalls and organizes the group order in person (WhatsApp group, paper notices at the market). He’s the onboarding channel: OFELTA reaches stores through his link, not through an app store.
+- **Device:** Android phone with mobile data, WhatsApp all day, old laptop for downloading reports on Sundays.
+- **Fears:** The project will make him look bad if money goes missing or refunds are delayed. His reputation is his capital.
+- **Critical screens:** P-07 (Invite stores) and P-04 (Close order with checklist). He needs to see how many stores have joined and how much money has been collected without having to ask anyone.
+- **Design requirements:** A link/QR code he can share without explaining the technology; a “Still need N” view he can read aloud at the association meeting.
 
-## P4 · La distribuidora (área comercial), 38 — la que pone el precio
+## P4 · The distributor’s sales representative, 38 — the price setter
 
-- **Contexto:** coordina rutas de reparto a bodegas de una zona. Hoy vende de a pocos, con fiado informal e incobrable ocasional. Le interesa volumen juntado + pago adelantado garantizado.
-- **Dispositivo:** laptop con ERP + celular. Usuario experto: tablas densas y exportación le son naturales.
-- **Miedos:** que el “pedido juntado” no se pague completo o llegue con reclamos sin registro de quién confirmó qué.
-- **Pantalla suya crítica:** P-02/P-04 (publicar tramos y ejecutar el cierre) y P-06 (reportes para contabilidad).
-- **Qué exige del diseño:** tramos publicados inalterables una vez abierto el pedido, checklist de cierre legible por cualquiera de su equipo, y trazabilidad por bodega (quién puso cuánto) sin depender de capturas de chat.
+- **Background:** Coordinates delivery routes to stores in a given area. Currently sells in small quantities, extends informal credit, and occasionally has to write off bad debts. She’s interested in pooled volume + guaranteed payment up front.
+- **Device:** Laptop with ERP software + mobile phone. A power user comfortable with dense tables and data exports.
+- **Fears:** The “pooled order” won’t be paid in full, or complaints will come in with no record of who confirmed what.
+- **Critical screens:** P-02/P-04 (Publish pricing tiers and Close order) and P-06 (Accounting reports).
+- **Design requirements:** Published pricing tiers can’t be changed once the order opens, anyone on her team can follow the closing checklist, and contributions can be traced by store (who put in how much) without relying on chat screenshots.
 
 ---
 
-## Mapa persona → pantalla crítica → criterio de aceptación
+## Persona → critical screen → acceptance criteria map
 
-| Persona | Pantalla crítica | Aceptación verificable |
+| Persona | Critical screen | Verifiable acceptance criteria |
 |---|---|---|
-| Miguel (P1) | B-01 registrarse · B-02 precio | Registro ≤3 min con ayuda la primera vez; huella **o patrón** sin callejón sin salida; precio en soles ≥48 px |
-| Rosa (P2) | B-04 guardada · B-05 mis pedidos | Una frase responde cuánto/cuándo/devolución sin tocar nada más |
-| Campeón (P3) | P-07 invitar · P-04 cerrar | Link/QR generado en ≤1 min; “faltan N” visible sin abrir un detalle |
-| Distribuidora (P4) | P-02 tramos · P-06 reportes | Tramos publicados cerrados a edición tras abrir; CSV exportable con montos por bodega |
+| Miguel (P1) | B-01 Sign up · B-02 Price | Sign-up in ≤3 min with help the first time; fingerprint **or pattern** with no dead ends; price in soles ≥48 px |
+| Rosa (P2) | B-04 Spot reserved · B-05 My orders | One sentence covers the amount, closing time, and refund date without another tap |
+| Champion (P3) | P-07 Invite · P-04 Close | Link/QR code generated in ≤1 min; “Still need N” visible without opening a detail view |
+| Distributor (P4) | P-02 Pricing tiers · P-06 Reports | Published tiers locked against edits once the order opens; exportable CSV with amounts by store |

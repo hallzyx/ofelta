@@ -1,4 +1,6 @@
-# ofelta JS
+# Generated Ofelta JS client
+
+> This generated package targets the [original contract](../../../../docs/LEGACY.md). It is not the checkout path for the [current marketplace](../../../README.md) or a regenerated V2 client.
 
 JS library for interacting with [Soroban](https://soroban.stellar.org/) smart contract `ofelta` via Soroban RPC.
 

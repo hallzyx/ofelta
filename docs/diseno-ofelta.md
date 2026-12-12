@@ -1,263 +1,265 @@
-# OFELTA — Sistema de diseño
+# OFELTA — Design System
 
-**Producto:** compras agrupadas para bodegueros peruanos. Varias bodegas se juntan a un pedido mayorista; el precio baja por tramos según cuántas entran (S/52 → S/46 → S/41 por caja); si no se alcanza el umbral mínimo, todo se devuelve automáticamente.
+> Historical design record. For current behavior, see the [documentation map](README.md).
 
-**Audiencia de diseño (no negociable):** bodeguero de 40–60 años, manos ocupadas, lee español bien pero necesita letra grande, usa Yape a diario, desconfía de lo desconocido. Cadena de riesgo que el diseño existe para romper:
+**Product:** Group purchasing for Peruvian neighborhood shopkeepers. Several shops join a wholesale order; the price drops in tiers as more shops join (S/52 → S/46 → S/41 per case). If the minimum threshold isn’t met, everyone is automatically refunded.
 
-> **miedo → desconfianza → abandono**
+**Design audience (nonnegotiable):** Shopkeepers aged 40–60 who have their hands full, read Spanish well but need large type, use Yape daily, and distrust the unfamiliar. The design exists to break this chain of risk:
 
-Por eso en la superficie del bodeguero **nunca** aparecen: *wallet, seed, hash, blockchain, token, claim, staking, USDC, XLM*. Todo es **soles, pedido, plaza y precio**. La tecnología va por detrás (cuenta con huella, registro compartido, conversión automática); la interfaz habla el idioma del mercado mayorista.
+> **fear → distrust → abandonment**
 
-Este documento es el sistema de diseño. No incluye pantallas implementadas ni contratos: es la base sobre la que el agente principal construye después. Archivos: `frontend/public/logo-ofelta.svg`, `frontend/public/logo-ofelta-icon.svg`, `frontend/src/styles/tokens.css`.
+That’s why these terms **never** appear in the shopkeeper interface: *wallet, seed, hash, blockchain, token, claim, staking, USDC, XLM*. Everything is about **soles, orders, spots, and prices**. The technology stays behind the scenes (fingerprint-based account, shared ledger, automatic conversion); the interface speaks the language of the wholesale market.
+
+This document is the design system. It includes no implemented screens or contracts: it’s the foundation the main agent will build on later. Files: `frontend/public/logo-ofelta.svg`, `frontend/public/logo-ofelta-icon.svg`, `frontend/src/styles/tokens.css`.
 
 ---
 
-## 1. Concepto de marca
+## 1. Brand Concept
 
-### El nombre: OFELTA
+### The Name: OFELTA
 
-Juego de palabras con dos capas:
+A two-layer play on words:
 
-1. **OFERTA** — lo que el bodeguero reconoce al instante: una oferta de precio mayorista.
-2. **Δ (delta) = baja** — la “delta” es el símbolo de cambio; en OFELTA la letra distinta (la **L** de la sílaba final y la **A triangular** del wordmark) marca ese cambio: el precio **baja**.
+1. **OFERTA** — Spanish for what shopkeepers instantly recognize: a wholesale price offer.
+2. **Δ (delta) = drop** — delta symbolizes change. In OFELTA, the distinctive lettering (the **L** in the final syllable and the wordmark’s **triangular A**) signals that change: the price **drops**.
 
-Lectura interna de la marca: *OFERTA + Δ de baja*. El nombre se pronuncia como se lee en el mercado (“ofelta” suena a oferta dicha en voz alta en un puesto), y el logotipo remata el chiste visual sin necesidad de explicar nada.
+Internal brand shorthand: *OFERTA + Δ for a price drop*. The name is pronounced as written in the marketplace (“ofelta” sounds like *oferta* called out at a stall), and the logo completes the visual pun without explanation.
 
-### El isotipo: precio que baja juntándose
+### The Brand Mark: Prices Drop When Shops Join Forces
 
-Tres bloques-escalón descienden de izquierda a derecha dentro de un azulejo verde toldo, atravesados por una flecha naranja en diagonal descendente.
+Three step-shaped blocks descend from left to right inside an awning-green tile, crossed by a diagonal orange arrow pointing down.
 
-- **Los escalones** son, a la vez: una escalera de precios (cada tramo es más bajo), cajas apiladas de mercadería, y el toldo de un puesto de mercado reducido a geometría pura.
-- **La flecha** declara el resultado: el precio baja.
-- **La lectura sin texto:** alguien que nunca leyó “OFELTA” entiende en un vistazo “esto baja de precio” — el único mensaje que la marca necesita decir a 2 metros en un mostrador.
+- **The steps** represent three things at once: a price ladder (each tier is lower), stacked cases of merchandise, and a market stall awning reduced to pure geometry.
+- **The arrow** spells out the result: the price drops.
+- **The wordless message:** Someone who has never read “OFELTA” understands at a glance that “the price goes down” — the only message the brand needs to convey from 2 meters away at a shop counter.
 
-Reglas del isotipo:
+Brand mark rules:
 
-- Nunca rotar, estirar ni añadir gradientes, brillos, monedas, candados ni cadenas (cliché cripto prohibido en toda la marca).
-- El azulejo verde `#146B45` es el fondo por defecto; sobre foto oscura se permite versión sin azulejo con escalones en tinta.
-- Versión monocromo: todo el isotipo en `--color-ink` sobre claro, o en papel sobre oscuro. La flecha naranja solo existe en la versión a color.
-- Tamaño mínimo digital: **24 px** (favicon). Por debajo de 32 px, usar solo los escalones gruesos sin flecha (variante favicon simplificada, no incluida en esta entrega).
-- Espacio libre mínimo: la altura de un escalón en los cuatro lados.
+- Never rotate, stretch, or add gradients, sparkles, coins, padlocks, or chains (crypto clichés are banned across the brand).
+- The green tile `#146B45` is the default background. On dark photos, a tile-free version with ink-colored steps is permitted.
+- Monochrome version: the entire mark in `--color-ink` on light backgrounds, or paper on dark backgrounds. The orange arrow appears only in the full-color version.
+- Minimum digital size: **24 px** (favicon). Below 32 px, use only the thick steps without the arrow (simplified favicon variant, not included in this delivery).
+- Minimum clear space: the height of one step on all four sides.
 
 ### Wordmark
 
-`OFELT` + **A naranja** (`--color-price #D9480F`). La A triangular evoca el Δ sin dibujarlo: la última letra es la baja de precio. En monocromo toda la palabra va en un solo color. En producción tipográfica, convertir el texto a paths antes de imprimir.
+`OFELT` + **orange A** (`--color-price #D9480F`). The triangular A evokes Δ without drawing it: the last letter represents the price drop. In monochrome, the entire word appears in one color. For print production, convert the text to paths before printing.
 
 ---
 
-## 2. Research: patrones de apps de pago peruanas → traducción OFELTA
+## 2. Research: Peruvian Payment App Patterns → OFELTA Adaptations
 
-No se copia ninguna marca (ni colores morados de Yape, ni assets de Plin u otra billetera). Se traducen **patrones de interacción que el usuario ya aprendió en su vida diaria**, a un lenguaje visual propio, cálido de mercado.
+No brand is copied (neither Yape’s purples nor assets from Plin or any other digital wallet). **Interaction patterns users have already learned in everyday life** are translated into a distinctive visual language with the warmth of a marketplace.
 
-| Patrón que el usuario ya conoce | Traducción en OFELTA |
+| Pattern users already know | OFELTA adaptation |
 |---|---|
-| **Monto gigante en el centro** de la pantalla (en Yape el importe ocupa el centro al pagar/cobrar) | El **precio por caja** es el elemento más grande de la pantalla de detalle (`--text-price-hero` / `--text-price`), siempre en soles, siempre con el precio anterior tachado al lado: “S/41 ~~S/52~~” |
-| **Un botón primario enorme pegado abajo** (pulgar, sin buscar) | Una sola acción primaria por pantalla, botón de **64 px** fijo abajo (`--touch-primary`), etiqueta en verbo de mercado: *Guardar mi plaza*, *Confirmar pedido* |
-| **Confirmación con check grande** y mensaje de éxito sin tecnicismos | Pantalla de éxito = check enorme en verde + **una frase de estado con datos concretos**: “Plaza guardada ✓ · Faltan 4 bodegas · Cierre viernes 18:00” |
-| **Contactos/negocios con nombre claro** y foto/inicial grande | Bodegas y pedidos se listan siempre con **nombre de la bodega en negrita grande** e inicial en círculo de color; nunca códigos ni direcciones |
-| **Confirmar con huella/patrón** como gesto de confianza ya aprendido | Confirmaciones con passkey (huella o patrón del celular, fallback visible desde el primer intento) — nunca contraseñas escritas |
-| **Estados simples en palabras de negocio** (“pagado”, “recibido”) | Estados en lenguaje de mercado: *Guardada · Faltan X bodegas · Se juntó el pedido · Te devolvemos el viernes* |
-| **Flujo de 2–3 pasos por tarea**, nada de menús profundos | Cada tarea = una pantalla, un paso, un botón. Lo demás es anterior/siguiente |
+| **Huge amount in the center** of the screen (in Yape, the amount takes center stage when paying or collecting money) | The **price per case** is the largest element on the detail screen (`--text-price-hero` / `--text-price`), always in soles, always with the previous price crossed out beside it: “S/41 ~~S/52~~” |
+| **One huge primary button fixed at the bottom** (within thumb’s reach, no searching) | One primary action per screen, a **64 px** button fixed at the bottom (`--touch-primary`), labeled with everyday market verbs: *Save my spot*, *Confirm order* |
+| **Confirmation with a large checkmark** and a jargon-free success message | Success screen = huge green checkmark + **one status line with specific details**: “Spot saved ✓ · 4 more shops needed · Closes Friday at 18:00” |
+| **Clearly named contacts/businesses** with a large photo or initial | Shop and order lists always show the **shop name in large, bold type** and its initial in a colored circle; never codes or addresses |
+| **Fingerprint/pattern confirmation** as a familiar, trusted gesture | Passkey confirmations (phone fingerprint or unlock pattern, with a fallback visible from the first attempt) — never typed passwords |
+| **Simple statuses in everyday business terms** (“paid,” “received”) | Statuses in marketplace language: *Spot saved · X more shops needed · Group order filled · We’ll refund you on Friday* |
+| **2–3 steps per task**, no deep menus | Each task = one screen, one step, one button. Everything else is back/next |
 
-Principio rector derivado: **si el bodeguero tiene que aprender algo nuevo para usar OFELTA, el diseño falló.** Todo lo nuevo se envuelve en un gesto que ya conoce (abrir un link de WhatsApp, tocar su huella, leer un precio en soles).
+Guiding principle: **If shopkeepers have to learn something new to use OFELTA, the design has failed.** Everything new is wrapped in a familiar action (opening a WhatsApp link, touching the fingerprint sensor, reading a price in soles).
 
 ---
 
-## 3. Paleta final
+## 3. Final Palette
 
-Inspiración: **toldo de mercado + papel de cuaderno + caja de madera**, con contraste serio para lectura a pleno sol de mostrador. Fondo claro por defecto en la app del bodeguero; nunca texto sobre fotos.
+Inspiration: **market awning + notebook paper + wooden crate**, with strong contrast for reading in full sunlight at the counter. Light backgrounds by default in the shopkeeper app; never place text over photos.
 
-| Token | Hex | Rol | Contraste verificado |
+| Token | Hex | Role | Verified contrast |
 |---|---|---|---|
-| `--color-paper` | `#FFFBF0` | Fondo principal app | — |
-| `--color-white` | `#FFFFFF` | Tarjetas | — |
-| `--color-cream` | `#FFF3DC` | Fondo alterno, pedido activo | — |
-| `--color-sand` | `#F3E9D2` | Bordes suaves, separadores | decorativo |
-| `--color-ink` | `#17251D` | Texto principal | **15,40:1** sobre paper (AAA) |
-| `--color-ink-soft` | `#3D4A42` | Texto secundario de apoyo (≥17 px) | AA sobre paper para texto grande/apoyo |
-| `--color-market` | `#146B45` | Verde toldo: primario, OK, isotipo | **6,52:1** con blanco encima (AA) |
-| `--color-market-dark` | `#0B4A2F` | Hover/pressed, wordmark | **10,32:1** con blanco (AAA); 9,98:1 sobre paper |
-| `--color-market-tint` | `#DCE8DD` | Fondos de estado confirmado | con ink: AA |
-| `--color-price` | `#D9480F` | Naranja precio: monto gigante, flecha, A del logo | **4,16:1** sobre paper → **solo texto grande** (≥24 px o negrita ≥19 px, AA-large) |
-| `--color-price-dark` | `#B33E08` | Precio en texto normal | **5,63:1** sobre paper (AA) |
-| `--color-price-tint` | `#FFE8D6` | Fondo zona de precio | con price-dark: AA |
-| `--color-amber` | `#E8A317` | Acento madera/ámbar gráfico | 7,34:1 sobre ink; **nunca texto sobre claro** |
-| `--color-amber-bright` | `#F28C28` | Flecha del isotipo (gráfico) | decorativo |
-| `--color-error` | `#B42318` | Error/destructivo | **6,36:1** sobre paper (AA) |
-| `--color-error-tint` | `#FDEAEA` | Fondo de error suave | con error: AA |
-| `--color-warning-ink` | `#7A4A00` | Texto de aviso (“faltan 4 bodegas”) | **6,72:1** sobre warning-tint (AA) |
-| `--color-warning-tint` | `#FEF3C7` | Fondo de aviso | — |
-| `--color-focus` | `#B33E08` | Anillo de foco 3 px + offset | visible sobre cualquier fondo claro |
+| `--color-paper` | `#FFFBF0` | Main app background | — |
+| `--color-white` | `#FFFFFF` | Cards | — |
+| `--color-cream` | `#FFF3DC` | Alternate background, active order | — |
+| `--color-sand` | `#F3E9D2` | Subtle borders, dividers | Decorative |
+| `--color-ink` | `#17251D` | Primary text | **15.40:1** on paper (AAA) |
+| `--color-ink-soft` | `#3D4A42` | Secondary supporting text (≥17 px) | AA on paper for large/supporting text |
+| `--color-market` | `#146B45` | Awning green: primary actions, OK, brand mark | **6.52:1** with white on top (AA) |
+| `--color-market-dark` | `#0B4A2F` | Hover/pressed, wordmark | **10.32:1** with white (AAA); 9.98:1 on paper |
+| `--color-market-tint` | `#DCE8DD` | Confirmed status backgrounds | With ink: AA |
+| `--color-price` | `#D9480F` | Price orange: huge amount, arrow, logo A | **4.16:1** on paper → **large text only** (≥24 px or bold ≥19 px, AA-large) |
+| `--color-price-dark` | `#B33E08` | Prices in regular-size text | **5.63:1** on paper (AA) |
+| `--color-price-tint` | `#FFE8D6` | Price area background | With price-dark: AA |
+| `--color-amber` | `#E8A317` | Wood/amber graphic accent | 7.34:1 on ink; **never use for text on light backgrounds** |
+| `--color-amber-bright` | `#F28C28` | Brand mark arrow (graphic) | Decorative |
+| `--color-error` | `#B42318` | Error/destructive action | **6.36:1** on paper (AA) |
+| `--color-error-tint` | `#FDEAEA` | Subtle error background | With error: AA |
+| `--color-warning-ink` | `#7A4A00` | Warning text (“4 more shops needed”) | **6.72:1** on warning-tint (AA) |
+| `--color-warning-tint` | `#FEF3C7` | Warning background | — |
+| `--color-focus` | `#B33E08` | 3 px focus ring + offset | Visible on any light background |
 
-Reglas de uso: el naranja “precio” nunca baja de 19 px en negrita; el éxito es siempre verde toldo (no azul); el estado nunca se comunica solo con color (siempre texto + ícono), porque a pleno sol y con daltonismo el color solo no basta.
+Usage rules: Bold text in “price” orange never goes below 19 px. Success is always awning green (not blue). Never communicate status through color alone (always use text + icon), because color alone isn’t enough in full sunlight or for people with color blindness.
 
 ---
 
-## 4. Tipografías
+## 4. Typography
 
-| Uso | Familia | Pesos | Justificación para 45+ años |
+| Use | Family | Weights | Rationale for ages 45+ |
 |---|---|---|---|
-| **Titulares de landing** | **Fraunces** (serif cálida, 900) | 900 | Voz editorial de mercado/feria: titulares de afiche. **Solo marketing**; jamás en la app del bodeguero (una serif novedosa frena el escaneo rápido) |
-| **UI bodeguero + panel** | **Nunito** (sans redondeada) | 400 / 600 / 700 / 800 / 900 | Altura-x grande, formas abiertas, `a` y `g` distinguibles, diacríticos correctos (ñ, ¡, ¿, tildes). Es la fuente “de diálogo”: parece hablada, no técnica. Cuerpo mínimo **18 px** |
-| **Datos/códigos en panel** | **IBM Plex Mono** | 500 / 600 | Timers, IDs de pedido, montos de liquidación en el panel de asociación. Nunca en la app del bodeguero |
+| **Landing page headlines** | **Fraunces** (warm serif, 900) | 900 | The editorial voice of a market or fair: poster-style headlines. **Marketing only**; never in the shopkeeper app (an unfamiliar serif slows scanning) |
+| **Shopkeeper UI + dashboard** | **Nunito** (rounded sans serif) | 400 / 600 / 700 / 800 / 900 | Large x-height, open forms, distinct `a` and `g`, correct Spanish characters and diacritics (ñ, ¡, ¿, accent marks). This is the “conversational” typeface: it feels spoken, not technical. Minimum body size **18 px** |
+| **Dashboard data/codes** | **IBM Plex Mono** | 500 / 600 | Timers, order IDs, settlement amounts on the association dashboard. Never in the shopkeeper app |
 
-Invariantes de legibilidad (45+ años, luz de sol, una mano ocupada):
+Readability requirements (ages 45+, sunlight, one hand occupied):
 
-- Cuerpo app: **18 px** (`--text-body`), interlineado **1,45**. Piso absoluto en apoyo: **17 px** (`--text-small`). Nada menor en superficie bodeguero.
-- Números siempre con `font-variant-numeric: tabular-nums` para que el precio no “baile” al actualizarse.
-- Ancho de línea en landing: 55–70 caracteres. En app: una idea por línea.
-- Nada de texto en versalitas, ni tracking negativo, ni texto sobre foto. El precio va **siempre** sobre fondo claro sólido.
+- App body text: **18 px** (`--text-body`), line height **1.45**. Absolute minimum for supporting text: **17 px** (`--text-small`). Nothing smaller in the shopkeeper interface.
+- Always use `font-variant-numeric: tabular-nums` for numbers so prices don’t “jump” when updated.
+- Landing page line length: 55–70 characters. In the app: one idea per line.
+- No small caps, negative tracking, or text over photos. Prices **always** appear on a solid light background.
 
 ---
 
-## 5. Iconografía
+## 5. Iconography
 
-Trazo único y reconocible a 24 px: **stroke 2,5 px, esquinas redondas, sin rellenos salvo el check de éxito**. Estilo “Letra de mercado dibujada con línea gruesa”.
+A consistent stroke, recognizable at 24 px: **2.5 px stroke, rounded corners, no fills except for the success checkmark**. Style: “Market lettering drawn with a thick line.”
 
-| Ícono | Significa | Cuándo |
+| Icon | Meaning | When to use |
 |---|---|---|
-| Escalones descendentes | “el precio baja” | Logo, tarjetas de precio, estado “ya bajó a S/46” |
-| Caja de mercadería | pedido/producto | Listas de pedidos e ítems |
-| Toldo de puesto | bodega/punto de recojo | Mi bodega, punto de entrega |
-| Grupo de toldos/personas simple | “cuántas bodegas van” | Progreso “Faltan 4 bodegas” |
-| Check grande en círculo verde | “guardado/confirmado” | Éxitos (nunca un check chico como único feedback) |
-| Reloj de cierre | “cierra el viernes 18:00” | Toda fecha límite, siempre con texto al lado |
-| Flecha circular de retorno | “te devolvemos” | Estado de reembolso por umbral no alcanzado |
-| Teléfono con huella | “confirma con tu huella” | Botones de confirmación (refuerzo, nunca sustituye al texto) |
-| Triángulo de aviso | “ojo con esto” | Avisos no bloqueantes, con texto del warning |
+| Descending steps | “The price drops” | Logo, price cards, “Now down to S/46” status |
+| Case of merchandise | Order/product | Order and item lists |
+| Stall awning | Shop/pickup point | My shop, delivery point |
+| Simple group of awnings/people | “How many shops have joined” | “4 more shops needed” progress indicator |
+| Large checkmark in a green circle | “Saved/confirmed” | Success states (never use a small checkmark as the only feedback) |
+| Closing time clock | “Closes Friday at 18:00” | Every deadline, always with text alongside |
+| Circular return arrow | “We’ll refund you” | Refund status when the threshold isn’t met |
+| Phone with fingerprint | “Confirm with your fingerprint” | Confirmation buttons (reinforces the text, never replaces it) |
+| Warning triangle | “Watch out for this” | Nonblocking alerts, with warning text |
 
-Prohibidos: monedas virtuales, cadenas de bloques, candados genéricos, cohetes, brillos “IA”, cualquier símbolo que sugiera cripto-especulación.
+Prohibited: virtual coins, chains of blocks, generic padlocks, rockets, “AI” sparkles, or any symbol suggesting crypto speculation.
 
 ---
 
-## 6. Voz y microcopy (español simple)
+## 6. Voice and microcopy (plain Spanish)
 
-Tono: **el del campeón de la asociación explicando en persona.** Frases cortas, verbos conocidos, ninguna palabra nueva que aprender. Si una frase necesita explicación, se reescribe.
+Tone: **the association champion explaining things in person.** Short sentences, familiar verbs, no new words to learn. If a sentence needs explaining, rewrite it.
 
-| Decir en OFELTA | Nunca decir |
+| Say in OFELTA | Never say |
 |---|---|
-| Guardar mi plaza | Confirmar transacción |
-| Tu plata está guardada | Fondos en escrow/wallet |
-| Faltan 4 bodegas para el precio S/41 | Umbral de activación no alcanzado |
-| Se juntó el pedido ✓ | Orden ejecutada on-chain |
-| Te devolvemos el viernes 18:00 | Reclama tu refund (claim) |
-| S/41 por caja | 41 USDC |
-| Confirma con tu huella | Firma la transacción |
-| No se guardó. Toca otra vez — tu plata no se movió | Error de red (código) |
+| Save my spot | Confirm transaction |
+| Your money is safe | Funds in escrow/wallet |
+| 4 more shops needed for the S/41 price | Activation threshold not reached |
+| The group order is in ✓ | Order executed on-chain |
+| We’ll refund you Friday at 18:00 | Claim your refund |
+| S/41 per box | 41 USDC |
+| Confirm with your fingerprint | Sign the transaction |
+| Not saved. Tap again — your money hasn’t moved | Network error (code) |
 
-Reglas:
+Rules:
 
-1. **Un botón = un verbo de mercado** + consecuencia si aplica: “Guardar mi plaza · S/600”. El monto va en el botón o inmediatamente encima, nunca escondido en el paso siguiente.
-2. **Los errores culpan al sistema, no al usuario:** “No se guardó. Toca otra vez, tu plata no se movió.” Nunca “huella inválida” a secas si existe fallback: “…prueba con tu patrón”.
-3. **Toda fecha límite lleva día y hora**: “cierra el viernes 18:00”, jamás “en 2 días”.
-4. **Todo monto lleva moneda y unidad**: “S/41 por caja”, nunca números solos.
-5. El panel de asociación sí puede usar términos de negocio (“liquidación”, “pedido cerrado”), pero mantiene soles y verbos simples.
+1. **One button = one familiar market verb** + the consequence if applicable: “Save my spot · S/600”. The amount goes on the button or immediately above it, never hidden in the next step.
+2. **Error messages blame the system, not the user:** “Not saved. Tap again, your money hasn’t moved.” Never just “invalid fingerprint” if there’s a fallback: “…try your pattern”.
+3. **Every deadline includes the day and time**: “closes Friday at 18:00”, never “in 2 days”.
+4. **Every amount includes the currency and unit**: “S/41 per box”, never bare numbers.
+5. The association dashboard may use business terms (“settlement”, “order closed”), but still uses soles and simple verbs.
 
 ---
 
-## 7. Heurísticas de Nielsen mapeadas a pantallas
+## 7. Nielsen’s heuristics mapped to screens
 
-| # | Heurística | Aplicación concreta en OFELTA |
+| # | Heuristic | How OFELTA applies it |
 |---|---|---|
-| 1 | **Visibilidad del estado del sistema** | B-02 muestra siempre el estado en una frase: “Tu plaza está guardada · Faltan 4 bodegas · Cierra viernes 18:00”. El precio baja con aviso animado + texto “Bajó a S/46” (nunca solo color). P-04 muestra checklist de cierre en vivo |
-| 2 | **Coincidencia sistema–mundo real** | Vocabulario de mercado mayorista: *plaza, caja, tramo, juntarse, recojo*. Montos en soles con “S/” delante. Fechas con día de semana |
-| 3 | **Control y libertad del usuario** | Antes del cierre: “Salir sin guardar” visible en B-03 y “Quitar mi plaza” en B-05 con confirmación simple. Nada irreversible sin una pantalla de lectura de vuelta |
-| 4 | **Consistencia y estándares** | El botón primario siempre abajo, mismo lugar, mismo verde, mismo alto (64 px) en toda la app. El gesto de confirmar es siempre huella/patrón. La tarjeta de pedido tiene siempre la misma estructura (producto → precio gigante → faltan X → cierre) |
-| 5 | **Prevención de errores** | B-03 lee de vuelta antes de confirmar: nombre de la bodega, producto, cantidad y monto total en una frase (“Bodega Quispe · 3 cajas de aceite · S/123”). El botón de confirmar se deshabilita durante el envío (anti doble toque) |
-| 6 | **Reconocimiento antes que recuerdo** | B-01/B-05 listan pedidos con nombre grande y estado; el bodeguero **elige** su bodega de una lista con inicial en círculo, nunca teclea su cuenta. “Repetir mi pedido de la semana pasada” en un toque (B-05) |
-| 7 | **Flexibilidad y eficiencia** | Panel asociación: atajos de teclado y exportación en P-06. Bodeguero: botón “El mismo de la semana pasada” tras el primer pedido. El campeón puede pre-cargar el pedido de la zona (P-02) para que el bodeguero solo confirme |
-| 8 | **Estética y diseño minimalista** | Una acción primaria por pantalla. La pantalla de detalle (B-02) tiene máximo: producto, precio gigante, faltan X, fecha de cierre, botón. Nada más compite |
-| 9 | **Ayuda a reconocer/recuperarse de errores** | Mensajes con culpa en el sistema + siguiente paso concreto (ver §6). Fallo de huella → ofrece patrón en el mismo momento, no tras un error genérico. Sin conexión → “Queda guardado en tu teléfono, se envía solo cuando vuelva la señal” (borrador local declarado) |
-| 10 | **Ayuda y documentación** | B-07 “Habla con tu campeón” (botón que abre WhatsApp) + ayuda de 3 líneas integrada en B-02 (“¿Cómo baja el precio? Entran bodegas → baja el tramo → el viernes se cierra”). Nada de manuales |
+| 1 | **Visibility of system status** | B-02 always shows the status in one sentence: “Your spot is saved · 4 more shops needed · Closes Friday at 18:00”. Price drops trigger an animated alert + the text “Down to S/46” (never color alone). P-04 shows a live closing checklist |
+| 2 | **Match between the system and the real world** | Wholesale market vocabulary: *spot, box, tier, join together, pickup*. Amounts in soles prefixed with “S/”. Dates include the day of the week |
+| 3 | **User control and freedom** | Before closing: “Exit without saving” is visible on B-03 and “Give up my spot” on B-05, with a simple confirmation. No irreversible action without a review screen |
+| 4 | **Consistency and standards** | The primary button is always at the bottom, in the same place, the same green and the same height (64 px) throughout the app. Users always confirm by fingerprint/pattern. The order card always follows the same structure (product → oversized price → X more needed → closing time) |
+| 5 | **Error prevention** | Before confirmation, B-03 displays the shop name, product, quantity and total amount in one line (“Bodega Quispe · 3 boxes of oil · S/123”). The confirm button is disabled during submission (to prevent double taps) |
+| 6 | **Recognition rather than recall** | B-01/B-05 list orders with the name in large type and the status; shopkeepers **choose** their shop from a list with each initial in a circle, never typing in their account details. One tap to “Repeat last week’s order” (B-05) |
+| 7 | **Flexibility and efficiency of use** | Association dashboard: keyboard shortcuts and export on P-06. Shopkeeper: “Same as last week” button after the first order. The champion can preload the area’s order (P-02) so the shopkeeper only needs to confirm |
+| 8 | **Aesthetic and minimalist design** | One primary action per screen. The detail screen (B-02) contains at most: product, oversized price, X more needed, closing date, button. Nothing else competes for attention |
+| 9 | **Help users recognize and recover from errors** | Messages blame the system + give a concrete next step (see §6). Fingerprint failure → offer the pattern immediately, not after a generic error. Offline → “It’s saved on your phone and will be sent automatically when the signal returns” (explicitly identified as a local draft) |
+| 10 | **Help and documentation** | B-07 “Talk to your champion” (button opens WhatsApp) + 3 lines of help built into B-02 (“How does the price drop? Shops join → the price tier drops → the order closes Friday”). No manuals |
 
 ---
 
-## 8. Arquitectura de información y mapa de pantallas
+## 8. Information architecture and screen map
 
-Tres superficies con un solo lenguaje visual. La app del bodeguero manda en legibilidad; el panel puede ser más denso (usuario experto, escritorio).
+Three interfaces with a single visual language. The shopkeeper app sets the standard for readability; the dashboard can be denser (expert user, desktop).
 
-### Landing pública (L) — convencer sin pedir nada
+### Public landing page (L) — persuade without asking for anything
 
-| ID | Pantalla | Propósito |
+| ID | Screen | Purpose |
 |---|---|---|
-| L-01 | Hero | “Juntos compramos más barato” + ejemplo vivo: precio que baja S/52→S/46→S/41 según entran bodegas (demo animada) + CTA “Quiero participar” |
-| L-02 | Cómo funciona | 3 pasos con íconos: *Te juntas → Baja el precio → Recoges tu mercadería* |
-| L-03 | Para bodegueros y ambulantes | Problemática en su idioma: “comprar de a pocos sale más caro” |
-| L-04 | Tu plata está guardada | Seguridad en simple: dónde queda la plata, cuándo se devuelve, fecha exacta si no se junta el pedido |
-| L-05 | Para asociaciones y distribuidoras | Panel, tramos por volumen, pago adelantado garantizado |
-| L-06 | Preguntas con miedo | FAQ honesta: “¿Qué pasa si no llegamos?” “¿Necesito saber de tecnología?” “¿Y si pierdo el celular?” |
-| L-07 | Registro | Solo dos caminos: link de WhatsApp del campeón o formulario mínimo (nombre de bodega + celular) |
+| L-01 | Hero | “Together we buy for less” + live example: price drops S/52→S/46→S/41 as shops join (animated demo) + “I want to join” CTA |
+| L-02 | How it works | 3 steps with icons: *Join together → The price drops → Pick up your goods* |
+| L-03 | For shopkeepers and street vendors | The problem in their own words: “buying a little at a time costs more” |
+| L-04 | Your money is safe | Security in plain language: where the money is held, when it’s returned, the exact date if the group order falls through |
+| L-05 | For associations and distributors | Dashboard, volume-based pricing tiers, guaranteed advance payment |
+| L-06 | Questions people are afraid to ask | Honest FAQ: “What if we don’t reach the target?” “Do I need to know about technology?” “What if I lose my phone?” |
+| L-07 | Sign-up | Just two options: the champion’s WhatsApp link or a minimal form (shop name + mobile number) |
 
-### App del bodeguero (B) — un paso por pantalla
+### Shopkeeper app (B) — one step per screen
 
-| ID | Pantalla | Contenido esencial |
+| ID | Screen | Essential content |
 |---|---|---|
-| B-01 | Inicio | Pedidos abiertos hoy en tu zona (máx. destacado: 1 pedido con precio gigante), acceso a “Mis pedidos” |
-| B-02 | Detalle del pedido | Producto, precio actual gigante con anterior tachado, barra “Faltan 4 bodegas”, fecha de cierre, botón *Guardar mi plaza* |
-| B-03 | Confirmar | Lectura de vuelta: bodega, producto, cantidad, total en soles grandes. Botón *Sí, guardar mi plaza* + “Salir sin guardar” |
-| B-04 | Plaza guardada | Check enorme + frase de estado completa (plaza ✓, faltan X, cierre viernes 18:00) |
-| B-05 | Mis pedidos | Activos e historial: estado en palabras simples, “Repetir el de la semana pasada”, “Quitar mi plaza” antes del cierre |
-| B-06 | Avisos del pedido | Cambios de precio (“Bajó a S/46”), cierre próximo, resultado (se juntó / te devolvemos el viernes) — dentro de la app, sin depender de que lea notificaciones |
-| B-07 | Ayuda | “Habla con tu campeón” (WhatsApp), ayuda de 3 líneas, qué hacer si la huella no lee |
-| B-08 | Mi bodega | Nombre del negocio, mi número, punto de recojo. **Sin** ajustes de wallet ni claves: no hay nada técnico que configurar |
+| B-01 | Home | Orders open today in your area (maximum featured: 1 order with an oversized price), access to “My orders” |
+| B-02 | Order details | Product, oversized current price with the previous price struck through, “4 more shops needed” bar, closing date, *Save my spot* button |
+| B-03 | Confirm | Review: shop, product, quantity, total in soles in large type. *Yes, save my spot* button + “Exit without saving” |
+| B-04 | Spot saved | Oversized check mark + full status message (spot ✓, X more needed, closes Friday at 18:00) |
+| B-05 | My orders | Active orders and history: status in plain language, “Repeat last week’s order”, “Give up my spot” before closing |
+| B-06 | Order updates | Price changes (“Down to S/46”), upcoming deadline, outcome (the group order is in / we’ll refund you Friday) — in the app, without relying on users to read notifications |
+| B-07 | Help | “Talk to your champion” (WhatsApp), 3 lines of help, what to do if the fingerprint reader fails |
+| B-08 | My shop | Business name, my number, pickup point. **No** wallet or key settings: nothing technical to configure |
 
-### Panel asociación/distribuidora (P) — escritorio, usuario experto
+### Association/distributor dashboard (P) — desktop, expert user
 
-| ID | Pantalla | Contenido esencial |
+| ID | Screen | Essential content |
 |---|---|---|
-| P-01 | Tablero | Pedidos abiertos/cerrados, bodegas dentro, monto juntado, alertas de umbral |
-| P-02 | Crear pedido | Producto, tramos de precio, umbral mínimo, fecha/hora de cierre, punto de entrega |
-| P-03 | Participantes | Bodegas dentro con montos (tabla densa permitida, ≥16 px), estado de pago de cada plaza |
-| P-04 | Cerrar pedido | Checklist: umbral alcanzado ✓/✗, total a pagar, botón de ejecución con confirmación de lectura |
-| P-05 | Entrega y recojo | Confirmación de entrega por bodega (escaneo/confirmación del punto) |
-| P-06 | Reportes | Liquidaciones, reembolsos efectuados, exportación (CSV) para contabilidad |
-| P-07 | Bodegas de la zona | Alta por invitación (link/QR para el campeón), datos mínimos, baja de bodegas |
+| P-01 | Overview | Open/closed orders, participating shops, amount collected, threshold alerts |
+| P-02 | Create order | Product, pricing tiers, minimum threshold, closing date/time, delivery point |
+| P-03 | Participants | Participating shops and amounts (dense table allowed, ≥16 px), payment status for each spot |
+| P-04 | Close order | Checklist: threshold reached ✓/✗, total payable, action button with confirmation that the details have been reviewed |
+| P-05 | Delivery and pickup | Delivery confirmation for each shop (scan/confirmation at the pickup point) |
+| P-06 | Reports | Settlements, refunds issued, export (CSV) for accounting |
+| P-07 | Local shops | Sign-up by invitation (link/QR code for the champion), minimal details, shop removal |
 
 ---
 
-## 9. Estados vacío / error / éxito
+## 9. Empty / error / success states
 
-| Estado | Dónde | Copy + visual |
+| State | Where | Copy + visual |
 |---|---|---|
-| **Vacío** (sin pedidos hoy, B-01) | Inicio sin pedidos | Ícono de caja toldo + “Hoy no hay pedido en tu zona.” + botón “Avísame cuando haya uno” (única acción). Sin ilustraciones decorativas |
-| **Vacío** (sin pedidos en panel, P-01) | Panel sin datos | “Aún no hay pedidos en esta zona.” + botón *Crear el primer pedido* |
-| **Cargando** | B-02, P-03 | Esqueleto con bloques color sand (nunca spinner solo, nunca pantalla en blanco); el precio anterior queda visible, no parpadea a cero |
-| **Error de conexión** (B-03/B-04) | Al guardar plaza | “No se guardó. Tu plata no se movió.” + botón *Intentar otra vez* + nota “si vuelve la señal, tu pedido queda guardado en el teléfono” |
-| **Huella no lee** | Confirmaciones B-03 | Mensaje inmediato en el botón: “Tu huella no leyó. Prueba con tu patrón” (dos caminos visibles siempre) |
-| **Éxito** (plaza guardada, B-04) | Confirmación | Check verde gigante + frase de estado completa en 18 px: “Plaza guardada ✓ · Faltan 4 bodegas · Cierra el viernes 18:00 · Te avisamos acá” |
-| **Éxito** (pedido juntado, B-06) | Cierre con umbral | Check grande + “Se juntó el pedido. Recoge tu mercadería el lunes en el punto de la asociación.” Sin emojis en la UI productiva |
-| **Reembolso** (umbral no alcanzado, B-06) | Cierre sin umbral | “No llegamos a las 30 bodegas. Te devolvemos S/600 el **viernes 18:00**.” Fecha y monto siempre explícitos; estado intermedio “Devolución en camino” si aplica |
-| **Error en panel** (P-04) | Al ejecutar cierre | Mensaje con causa y salida: “Faltan 3 bodegas para el umbral. Puedes esperar al cierre o extender el plazo.” |
+| **Empty** (no orders today, B-01) | Home with no orders | Box-and-awning icon + “There’s no order in your area today.” + “Let me know when there’s one” button (only action). No decorative illustrations |
+| **Empty** (no orders on dashboard, P-01) | Dashboard with no data | “There are no orders in this area yet.” + *Create the first order* button |
+| **Loading** | B-02, P-03 | Skeleton with sand-colored blocks (never a spinner alone, never a blank screen); the previous price stays visible and never flashes to zero |
+| **Connection error** (B-03/B-04) | Saving a spot | “Not saved. Your money hasn’t moved.” + *Try again* button + note “if the signal returns, your order stays saved on your phone” |
+| **Fingerprint not recognized** | B-03 confirmations | Immediate message on the button: “We couldn’t read your fingerprint. Try your pattern” (both options always visible) |
+| **Success** (spot saved, B-04) | Confirmation | Oversized green check mark + full status message in 18 px: “Spot saved ✓ · 4 more shops needed · Closes Friday at 18:00 · We’ll let you know here” |
+| **Success** (group order secured, B-06) | Closing with threshold met | Large check mark + “The group order is in. Pick up your goods on Monday at the association’s pickup point.” No emojis in the production UI |
+| **Refund** (threshold not reached, B-06) | Closing without meeting threshold | “We didn’t reach 30 shops. We’ll refund you S/600 on **Friday at 18:00**.” Always state the date and amount explicitly; use the interim status “Refund on the way” if applicable |
+| **Dashboard error** (P-04) | Closing an order | Message with the cause and a way forward: “3 more shops needed to reach the threshold. You can wait until closing or extend the deadline.” |
 
-Regla transversal: **ningún estado se comunica solo con color** ni solo con movimiento; siempre texto en lenguaje de mercado.
-
----
-
-## 10. Reglas de accesibilidad (obligatorias)
-
-- **Táctil:** todo target ≥ **48 × 48 px**, separación entre targets ≥ **12 px**. Botón primario: **64 px** de alto, ancho completo de la columna, en zona de pulgar (abajo). Filas de pedido/contacto: ≥ 56 px.
-- **Texto:** app del bodeguero ≥ **17 px** siempre (cuerpo 18 px), interlineado 1,45. Landing: cuerpo 18 px; solo textos legales en 16 px.
-- **Contraste:** AA mínimo en todo texto (tabla §3). El precio en naranja `#D9480F` solo en tamaño grande; en texto normal usar `#B33E08`. Foco visible: outline **3 px** `#B33E08` con offset 3 px, nunca solo cambio de fondo.
-- **Sol de mostrador:** fondos claros sólidos por defecto; prohibido texto sobre fotos o sobre la imagen del toldo del hero fuera de la landing (y ahí solo titular Fraunces grande sobre overlay oscuro verificado).
-- **Una mano ocupada:** la acción principal siempre alcanzable con el pulgar (abajo); progreso y errores arriba en texto grande. Nada de gestos obligatorios escondidos (sin “ desliza para confirmar” como único camino: siempre hay botón).
-- **Color nunca único:** estados con ícono + texto; precio que baja con flecha/texto “bajó a…”, no solo cambio de color.
-- **Movimiento:** respetar `prefers-reduced-motion` (tokens lo anulan a 0 ms). La animación de precio descendente es informativa, no decorativa: si se desactiva, el texto “Bajó a S/46” sigue presente.
-- **Lectores de pantalla:** todo ícono con texto alternativo funcional; el check de éxito se anuncia con su frase de estado completa, no como “imagen”.
-- **Zoom del navegador hasta 200 %** sin perder el botón primario (barra inferior fija con `padding-bottom` seguro).
+General rule: **no state is communicated by color alone** or by motion alone; always include text in familiar market language.
 
 ---
 
-## 11. Componentes semilla (derivados de los patrones §2)
+## 10. Accessibility Rules (Mandatory)
 
-Solo como especificación para quien implemente; esta entrega no los construye.
-
-- **Precio gigante:** monto en `--text-price-hero`, tabular, `--color-price` si ≥24 px, con precio anterior tachado en `--color-ink-soft`.
-- **Barra “Faltan X bodegas”:** progreso segmentado por bodegas (puntos, no barra fina): cada punto = una bodega; texto siempre presente.
-- **Botón primario inferior:** 64 px, fondo `--color-market`, texto blanco 20 px 800, sombra `--shadow-primary` (se hunde 3 px al presionar).
-- **Check de éxito:** círculo verde 96 px con check blanco grueso + frase de estado debajo, sin botón de cierre inmediato (el usuario lee, luego avanza).
-- **Tarjeta de bodega:** inicial en círculo `--color-market-tint`, nombre 20 px 800, subtítulo de zona en 17 px.
-- **Aviso ámbar:** fondo `--color-warning-tint`, texto `--color-warning-ink`, ícono de triángulo — reservado para “faltan pocas bodegas / cierra pronto”.
+- **Touch:** all targets ≥ **48 × 48 px**, spacing between targets ≥ **12 px**. Primary button: **64 px** tall, full column width, within thumb reach (bottom). Order/contact rows: ≥ 56 px.
+- **Text:** shopkeeper app ≥ **17 px** at all times (18 px body text), line height 1.45. Landing page: 18 px body text; 16 px for legal text only.
+- **Contrast:** minimum AA for all text (table §3). Use orange `#D9480F` for large price text only; use `#B33E08` for normal text. Visible focus: **3 px** `#B33E08` outline with a 3 px offset, never a background change alone.
+- **Sunlight at the counter:** solid light backgrounds by default; no text over photos or the hero awning image except on the landing page (and there, only a large Fraunces headline over a verified dark overlay).
+- **One hand occupied:** the primary action must always be within thumb reach (bottom); progress and errors at the top in large text. No hidden mandatory gestures (never make “Swipe to confirm” the only option: always provide a button).
+- **Never rely on color alone:** show statuses with an icon + text; indicate a price drop with an arrow and “Dropped to…” text, not just a color change.
+- **Motion:** respect `prefers-reduced-motion` (tokens override motion duration to 0 ms). The price-drop animation is informative, not decorative: if disabled, the text “Dropped to S/46” remains visible.
+- **Screen readers:** every icon must have functional alt text; announce the success checkmark with its full status message, not as “image.”
+- **Browser zoom up to 200%** without losing access to the primary button (fixed bottom bar with safe `padding-bottom`).
 
 ---
 
-*OFELTA — sistema de diseño v1. Paleta, tipografías y tokens en `frontend/src/styles/tokens.css`; isotipo y logo en `frontend/public/`.*
+## 11. Starter Components (Derived from the Patterns in §2)
+
+Specifications for implementers only; these components are not built as part of this deliverable.
+
+- **Giant price:** amount in `--text-price-hero`, tabular numerals, `--color-price` if ≥24 px, with the previous price struck through in `--color-ink-soft`.
+- **“X more shops needed” bar:** progress segmented by shop (dots, not a thin bar): each dot = one shop; text always visible.
+- **Bottom primary button:** 64 px, `--color-market` background, white 20 px text at weight 800, `--shadow-primary` shadow (sinks 3 px when pressed).
+- **Success checkmark:** 96 px green circle with a thick white checkmark + status message below, no immediate close button (the user reads, then moves on).
+- **Shop card:** initial in a `--color-market-tint` circle, 20 px name at weight 800, 17 px area subtitle.
+- **Amber alert:** `--color-warning-tint` background, `--color-warning-ink` text, triangle icon — reserved for “Only a few more shops needed / Closing soon.”
+
+---
+
+*OFELTA — design system v1. Color palette, typography, and tokens in `frontend/src/styles/tokens.css`; brand mark and logo in `frontend/public/`.*

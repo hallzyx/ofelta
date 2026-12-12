@@ -1,179 +1,181 @@
-# OFELTA — Auditoría de estados de la app (Iteración 8)
+# OFELTA — App State Audit (Iteration 8)
 
-Auditoría visual de la app real (`http://127.0.0.1:5173`, Vite) contra el sistema v3 (`design/tokens.css`, `design/components.css`, Nielsen, microcopy). Severidad Nielsen: 0 sin problema · 1 cosmético · 2 menor · 3 mayor · 4 catástrofe. Cada hallazgo trae el fix exacto para el agente principal (selector/clase, valor o string literal).
+> Historical design record. For current behavior, see the [documentation map](../docs/README.md).
 
-## Metodología y evidencia
+Visual audit of the live app (`http://127.0.0.1:5173`, Vite) against the v3 system (`design/tokens.css`, `design/components.css`, Nielsen, microcopy). Nielsen severity: 0 no issue · 1 cosmetic · 2 minor · 3 major · 4 catastrophe. Each finding includes the exact fix for the lead agent (selector/class, value, or literal string).
 
-- **Medio:** Brave del usuario, dev server Vite local. Viewports **1440×900** y **390×844**.
-- **Estados capturados sin enviar transacciones:** *sin cuenta* (localStorage demo limpio + recarga → “Crear mi cuenta con huella”), *pedido abierto* y *confirmar con lectura de vuelta* (auth demo sembrada solo con `localStorage.ofelta_demo_ready=1` + `ofelta_bodega`, sin fondear la cuenta y **sin tocar “Sí, guardar mi plaza”**), y *vacío* de Mis pedidos (visible en todas las capturas de app).
-- **No capturados, con razón:** *listo/plaza guardada* requiere un commit on-chain — no se ejecutó ninguno en esta auditoría, queda pendiente hasta que el principal lo capture en su propia demo. *Error de registro* requiere disparar WebAuthn (prompt del SO) o fondear la cuenta demo (transacción Friendbot): no se provocó; el copy se audita desde el código (`doRegisterPasskey` catch en `App.tsx`).
-- Capturas en `design/screenshots/`: `app-sin-cuenta-390.png`, `app-pedido-1440.png`, `app-confirmar-1440.png`, `app-confirmar-390.png`, `landing-mobile-390-vcurrent.png`.
-- Mediciones por DOM: primario de confirmar = **64 px** exactos en móvil; `scrollWidth` 375 < 390 (sin overflow horizontal hoy); `summary` de FAQ = **48 px** (el hallazgo F-07 de la auditoría anterior ya está corregido en producción).
+## Methodology and Evidence
 
-## Hallazgos
+- **Environment:** User’s Brave browser, local Vite dev server. Viewports: **1440×900** and **390×844**.
+- **States captured without submitting transactions:** *No account* (cleared demo localStorage + reload → “Create my account with my fingerprint”), *open order* and *confirm with readback* (demo auth seeded only with `localStorage.ofelta_demo_ready=1` + `ofelta_bodega`, without funding the account and **without tapping “Yes, save my spot”**), and the *empty* My Orders state (visible in all app screenshots).
+- **States not captured and why:** *Done/spot saved* requires an on-chain commit — none was executed during this audit. Capture remains pending until the lead agent runs their own demo. *Registration error* requires triggering WebAuthn (OS prompt) or funding the demo account (Friendbot transaction). Neither was triggered; the copy was audited in the code (`doRegisterPasskey` catch in `App.tsx`).
+- Screenshots in `design/screenshots/`: `app-sin-cuenta-390.png`, `app-pedido-1440.png`, `app-confirmar-1440.png`, `app-confirmar-390.png`, `landing-mobile-390-vcurrent.png`.
+- DOM measurements: Confirm primary button = exactly **64 px** on mobile; `scrollWidth` 375 < 390 (no horizontal overflow at present); FAQ `summary` = **48 px** (finding F-07 from the previous audit is already fixed in production).
 
-### A-01 · Los montos de la lectura de vuelta no reconcilian — Sev. 3
+## Findings
 
-- **Evidencia:** `app-confirmar-390.png` / `app-confirmar-1440.png`. La lectura dice: *“S/105.84 guardados hoy · Si el precio baja a S/42, te devuelven S/23…”*. Pero 2 cajas a S/42 = S/84, y 105,84 − 84 = **21,84**, no 23. Cada monto está redondeado con criterio distinto (`solesExact` para el depósito, `soles` entero para precio y devolución) y la cuenta no cierra frente al usuario. Para un bodeguero que calcula mental al instante, esto se lee como error o engaño (Nielsen #2/#5, prevención de errores).
-- **Fix exacto (en `App.tsx`, bloque `.readback`):** usar `solesExact()` en los tres montos de la lectura de vuelta, para que el string resultante sea literalmente: *“Si el precio baja a S/41,58, te devuelven S/22,68 el {deadlineText}…”* — esperar formato con punto decimal como hoy (`S/105.84`), es decir `S/41.58` y `S/22.68`. Alternativa aceptable: redondear también el depósito a entero (`S/106`) en depósito, precio y devolución. Lo que no puede quedar es la mezcla actual.
+### A-01 · Readback amounts don’t add up — Sev. 3
 
-### A-02 · Doble punto al final de la fecha en la lectura de vuelta — Sev. 1
+- **Evidence:** `app-confirmar-390.png` / `app-confirmar-1440.png`. The readback says: *“S/105.84 set aside today · If the price drops to S/42, you’ll get S/23 back…”*. But 2 boxes at S/42 = S/84, and 105.84 − 84 = **21.84**, not 23. The amounts use different rounding rules (`solesExact` for the deposit, whole-number `soles` for the price and refund), so the figures shown to the user don’t add up. A shopkeeper who does the math instantly will see this as a mistake or deception (Nielsen #2/#5, error prevention).
+- **Exact fix (in `App.tsx`, `.readback` block):** Use `solesExact()` for all three readback amounts so the resulting string literally reads: *“If the price drops to S/41,58, you’ll get S/22,68 back on {deadlineText}…”* — expect the current decimal-point format (`S/105.84`), i.e., `S/41.58` and `S/22.68`. Acceptable alternative: round the deposit to a whole number too (`S/106`), using whole numbers for the deposit, price, and refund. The current mix must not remain.
 
-- **Evidencia:** *“…el Sábado, 12 dic., 11:53 p. m.. Si no se junta…”* (capturas de confirmar). `fmtDeadline` termina en “p. m.” y la plantilla añade otro punto.
-- **Fix exacto:** en el string de `.readback .note`, cambiar `el ${deadlineText}.` por `el ${deadlineText.replace(/\.$/, '')}.`.
+### A-02 · Double period at the end of the readback date — Sev. 1
 
-### A-03 · La bodega viene prellenada con un nombre ajeno — Sev. 2
+- **Evidence:** *“…on Saturday, Dec. 12, 11:53 p.m.. If the group doesn’t reach…”* (Confirm screenshots). `fmtDeadline` ends in “p. m.” and the template adds another period.
+- **Exact fix:** In the `.readback .note` string, replace `el ${deadlineText}.` with `el ${deadlineText.replace(/\.$/, '')}.`.
 
-- **Evidencia:** usuario nuevo (sin localStorage) ve el input con “Bodega Quispe” ya escrito (`app-sin-cuenta-390.png`). Es el default de `useState(... || "Bodega Quispe")`: para cualquier bodeguero real es el negocio de otro, y puede confirmar una plaza con nombre equivocado.
-- **Fix exacto:** default `""` (solo `localStorage.getItem("ofelta_bodega") || ""`), mantener `placeholder="Ej. Bodega Quispe"`, y deshabilitar el primario de cuenta con `disabled={!bodega.trim()}` o error al tocar: *“Escribe el nombre de tu bodega”*.
+### A-03 · Shop name prefilled with someone else’s business name — Sev. 2
 
-### A-04 · Cableado de cabecera móvil y logo v1 — Sev. 1
+- **Evidence:** A new user (no localStorage) sees “Bodega Quispe” already entered in the field (`app-sin-cuenta-390.png`). This is the default in `useState(... || "Bodega Quispe")`: for a real shopkeeper, it’s someone else’s business, and they could confirm a spot under the wrong name.
+- **Exact fix:** Default to `""` (just `localStorage.getItem("ofelta_bodega") || ""`), keep `placeholder="Ej. Bodega Quispe"`, and disable the primary account button with `disabled={!bodega.trim()}` or show an error on tap: *“Enter your shop’s name”*.
 
-- **Evidencia:** `.app-head` mide 116 px de alto en móvil porque el chip “Sin cuenta aún” baja a una segunda fila como pastilla huérfana (`app-sin-cuenta-390.png`); la imagen de logo es `/logo-ofelta-icon.svg` (v1, ilegible a 40 px).
-- **Fix exacto:** en CSS, `@media (max-width:640px){ .app-head{flex-wrap:wrap} .chip-ok{white-space:nowrap} }` y en `App.tsx` cambiar el `src` del logo del header a `/logo-ofelta-icon-v2.svg`.
+### A-04 · Mobile header layout and v1 logo — Sev. 1
 
-### A-05 · Dos botones primarios verdes compiten sin cuenta — Sev. 2
+- **Evidence:** `.app-head` is 116 px tall on mobile because the “No account yet” chip wraps onto a second row as a lone pill (`app-sin-cuenta-390.png`); the logo image is `/logo-ofelta-icon.svg` (v1, illegible at 40 px).
+- **Exact fix:** In CSS, `@media (max-width:640px){ .app-head{flex-wrap:wrap} .chip-ok{white-space:nowrap} }`, and in `App.tsx`, change the header logo’s `src` to `/logo-ofelta-icon-v2.svg`.
 
-- **Evidencia:** estado sin cuenta muestra dos `.btn-primary` verdes de 74 px (alto por wrap a 2 líneas del texto de 20 px): “Crear mi cuenta con huella” (tarjeta 1) y “Primero crea tu cuenta con huella” (tarjeta 2 del pedido). Contradice la regla del sistema “una acción primaria por pantalla” y sugiere que el segundo también avanza.
-- **Fix exacto:** cuando `!auth`, el botón del pedido pasa a `btn-ghost block` (mismo texto, mismo alto mínimo 48 px); solo vuelve a `.btn-primary` con cuenta creada. Selector: clase condicional en el botón de la tarjeta “2 · Pedido abierto”.
+### A-05 · Two green primary buttons compete in the no-account state — Sev. 2
 
-### A-06 · El fallback de precio no se declara en Confirmar — Sev. 2
+- **Evidence:** The no-account state shows two green `.btn-primary` buttons, each 74 px tall (because the 20 px text wraps onto 2 lines): “Create my account with my fingerprint” (card 1) and “First, create your account with your fingerprint” (order card 2). This violates the system rule of “one primary action per screen” and suggests the second button also moves the user forward.
+- **Exact fix:** When `!auth`, switch the order button to `btn-ghost block` (same text, same minimum height of 48 px); restore `.btn-primary` only once the account is created. Selector: conditional class on the button in the “2 · Open order” card.
 
-- **Evidencia:** la tarjeta de pedido sí muestra “Precio de prueba — se actualiza al conectar.” cuando Reflector no responde (`app-pedido-1440.png`, corrección ya integrada), pero la lectura de vuelta de Confirmar no lleva ningún aviso y promete montos derivados de ese fallback como cifras exactas.
-- **Fix exacto:** dentro de `.readback`, tras la nota de devolución, agregar condicional: `{rate.source === "demo" && <div className="note">Precio de prueba — se actualiza al conectar.</div>}`.
+### A-06 · Confirm doesn’t disclose the fallback price — Sev. 2
 
-### A-07 · Panel técnico visible en superficie de bodeguero — Sev. 2
+- **Evidence:** The order card does display “Test price — updates when connected.” when Reflector doesn’t respond (`app-pedido-1440.png`, fix already integrated), but the Confirm readback gives no warning and promises amounts calculated from that fallback as exact figures.
+- **Exact fix:** Inside `.readback`, after the refund note, add this conditional: `{rate.source === "demo" && <div className="note">Precio de prueba — se actualiza al conectar.</div>}`.
 
-- **Evidencia:** `.dev-panel` (contrato, cuenta demo, fuente de la orden) se renderiza siempre al final de la columna lateral (`app-confirmar-1440.png`). En demo de hackathon es útil; en producción viola la regla cero-jerga.
-- **Fix exacto:** envolver el bloque en `{import.meta.env.DEV && (<div className="dev-panel">…</div>)}` en `App.tsx`.
+### A-07 · Technical panel visible in the shopkeeper interface — Sev. 2
 
-### A-08 · Tres escalas del mismo pedido demo conviven — Sev. 2
+- **Evidence:** `.dev-panel` (contract, demo account, order source) always renders at the bottom of the sidebar (`app-confirmar-1440.png`). It’s useful in a hackathon demo; in production, it violates the no-jargon rule.
+- **Exact fix:** Wrap the block in `{import.meta.env.DEV && (<div className="dev-panel">…</div>)}` in `App.tsx`.
 
-- **Evidencia:** landing anuncia 20 bodegas (hero y widget), el sello HTML del hero dice “32 BODEGAS”, y la orden leída de testnet usa tramos 2/4/6 (la app muestra “Faltan 5 para el mejor precio” con 1 dentro). El propio dev-panel ya lo confiesa (“tramos 2/4/6; la landing muestra un ejemplo 5/12/20”), pero las superficies del bodeguero no.
-- **Fix exacto:** (1) texto del sello en `LandingV2.tsx`: `32 BODEGAS` → `20 BODEGAS`; (2) alinear la orden demo a tramos 5/12/20 al momento de crearla/seedearla (parámetros `tier*Min` en la orden demo); mientras tanto, el widget de la landing debe rotularse “Ejemplo” en su etiqueta (`Pedido de hoy · Aceite 1L` → `Ejemplo · Aceite 1L`).
+### A-08 · Three different group sizes for the same demo order — Sev. 2
 
-### A-09 · Copy de error de registro menciona el modo demo (leído en código, no capturado) — Sev. 1
+- **Evidence:** The landing page advertises 20 shops (hero and widget), the hero’s HTML badge says “32 SHOPS,” and the order fetched from testnet uses 2/4/6 tiers (the app shows “5 more needed for the best price” with 1 already in). The dev panel itself acknowledges this (“2/4/6 tiers; the landing page shows a 5/12/20 example”), but the shopkeeper-facing screens don’t.
+- **Exact fix:** (1) Badge text in `LandingV2.tsx`: `32 BODEGAS` → `20 BODEGAS`; (2) align the demo order with the 5/12/20 tiers when creating/seeding it (`tier*Min` parameters in the demo order). In the meantime, label the landing page widget “Example” (`Pedido de hoy · Aceite 1L` → `Ejemplo · Aceite 1L`).
 
-- **Evidencia:** `doRegisterPasskey` catch en `App.tsx` fija el string *“No se creó la cuenta. Toca otra vez — o usa el modo demo de abajo. Tu plata no se movió.”* La primera mitad es microcopy correcta (culpa al sistema, siguiente paso); la mención al modo demo es interna y no debe llegar a producción.
-- **Fix exacto:** string de producción *“No se creó la cuenta. Toca otra vez — tu plata no se movió.”*, y dejar la variante con demo solo bajo `import.meta.env.DEV`.
+### A-09 · Registration error copy mentions demo mode (reviewed in code, not captured) — Sev. 1
 
-### Verificado correcto (sin hallazgo)
+- **Evidence:** The `doRegisterPasskey` catch in `App.tsx` sets the string *“Your account wasn’t created. Tap again — or use demo mode below. Your money hasn’t moved.”* The first half is good microcopy (puts responsibility on the system, gives a next step); the demo mode reference is internal and should not reach production.
+- **Exact fix:** Production string: *“Your account wasn’t created. Tap again — your money hasn’t moved.”* Keep the demo variant only under `import.meta.env.DEV`.
 
-- Botón primario de Confirmar: **64 px** medidos en móvil y desktop.
-- Sin overflow horizontal a 390 px (`scrollWidth` 375) — el hallazgo F-04 de la auditoría anterior está resuelto en la implementación actual.
-- `summary` de FAQ: **48 px** medidos — F-07 anterior resuelto.
-- Eyebrow del hero en móvil: una línea (“COMPRA GRUPADA · HOY”) — F-08 anterior resuelto.
-- Nota de fallback de precio (“Precio de prueba — se actualiza al conectar.”) visible en la tarjeta de pedido — F-06 anterior resuelto ahí (falta solo en Confirmar: A-06).
-- Lectura de vuelta presente y completa (bodega, producto, cantidad, monto, consecuencia con fecha) antes del toque final: cumple Nielsen #1/#5 en estructura; el problema es solo la aritmética de A-01.
+### Verified as Correct (No Findings)
 
-## Pendientes declarados (no capturados en esta auditoría)
+- Confirm primary button: measured at **64 px** on mobile and desktop.
+- No horizontal overflow at 390 px (`scrollWidth` 375) — finding F-04 from the previous audit is resolved in the current implementation.
+- FAQ `summary`: measured at **48 px** — previous F-07 resolved.
+- Mobile hero eyebrow: one line (“GROUP BUY · TODAY”) — previous F-08 resolved.
+- Fallback price note (“Test price — updates when connected.”) visible on the order card — previous F-06 resolved there (missing only on Confirm: A-06).
+- Readback present and complete (shop, product, quantity, amount, outcome with date) before the final tap: the structure meets Nielsen #1/#5; the only issue is the arithmetic in A-01.
 
-- **Estado “listo” (plaza guardada):** requiere ejecutar un commit; no se hizo por instrucción de no transaccionar. Capturar en la próxima demo del principal con cuenta demo ya fondeada.
-- **Estado error de registro:** requiere disparar WebAuthn y cancelarlo en el prompt del SO; el copy fue auditado desde código (A-09).
-- **Pasada a 200% de zoom y lector de pantalla:** ejecutada en la Iteración 12 (ver sección siguiente); el lector de pantalla real (NVDA/VoiceOver) sigue pendiente.
+## Outstanding Items (Not Captured in This Audit)
 
----
-
-## Iteración 12 — Accesibilidad: zoom 200% y reduced-motion (ejecutada)
-
-**Método:** Brave del usuario contra `http://127.0.0.1:5173`. Zoom 200% emulado con viewport CSS de **720×450** (1440/2) — mismo layout que produce el zoom del navegador. Reduced-motion emulado con `emulateMedia({reducedMotion:'reduce'})` + recarga, verificado por DOM (`matchMedia('(prefers-reduced-motion: reduce)').matches === true`). Capturas: `landing-zoom720.png`, `app-zoom720.png`, `hero-reduced-motion-700.png` (SVG abierto como documento, con la preferencia activa desde el primer frame).
-
-**Zoom 200% (viewport efectivo 720 px):**
-- Landing: pasa a una columna (breakpoint 1024), H1 medido **61,2 px**, sin overflow horizontal (`scrollWidth` 705 < 720). Eyebrow en una línea, CTAs en fila sin cortarse. **Sin hallazgos.**
-- App: columna única de 480 px centrada (margen lateral ~120 px por lado a 720 px — comportamiento responsive correcto a zoom, no defecto); primario medido **64 px**; chip de cuenta en una línea. **Sin hallazgos nuevos.**
-- Nota: a 720 px la ilustración del hero queda bajo el pliegue (esperado: es material de scroll, no contenido crítico) y el texto de sus etiquetas rinde ≈24 px (672 px de render × 36/1000) — sobre el piso de 20 px.
-
-**Reduced-motion:**
-- App/landing HTML: `transitionDuration` computada de `.btn-amber` = **`0s, 0s`** (los tokens anulan `--motion-fast`/`--motion-panel` bajo la media query). `matchMedia` confirma la preferencia activa.
-- SVG del hero (documento propio): `getAnimations()` sobre las tres etiquetas = **[0, 0, 0]** y opacidad computada de la etiqueta 3 = **1** a los 350 ms de cargar — la animación interna se anula y el estado final se ve desde el primer frame (`hero-reduced-motion-700.png`).
-
-**Hallazgo A-11 (sev. 2) — el widget demo de la landing sigue animando contenido bajo reduced-motion:** el `PriceDemo`/`LandingPriceWidget` actualiza el precio y anuncia por `aria-live` cada 2,4 s sin consultar la preferencia; para lectores de pantalla es una interrupción periódica aunque no haya movimiento visual. **Fix exacto:** en el `useEffect` del widget, salir temprano si `window.matchMedia('(prefers-reduced-motion: reduce)').matches` y dejar el estado final estático (20 bodegas, S/41); el botón “+1 bodega” puede seguir funcionando por toque manual.
-
-**No verificado (declarado):** lector de pantalla real (NVDA/VoiceOver) en app y landing; zoom 200% sobre el *panel* (no construido); comportamiento del prompt WebAuthn con zoom/reduced-motion activos (depende del SO, fuera de la página).
+- **“Done” state (spot saved):** Requires executing a commit; none was executed per the instruction not to submit transactions. Capture during the lead agent’s next demo with a prefunded demo account.
+- **Registration error state:** Requires triggering WebAuthn and canceling at the OS prompt; the copy was audited in the code (A-09).
+- **200% zoom and screen reader review:** Conducted in Iteration 12 (see next section); testing with an actual screen reader (NVDA/VoiceOver) remains pending.
 
 ---
 
-## Iteración 9 — Spec exacta de los estados “listo” y “error” (sin capturar: requieren commit / WebAuthn)
+## Iteration 12 — Accessibility: 200% zoom and reduced motion (completed)
 
-El principal verificó en navegador que la lectura de vuelta ya reconcilia (`S/105.84 guardados hoy · Si el precio baja a S/41.58, te devuelven S/22.68 el Sábado, 12 dic., 11:53 p. m.`, sin doble punto). Estos dos estados no se capturaron acá por instrucción (no ejecutar commits nuevos; el error de registro exige disparar el prompt WebAuthn del SO). Lo siguiente es la **spec cerrada** para implementarlos/capturarlos sin inventar nada — todo valor sale del código actual de `App.tsx`/`app.css` salvo donde se marca **cambio**.
+**Method:** User’s Brave browser against `http://127.0.0.1:5173`. Emulated 200% zoom with a **720×450** CSS viewport (1440/2) — the same layout browser zoom produces. Emulated reduced motion with `emulateMedia({reducedMotion:'reduce'})` + reload, verified via the DOM (`matchMedia('(prefers-reduced-motion: reduce)').matches === true`). Screenshots: `landing-zoom720.png`, `app-zoom720.png`, `hero-reduced-motion-700.png` (SVG opened as a document, with the preference active from the first frame).
 
-### Estado LISTO — “Plaza guardada ✓”
+**200% zoom (effective viewport: 720 px):**
+- Landing page: switches to one column (1024 breakpoint), H1 measured **61.2 px**, no horizontal overflow (`scrollWidth` 705 < 720). Eyebrow on one line, CTAs in a row without clipping. **No findings.**
+- App: single centered 480 px column (side margins of ~120 px each at 720 px — correct responsive behavior under zoom, not a defect); primary element measured **64 px**; account chip on one line. **No new findings.**
+- Note: at 720 px, the hero illustration falls below the fold (expected: scrollable material, not critical content), and its label text renders at ≈24 px (672 px rendered × 36/1000) — above the 20 px minimum.
 
-**Layout**
+**Reduced motion:**
+- App/landing page HTML: computed `transitionDuration` for `.btn-amber` = **`0s, 0s`** (the tokens override `--motion-fast`/`--motion-panel` under the media query). `matchMedia` confirms the preference is active.
+- Hero SVG (standalone document): `getAnimations()` on the three labels = **[0, 0, 0]** and computed opacity of label 3 = **1** at 350 ms after load — the internal animation is disabled, and the final state is visible from the first frame (`hero-reduced-motion-700.png`).
 
-| Elemento | Desktop (≥1024 px) | Móvil (<1024 px) |
-|---|---|---|
-| Contenedor | `section.card.screen-card` en la columna principal del grid 2 columnas (1fr + 380 px); ancho medido en captura de Confirmar: **660 px** | Tarjeta a todo el ancho de `.app-col` (390 − 2×20 px de padding = 350 px) |
-| Orden en pantalla | 1° tarjeta “1 · Tu bodega” (si aplica) → 2° tarjeta de éxito → lateral: Mis pedidos + dev-panel | Cuenta → éxito → Mis pedidos (scroll) |
-| Check | SVG inline **96×96 px**: círculo `--color-market` r=44, path `M28 50 l14 14 26-30` blanco, `stroke-width=9`, linecap/linejoin round | Idéntico, 96×96 px centrado |
-| Frase de estado | Nunito **20 px / 900**, centrada, margen superior 12 px | Idéntica; wrap a 2–3 líneas permitido |
-| Nota | `.note` 17 px, `--color-ink-soft`, centrada | Idéntica |
-| Acción única | `btn-ghost block` “Ver el pedido” (mín. **48 px** de alto) | Idéntica, ancho completo |
-| Accesibilidad | `aria-live="polite"` en la sección: el lector anuncia la frase completa sin navegar | Ídem |
+**Finding A-11 (sev. 2) — the landing page demo widget still animates content with reduced motion enabled:** `PriceDemo`/`LandingPriceWidget` updates the price and announces it via `aria-live` every 2.4 s without checking the preference; for screen reader users, this is a periodic interruption even without visual motion. **Exact fix:** in the widget’s `useEffect`, return early if `window.matchMedia('(prefers-reduced-motion: reduce)').matches` and leave the final state static (20 stores, S/41); the “+1 store” button can still respond to manual taps.
 
-**Copy literal (plantilla actual del código):**
+**Not verified (disclosed):** actual screen reader (NVDA/VoiceOver) on the app and landing page; 200% zoom on the *panel* (not built); WebAuthn prompt behavior with zoom/reduced motion enabled (OS-dependent, outside the page).
 
-- Frase: `Plaza guardada ✓ · Entraron {n} bodegas · Cierra el {deadlineText}` — p. ej. “Plaza guardada ✓ · Entraron 2 bodegas · Cierra el Sábado, 12 dic., 11:53 p. m.”
-- Nota: “Te avisamos acá mismo cuando se junte el pedido o te devolvamos la plata.”
-- Botón: “Ver el pedido” → vuelve al paso “pedido” (sin perder la plaza ya guardada).
+---
 
-**Jerarquía:** el check (96 px) es el único héroe; la frase es el segundo nivel; no hay precio gigante en esta pantalla (el monto ya se leyó en Confirmar). Ningún elemento técnico visible en la superficie del bodeguero (hash/tx solo en dev-panel).
+## Iteration 9 — Exact specs for the “ready” and “error” states (not captured: require a commit / WebAuthn)
 
-**Criterios de aceptación verificables en captura (1440 y 390):**
-1. Check circular verde de 96×96 px centrado, sin recortes.
-2. La frase contiene ✓, conteo de bodegas y fecha con día+hora; el conteo **coincide** con los dots rellenos de la tarjeta de pedido al volver (“Ver el pedido”). Ojo: el código actual calcula `{count + commits.length}` — si `readOrder` posterior al commit ya incluye la plaza nueva, la frase sobrecuenta en 1: verificar contra los dots y, si difiere, cambiar a solo `{count}`.
-3. Único botón visible en la tarjeta: ghost “Ver el pedido” de ≥48 px.
-4. Sin scroll horizontal (`scrollWidth ≤ innerWidth` a 390 px) y sin términos wallet/hash/USDC en la tarjeta.
+The lead verified in the browser that the readback now reconciles (`S/105.84 saved today · If the price drops to S/41.58, you’ll get S/22.68 back on Saturday, Dec 12, 11:53 p.m.`, no double period). These two states were not captured here per instructions (do not execute new commits; the registration error requires triggering the OS WebAuthn prompt). Below is the **finalized spec** for implementing/capturing them without inventing anything — all values come from the current `App.tsx`/`app.css` code unless marked **change**.
 
-### Estado ERROR — alerta sobre las tarjetas
+### READY state — “Spot saved ✓”
 
 **Layout**
 
-| Elemento | Desktop (≥1024 px) | Móvil (<1024 px) |
+| Element | Desktop (≥1024 px) | Mobile (<1024 px) |
 |---|---|---|
-| Contenedor | `div.alert-error[role="alert"]` **sobre** el grid de 2 columnas, ancho de `.app-col` (1120 px) | Mismo lugar, ancho de columna 350 px; debe verse **sin scroll** al aparecer (está antes de las tarjetas) |
-| Caja | Fondo `--color-error-tint` `#FDECEA`, texto `--color-error` `#B42318`, radio **16 px**, padding **16 px**, peso 800, margen inferior 16 px | Idéntico |
-| Tipografía | Hereda cuerpo 18 px (≥17 px ✓); contraste 6,12:1 (paper) / 6,57:1 (white) por `contrast.cjs` | Idéntica |
+| Container | `section.card.screen-card` in the main column of the 2-column grid (1fr + 380 px); width measured in the Confirm screenshot: **660 px** | Card spans the full width of `.app-col` (390 − 2×20 px padding = 350 px) |
+| Screen order | 1st card “1 · Your store” (if applicable) → 2nd card: success → sidebar: My orders + dev-panel | Account → success → My orders (scroll) |
+| Checkmark | Inline SVG **96×96 px**: `--color-market` circle r=44, white path `M28 50 l14 14 26-30`, `stroke-width=9`, round linecap/linejoin | Same, 96×96 px centered |
+| Status message | Nunito **20 px / 900**, centered, 12 px top margin | Same; may wrap to 2–3 lines |
+| Note | `.note` 17 px, `--color-ink-soft`, centered | Same |
+| Single action | `btn-ghost block` “View order” (min. height **48 px**) | Same, full width |
+| Accessibility | `aria-live="polite"` on the section: the screen reader announces the full message without navigation | Same |
 
-**Copy literal por sitio de fallo (strings actuales del código):**
+**Exact copy (current code template):**
 
-| Disparo | String exacto |
+- Message: `Spot saved ✓ · {n} stores joined · Closes on {deadlineText}` — e.g., “Spot saved ✓ · 2 stores joined · Closes on Saturday, Dec 12, 11:53 p.m.”
+- Note: “We’ll let you know right here when the order comes together or we refund your money.”
+- Button: “View order” → returns to the “order” step (without losing the saved spot).
+
+**Hierarchy:** the checkmark (96 px) is the sole focal point; the message is secondary; there is no oversized price on this screen (the amount was already shown on Confirm). No technical elements are visible in the store owner’s interface (hash/tx only in dev-panel).
+
+**Acceptance criteria verifiable in screenshots (1440 and 390):**
+1. Centered green circular checkmark, 96×96 px, with no clipping.
+2. The message includes ✓, the store count, and the date with day+time; the count **matches** the filled dots on the order card upon returning (“View order”). Note: the current code calculates `{count + commits.length}` — if the post-commit `readOrder` already includes the new spot, the message overcounts by 1: check against the dots and, if they differ, switch to `{count}` alone.
+3. Only one button visible on the card: ghost “View order,” ≥48 px tall.
+4. No horizontal scrolling (`scrollWidth ≤ innerWidth` at 390 px) and no wallet/hash/USDC terminology on the card.
+
+### ERROR state — alert above the cards
+
+**Layout**
+
+| Element | Desktop (≥1024 px) | Mobile (<1024 px) |
+|---|---|---|
+| Container | `div.alert-error[role="alert"]` **above** the 2-column grid, spanning the width of `.app-col` (1120 px) | Same position, 350 px column width; must be visible **without scrolling** when it appears (before the cards) |
+| Box | Background `--color-error-tint` `#FDECEA`, text `--color-error` `#B42318`, radius **16 px**, padding **16 px**, weight 800, bottom margin 16 px | Same |
+| Typography | Inherits 18 px body text (≥17 px ✓); contrast 6.12:1 (paper) / 6.57:1 (white) per `contrast.cjs` | Same |
+
+**Exact copy by failure point (current code strings):**
+
+| Trigger | Exact string |
 |---|---|
-| Registro passkey cancelado/fallido | “No se creó la cuenta. Toca otra vez — o usa el modo demo de abajo. Tu plata no se movió.” → **cambio A-09:** en producción quitar la cláusula demo: “No se creó la cuenta. Toca otra vez — tu plata no se movió.” |
-| Preparar cuenta demo falló | “No se pudo preparar la cuenta demo. Toca otra vez.” |
-| Guardar plaza falló | “No se guardó. Toca otra vez — tu plata no se movió.” |
+| Passkey registration canceled/failed | “Your account wasn’t created. Tap again — or use the demo mode below. Your money hasn’t moved.” → **change A-09:** in production, remove the demo clause: “Your account wasn’t created. Tap again — your money hasn’t moved.” |
+| Demo account setup failed | “Couldn’t set up the demo account. Tap again.” |
+| Failed to save spot | “Your spot wasn’t saved. Tap again — your money hasn’t moved.” |
 
-**Jerarquía:** la alerta es el único elemento rojo de la pantalla y va **antes** que cualquier tarjeta; el botón que falló queda en su sitio (no se mueve ni se redibuja) para que el reintento sea el mismo gesto. Debajo de la alerta no se muestra ningún detalle técnico al bodeguero.
+**Hierarchy:** the alert is the only red element on the screen and comes **before** any card; the button that failed stays in place (no movement or redraw) so retrying takes the same gesture. No technical details are shown to the store owner below the alert.
 
-**Hallazgo asociado A-10 (sev. 2):** la lista `.log` bajo el input de la bodega imprime mensajes crudos del error (p. ej. el `e.message` de WebAuthn) en la misma superficie. **Fix exacto:** en producción no renderizar `ul.log` — envolver en `{import.meta.env.DEV && <ul className="log">…</ul>}` o sanear cada entrada al string de usuario equivalente (los tres de la tabla). Aceptación: provocar cancelación del prompt en la demo del principal vía DEV y confirmar que la única superficie visible es la alerta; en build de producción la lista no existe en el DOM.
+**Related finding A-10 (sev. 2):** the `.log` list below the store input displays raw error messages (e.g., WebAuthn’s `e.message`) in the same interface. **Exact fix:** do not render `ul.log` in production — wrap it in `{import.meta.env.DEV && <ul className="log">…</ul>}` or sanitize each entry to the equivalent user-facing string (the three in the table). Acceptance: trigger prompt cancellation in the lead’s demo via DEV and confirm that only the alert is visible; in the production build, the list does not exist in the DOM.
 
-**Criterios de aceptación verificables en captura (1440 y 390):**
-1. Alerta visible sin scroll en móvil; texto envuelve en ≤3 líneas a 390 px sin cortarse.
-2. Ningún código, hash, dirección ni mensaje de excepción crudo fuera del dev-panel (y en producción, ni ahí).
-3. El botón que falló sigue habilitado (salvo durante el envío, donde dice “Guardando…”/opacidad .55) y el reintento es el mismo toque.
+**Acceptance criteria verifiable in screenshots (1440 and 390):**
+1. Alert visible without scrolling on mobile; text wraps to ≤3 lines at 390 px without clipping.
+2. No code, hash, address, or raw exception message outside the dev-panel (and in production, not even there).
+3. The button that failed remains enabled (except during submission, when it reads “Saving…”/opacity .55), and retrying takes the same tap.
 
-### Spot de vacío — `vacio-ofelta.svg`
+### Empty-state spot illustration — `vacio-ofelta.svg`
 
-`frontend/public/illustrations/vacio-ofelta.svg` (480×360): toldo de franjas del que cuelga una etiqueta en blanco y una **caja abierta y vacía** con interior punteado; mismo trazo (tinta 6–7 px) y paleta v2/v3. Verificado a 320 px (se lee “puesto sin mercadería”) y a 96 px (silueta toldo+caja reconocible; la etiqueta se funde con el festón, aceptable a ese tamaño — evidencia en `design/screenshots/vacio-320.png` y `vacio-96.png`).
+`frontend/public/illustrations/vacio-ofelta.svg` (480×360): a striped awning with a blank tag hanging from it and an **open, empty box** with a dotted interior; same linework (6–7 px ink strokes) and v2/v3 palette. Verified at 320 px (reads as “stall with no merchandise”) and 96 px (recognizable awning+box silhouette; the tag blends into the scalloped edge, acceptable at that size — evidence in `design/screenshots/vacio-320.png` and `vacio-96.png`).
 
-Integración especificada para “Mis pedidos” vacío: imagen de **120×90 px** centrada sobre el texto actual, estructura `<div class="empty-state">{img}<p>…</p></div>` con el copy vigente: “Todavía no guardaste ninguna plaza. Cuando lo hagas, aparece acá con su estado en palabras simples.” Aceptación: a 390 px la imagen no desborda la tarjeta (350 px útiles) y el texto sigue en 17 px.
+Specified integration for the empty “My orders” state: **120×90 px** image centered above the current text, structure `<div class="empty-state">{img}<p>…</p></div>` with the existing copy: “You haven’t saved a spot yet. When you do, it’ll appear here with its status in plain language.” Acceptance: at 390 px, the image does not overflow the card (350 px usable width), and the text remains at 17 px.
 
 ---
 
-## Iteración 13 — Auditoría del estado “listo” real (`qa-app-listo-1440.png`)
+## Iteration 13 — Audit of the Actual “Ready” State (`qa-app-listo-1440.png`)
 
-Estado capturado por el agente principal tras un commit demo real on-chain (hash visible solo en el panel técnico, como corresponde). La captura recibida es un recorte de 1403×744 px centrado en la tarjeta de éxito y la columna lateral; los criterios de la spec de Iteración 9 se contrastan contra ella, declarando al final lo que este recorte **no** permite verificar.
+The main agent captured this state after a real on-chain demo commit (hash visible only in the technical panel, as intended). The screenshot received is a 1403×744 px crop centered on the success card and sidebar. The audit checks it against the Iteration 9 spec and lists at the end what the crop **cannot** verify.
 
-**Conforme a spec:** check verde circular centrado (diámetro ≈88–96 px a esta escala de captura, dentro de la tolerancia de la spec de 96 px); frase de estado completa en una sola lectura (“Plaza guardada ✓ · Entraron 5 bodegas · Cierra el Sábado, 12 dic., 11:53 p. m.”) sin doble punto; nota de aviso debajo; único botón de la tarjeta = ghost “Ver el pedido” a todo el ancho; entrada en “Mis pedidos” con avatar, “2 cajas · S/105.84 guardados · Plaza guardada ✓”; ningún término wallet/hash/USDC en la superficie del bodeguero (todo eso vive solo en el dev-panel).
+**Meets spec:** centered circular green checkmark (≈88–96 px in diameter at this screenshot scale, within tolerance of the 96 px spec); complete status message readable at a glance (“Spot reserved ✓ · 5 stores joined · Closes Saturday, Dec 12, 11:53 p.m.”) with no double period; notification note below; the card’s only button is a full-width “View order” ghost button; “My orders” entry with avatar and “2 cases · S/105.84 set aside · Spot reserved ✓”; no wallet/hash/USDC terminology in the store owner’s interface (all of it appears only in the dev-panel).
 
-### Hallazgos
+### Findings
 
-**L-01 (sev. 3) — El conteo de la frase no coincide con la orden real.** La frase dice “Entraron **5 bodegas**”, pero la orden on-chain del demo tiene exactamente **1 participante** al momento de la captura anterior al commit (la cuenta demo) y el commit recién hecho es de esa misma cuenta: bodegas distintas = 2 como máximo, no 5. El código compone el número como `{count + commits.length}` (participantes leídos de la cadena **más** commits locales de la sesión), así que cada commit repetido de la misma bodega infla el conteo como si fueran bodegas nuevas — exactamente el criterio de aceptación nº 2 de la spec de Iteración 9 (“el conteo coincide con los dots rellenos”). Además, si tras el commit `readOrder` refresca y ya incluye a la cuenta, el `+ commits.length` la cuenta dos veces. **Fix exacto:** en `App.tsx`, frase de éxito con solo `{count}` (participantes únicos leídos de la cadena tras el refresh): `Plaza guardada ✓ · Entraron {count} bodegas · Cierra el {deadlineText}`. Aceptación: el número de la frase = puntos rellenos visibles al volver con “Ver el pedido”, en la misma captura.
+**L-01 (sev. 3) — The count in the status message does not match the actual order.** The message says “**5 stores** joined,” but the on-chain demo order had exactly **1 participant** (the demo account) at the time of the pre-commit screenshot, and the latest commit came from that same account: at most 2 distinct stores, not 5. The code calculates the number as `{count + commits.length}` (participants read from the chain **plus** local commits from the session), so each repeat commit from the same store inflates the count as if a new store had joined. This is precisely what acceptance criterion No. 2 of the Iteration 9 spec addresses (“the count matches the filled dots”). Also, if `readOrder` refreshes after the commit and already includes the account, `+ commits.length` counts it twice. **Exact fix:** in `App.tsx`, use only `{count}` in the success message (unique participants read from the chain after the refresh): `Plaza guardada ✓ · Entraron {count} bodegas · Cierra el {deadlineText}`. Acceptance: the number in the message = the number of filled dots visible after returning via “View order,” in the same screenshot.
 
-**L-02 (sev. 2) — La nota de aviso hereda el estilo del titular.** En la captura, “Te avisamos acá mismo cuando se junte el pedido o te devolvamos la plata.” se renderiza al mismo peso/tamaño que la frase principal (20 px/900, tinta), porque `.success-check p` (0,1,1) gana a `.note` (0,1,0). La spec pedía nota subordinada (17 px, `--color-ink-soft`, peso normal). **Fix exacto (CSS):** agregar `.success-check p.note { font-size: 17px; font-weight: 600; color: var(--color-ink-soft); }` en `app.css`, después de la regla `.success-check p`.
+**L-02 (sev. 2) — The notification note inherits the headline style.** In the screenshot, “We’ll let you know right here when the group order fills up or we refund your money.” appears at the same weight and size as the main message (20 px/900, ink) because `.success-check p` (0,1,1) overrides `.note` (0,1,0). The spec called for a visually secondary note (17 px, `--color-ink-soft`, normal weight). **Exact fix (CSS):** add `.success-check p.note { font-size: 17px; font-weight: 600; color: var(--color-ink-soft); }` to `app.css` after the `.success-check p` rule.
 
-**L-03 (sev. 2) — Los logs de fondeo con jerga quedaron a la vista sobre la tarjeta de éxito.** Sobre la tarjeta de éxito se ven cuatro líneas cream: “Consiguiendo XLM de prueba…”, “Abriendo espacio para dólares de prueba…”, “Cambiando XLM por dólares de prueba en la red…” y “Cuenta lista. Ya puedes guardar tu plaza.” Son el `.log` de la tarjeta de cuenta (hallazgo A-10 de la iteración anterior, aún visible en este estado). “XLM/dólares” en superficie del bodeguero viola la regla cero-jerga. **Fix exacto:** el de A-10 — no renderizar `ul.log` fuera de DEV (`{import.meta.env.DEV && …}`), o sanear los textos de `fundDemoAccount` a “Preparando tu cuenta de prueba…”.
+**L-03 (sev. 2) — Jargon-heavy funding logs remain visible above the success card.** Four cream-colored lines appear above the success card: “Getting test XLM…”, “Making room for test dollars…”, “Exchanging XLM for test dollars on the network…”, and “Account ready. You can reserve your spot now.” These come from the account card’s `.log` (finding A-10 from the previous iteration, still visible in this state). “XLM/dollars” in the store owner’s interface violates the zero-jargon rule. **Exact fix:** same as A-10 — do not render `ul.log` outside DEV (`{import.meta.env.DEV && …}`), or simplify the `fundDemoAccount` messages to “Setting up your test account…”.
 
-**L-04 (sev. 1) — El éxito no nombra el monto guardado.** La frase de estado dice bodegas y cierre, pero no cuánto quedó guardado; el monto (“S/105.84 guardados”) solo se lee en la fila de Mis pedidos. La spec pedía frase completa con estado; el monto es parte del estado que el bodeguero quiere confirmar de un vistazo. **Fix exacto (copy):** cambiar la frase a `Plaza guardada ✓ · {solesExact(depositPen)} guardados · Cierra el {deadlineText}` y mover el conteo a la nota: “Somos {count} bodegas en el pedido. Te avisamos acá cuando se junte o te devolvamos la plata.” (aplicar junto con L-01 para no duplicar números).
+**L-04 (sev. 1) — The success message omits the amount set aside.** The status message gives the store count and closing time but not the amount set aside; the amount (“S/105.84 set aside”) appears only in the My orders row. The spec called for a complete status message; the amount is part of what the store owner wants to confirm at a glance. **Exact fix (copy):** change the message to `Plaza guardada ✓ · {solesExact(depositPen)} guardados · Cierra el {deadlineText}` and move the count to the note: “There are {count} stores in this order. We’ll let you know here when it fills up or we refund your money.” (Apply together with L-01 to avoid duplicate counts.)
 
-**No verificable desde esta captura (declarado):** el recorte no muestra la cabecera de la app ni el ancho completo a 1440 (no se puede medir el check en px CSS exactos ni confirmar el grid 2 columnas completo), ni el estado en móvil (sin scroll/alerta: no aplica acá). La captura móvil del estado listo sigue pendiente para el principal; el criterio “sin scroll horizontal” sí se verificó en la Iteración 12 (`scrollWidth` 375 < 390 en confirmar).
+**Not verifiable from this screenshot (declared):** the crop does not show the app header or the full width at 1440 (so the checkmark cannot be measured in exact CSS pixels, nor can the full 2-column grid be confirmed). It also does not show the mobile state (no scrolling/alert: not applicable here). The main agent still needs to capture the mobile ready state; the “no horizontal scrolling” criterion was verified in Iteration 12 (`scrollWidth` 375 < 390 on the confirmation screen).

@@ -1,53 +1,55 @@
-# OFELTA — Arquitectura de información
+# OFELTA — Information Architecture
 
-Tres superficies, un solo lenguaje. La landing cuenta una historia en 5 actos; la app del bodeguero ejecuta un paso por pantalla; el panel (especificado, **no construido**) opera el pedido. Presupuesto cognitivo por pantalla = contrato para implementar: si una pantalla nueva no cabe en su presupuesto, no se agrega el elemento — se parte la pantalla.
+> Historical design record. For current behavior, see the [documentation map](../docs/README.md).
 
-## 1. Mapa de la landing (5 actos + cierre)
+Three interfaces, one language. The landing page tells a story in 5 acts; the shopkeeper app handles one step per screen; the dashboard (specified, **not built**) manages the order. Each screen’s cognitive budget is an implementation contract: if a new screen exceeds its budget, don’t add the element—split the screen.
 
-| Acto | ID | Titular exacto | Dibujo que explica | Una sola idea |
+## 1. Landing Page Map (5 Acts + Closing)
+
+| Act | ID | Exact headline | Explanatory illustration | One idea |
 |---|---|---|---|---|
-| Hero | L-01 | «JUNTOS BAJA. SOLO, NO.» | `hero-ofelta.svg` (escalera de etiquetas) | Juntarse baja el precio |
-| Problema | L-02 | «DE A POCOS, PAGAS DE MÁS.» | Etiqueta S/52 “COMPRANDO SOLA” | Comprar solo sale caro |
-| Mecanismo | L-03 | «SE JUNTAN. BAJA. RECOGES.» | `mecanismo-ofelta.svg` (3 viñetas + devolución) | El ciclo completo, sin leer |
-| Tu plata | L-04 | «TU PLATA NO SE SUELTA HASTA QUE SE JUNTE.» | `plata-guardada.svg` | Custodia con fecha de vuelta |
-| Recojo | L-05 | «EL LUNES, TU CAJA.» | `recojo-ofelta.svg` | La mercadería llega a tu punto |
-| Distribuidora | L-06 | «TU CAMIÓN SALE LLENO. TU PAGO, SEGURO.» | — (telón oscuro, etiquetas mono) | Volumen sin fiado incobrable |
-| Preguntas | L-07 | «LO QUE TODOS PREGUNTAN.» | — | Miedos respondidos con fecha y monto |
-| Cierre | L-08 | «MAÑANA BAJA OTRA VEZ.» | Festón + campo | Volver mañana al pedido de hoy |
+| Hero | L-01 | “TOGETHER, THE PRICE DROPS. ALONE, IT DOESN’T.” | `hero-ofelta.svg` (staircase of price tags) | Joining forces lowers the price |
+| Problem | L-02 | “BUY A LITTLE AT A TIME, PAY TOO MUCH.” | S/52 price tag marked “BUYING ALONE” | Buying alone is expensive |
+| How it works | L-03 | “YOU TEAM UP. THE PRICE DROPS. YOU PICK UP.” | `mecanismo-ofelta.svg` (3 panels + refund) | The full cycle, no reading required |
+| Your money | L-04 | “YOUR MONEY STAYS PUT UNTIL ENOUGH SHOPS JOIN.” | `plata-guardada.svg` | Money held for safekeeping, with a refund date |
+| Pickup | L-05 | “MONDAY, YOUR BOX IS READY.” | `recojo-ofelta.svg` | The goods arrive at your pickup point |
+| Distributor | L-06 | “YOUR TRUCK LEAVES FULL. YOUR PAYMENT IS SECURE.” | — (dark backdrop, monospaced labels) | Volume without bad debt from credit sales |
+| Questions | L-07 | “WHAT EVERYONE ASKS.” | — | Concerns addressed with dates and amounts |
+| Closing | L-08 | “TOMORROW, THE PRICE DROPS AGAIN.” | Bunting + field | Come back tomorrow to today’s order |
 
-Nav (header sobre field): CÓMO BAJA · TU PLATA · RECOJO · PREGUNTAS + CTA ámbar “Guardar mi plaza”. En móvil <860 px los enlaces desaparecen y queda logo + CTA (verificado en captura).
+Navigation (header over field): HOW THE PRICE DROPS · YOUR MONEY · PICKUP · QUESTIONS + amber “Save my spot” CTA. On mobile at <860 px, the links disappear, leaving the logo + CTA (verified in a screenshot).
 
-## 2. App del bodeguero (implementada hoy en `App.tsx`)
+## 2. Shopkeeper App (Currently Implemented in `App.tsx`)
 
-Flujo lineal de 4 pasos visibles; no hay navegación por tabs ni menú: se avanza con el botón primario y se retrocede con “Salir sin guardar” / “Ver el pedido”.
+A linear flow with 4 visible steps; no tabs or menu. Use the primary button to advance and “Exit without saving” / “View order” to go back.
 
-| Paso | Pantalla | Elementos visibles (máx.) | Acción primaria única | Criterio de aceptación verificable |
+| Step | Screen | Visible elements (max.) | Single primary action | Verifiable acceptance criteria |
 |---|---|---|---|---|
-| 1 | Tu bodega: nombre + crear cuenta (huella o demo PC) | 6 (título, label, input, botón, nota huella/patrón, botón demo) | “Crear mi cuenta con huella” 64 px | Input ≥64 px alto, texto ≥18 px; sin cuenta el paso 2 no confirma |
-| 2 | Pedido abierto: precio gigante, dots, tramos, cantidad | 9 (label, precio, dots, estado, cierre, 3 tramos, stepper+total, primario) | “Guardar mi plaza” 64 px | Precio en soles tabular ≥48 px; “Faltan N” siempre con texto; stepper 64×64 con aria-label |
-| 3 | Confirmar: lectura de vuelta | 5 (bodega+producto, monto hoy, nota devolución, primario, ghost) | “Sí, guardar mi plaza” / “Confirmar con tu huella” | Monto y consecuencia (qué vuelve y cuándo) visibles **antes** del toque final |
-| 4 | Plaza guardada | 3 (check 96 px, frase de estado, ghost volver) | “Ver el pedido” (ghost) | Frase completa con bodegas dentro + fecha de cierre; `aria-live` anuncia el éxito |
+| 1 | Your shop: name + account creation (fingerprint or PC demo) | 6 (title, label, input, button, fingerprint/pattern note, demo button) | “Create my account with my fingerprint” 64 px | Input ≥64 px tall, text ≥18 px; step 2 cannot confirm without an account |
+| 2 | Open order: oversized price, dots, tiers, quantity | 9 (label, price, dots, status, closing time, 3 tiers, stepper+total, primary button) | “Save my spot” 64 px | Price in soles with tabular figures ≥48 px; “N more needed” always shown as text; 64×64 stepper with aria-label |
+| 3 | Confirm: review details | 5 (shop+product, amount today, refund note, primary button, ghost button) | “Yes, save my spot” / “Confirm with your fingerprint” | Amount and outcome (what gets refunded and when) visible **before** the final tap |
+| 4 | Spot saved | 3 (96 px check mark, status sentence, ghost back button) | “View order” (ghost) | Complete sentence with the number of shops participating + closing date; `aria-live` announces success |
 
-**Presupuestos transversales (app):** 1 acción primaria por pantalla · targets ≥48 px (primario 64 px) · texto ≥17 px siempre · máximo 5 tamaños de fuente por pantalla · cero términos técnicos en la superficie (wallet/hash/USDC prohibidos).
+**App-wide budgets:** 1 primary action per screen · tap targets ≥48 px (primary 64 px) · text always ≥17 px · maximum 5 font sizes per screen · zero technical terms in the UI (wallet/hash/USDC prohibited).
 
-## 3. Panel asociación/distribuidora (especificado, NO construido)
+## 3. Association/Distributor Dashboard (Specified, NOT Built)
 
-| ID | Pantalla | Propósito | Presupuesto |
+| ID | Screen | Purpose | Budget |
 |---|---|---|---|
-| P-01 | Tablero | Pedidos abiertos/cerrados + alertas de umbral | 1 tabla, ≤8 filas visibles sin scroll |
-| P-02 | Crear pedido | Producto, tramos, umbral, cierre, punto de entrega | Formulario en 1 vista; confirmar con lectura de vuelta igual que B-03 |
-| P-03 | Participantes | Quién puso cuánto (montos en soles) | Tabla densa permitida; ≥16 px |
-| P-04 | Cerrar pedido | Checklist umbral→pago, ejecución con doble confirmación | La acción de ejecutar exige lectura de vuelta (total + destino) |
-| P-05 | Entrega/recojo | Confirmación por bodega | Botón por fila ≥48 px |
-| P-06 | Reportes | Liquidaciones y devoluciones, export CSV | Sin acciones primarias: solo lectura/descarga |
-| P-07 | Bodegas de la zona | Alta por invitación (link/QR del campeón) | Alta = nombre + celular + invitación; nada técnico |
+| P-01 | Overview | Open/closed orders + threshold alerts | 1 table, ≤8 rows visible without scrolling |
+| P-02 | Create order | Product, tiers, threshold, closing time, delivery point | Form in 1 view; review details before confirming, as in B-03 |
+| P-03 | Participants | Who contributed how much (amounts in soles) | Dense table allowed; ≥16 px |
+| P-04 | Close order | Threshold→payment checklist, execution with double confirmation | Execution requires a review of the details (total + destination) |
+| P-05 | Delivery/pickup | Confirmation by shop | Button per row ≥48 px |
+| P-06 | Reports | Settlements and refunds, CSV export | No primary actions: view/download only |
+| P-07 | Local shops | Sign-up by invitation (champion’s link/QR code) | Sign-up = name + mobile number + invitation; nothing technical |
 
-## 4. Flujos clave
+## 4. Key Flows
 
-**Guardar plaza (feliz):** B-01 héroe/landing CTA → B-02 detalle con precio vivo → toque **Guardar mi plaza** → B-03 lectura de vuelta → huella/patrón → B-04 plaza guardada con frase de estado. Si el precio baja después, B-06 avisa en la misma app: “Bajó a S/46”.
+**Save a spot (happy path):** B-01 hero/landing page CTA → B-02 details with live price → tap **Save my spot** → B-03 review details → fingerprint/pattern → B-04 spot saved with a status sentence. If the price drops later, B-06 sends an in-app notification: “The price dropped to S/46.”
 
-**Devolución si no se junta (rama siempre visible):** al cierre (fecha/hora en B-02 desde el primer momento), si el conteo < umbral: el dinero vuelve automáticamente; B-06 lo anuncia con **monto y fecha exactos** (“Te devolvemos S/600 el viernes 18:00”) y B-05 (“Mis pedidos”) muestra el estado “devuelta” en palabras simples. La rama se dibuja también en el diagrama de la landing (franja inferior de `mecanismo-ofelta.svg`), no solo en FAQ.
+**Refund if too few shops join (always-visible branch):** At closing (date/time shown on B-02 from the outset), if the count < threshold, the money is refunded automatically. B-06 announces the **exact amount and date** (“We’ll refund S/600 on Friday at 18:00”), and B-05 (“My orders”) shows the status “Refunded” in plain language. This branch also appears in the landing page diagram (bottom strip of `mecanismo-ofelta.svg`), not just in the FAQ.
 
-**Recuperar cuenta (declarado, sin flujo):** la FAQ promete “tu campeón puede ayudarte a recuperarla”. Hoy **no existe** pantalla de recuperación: es el pendiente IA-03 de HANDOFF. Especificación mínima mientras tanto: el campeón re-emite la invitación al nuevo dispositivo y la huella nueva se registra sin tocar el historial de plazas (que vive en el pedido, no en el teléfono).
+**Account recovery (stated, no flow):** The FAQ promises that “your champion can help you recover your account.” There is currently **no recovery screen**: this is open item IA-03 in HANDOFF. Minimum interim specification: the champion reissues the invitation to the new device, and the new fingerprint is registered without affecting the spot reservation history (which lives in the order, not on the phone).
 
-**Invitar bodega (campeón):** P-07 genera link/QR → la bodeguera abre en su celular → paso 1 con ayuda en persona la primera vez. El link es el canal; no hay tienda de apps.
+**Invite a shop (champion):** P-07 generates a link/QR code → the shopkeeper opens it on her phone → step 1 with in-person help the first time. The link is the distribution channel; there’s no app store.

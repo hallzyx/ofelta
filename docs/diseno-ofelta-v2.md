@@ -1,156 +1,158 @@
-# OFELTA v2 — Auditoría comparativa y sistema visual
+# OFELTA v2 — Comparative Audit and Visual System
 
-**Veredicto de partida:** la v1 tenía un sistema documentado sólido (accesibilidad, Nielsen, microcopy, tokens) pero una **expresión visual genérica**. Esta v2 no reescribe el sistema: le da **piel, escala y motivo propio** al nivel de detalle de las referencias del usuario, sin copiarlas.
+> Historical design record. For current behavior, see the [documentation map](README.md).
 
-Referencias estudiadas en vivo (desktop 1440px y móvil 390px, estilos computados medidos en el navegador): [Genomap](https://genomap.arroz.dev/), [Awanta](https://awanta.arroz.dev/), [Tezeo](https://tezeo.arroz.dev/). No se hereda su naranja, su azul eléctrico, su magenta, ni su costumbre tipográfica por defecto: se adoptan los **principios** (titular enorme con carácter, un color en campo, motivo inseparable del mecanismo, demo dentro del hero, copy corto) y se los traduce al **mercado mayorista peruano**: la bodega, la compra de madrugada, las cajas que se juntan y el precio que baja por tramos.
+**Initial verdict:** v1 had a solid, well-documented system (accessibility, Nielsen, microcopy, tokens) but a **generic visual identity**. v2 doesn’t rewrite the system: it gives it **a look, scale, and motif of its own**, matching the level of detail in the user’s references without copying them.
+
+References studied live (1440px desktop and 390px mobile, with computed styles measured in the browser): [Genomap](https://genomap.arroz.dev/), [Awanta](https://awanta.arroz.dev/), [Tezeo](https://tezeo.arroz.dev/). OFELTA borrows neither their orange, electric blue, or magenta nor their default typographic choices. Instead, it adopts their **principles** (huge, distinctive headline, a single field of color, a motif inseparable from the mechanism, a demo inside the hero, short copy) and translates them to the **Peruvian wholesale market**: the neighborhood grocery store, predawn shopping, boxes piling up, and prices dropping in tiers.
 
 ---
 
-## 1. Auditoría: OFELTA v1 vs. las tres referencias
+## 1. Audit: OFELTA v1 vs. the Three References
 
-| Dimensión | Genomap | Awanta | Tezeo | OFELTA v1 (el problema) |
+| Dimension | Genomap | Awanta | Tezeo | OFELTA v1 (the problem) |
 |---|---|---|---|---|
-| **Escala/caracter del hero** | Bricolage Grotesque **100 px**, lh 95 px, tracking −3,5 px. El titular *es* el layout | Bricolage **104 px** 800, lh 0,9. Titular de dos líneas a todo ancho útil | Bricolage **145,6 px** 800, lh 134 px. Ocupa medio viewport | Fraunces declarada pero sin escala hero especificada: titular de landing a tamaño “sección”. Nada ocupa la pantalla: hero de dos columnas SaaS estándar |
-| **Color** | Campo crema continuo + **un solo acento** (naranja quemado en palabra clave y sendero) | **Campo azul eléctrico a pantalla completa**; secciones alternanazul/crema/oscuro como telones | Crema + tinta, **una palabra** en magenta y subrayado punteado amarillo como firma | Verde `#146B45` tímido: botones y acentos sobre crema. La marca nunca “llena” nada. Paleta correcta pero decorativa, no ambiental |
-| **Motivo visual integrado al hero** | Sendero-ADN con nodos de eventos etiquetados y coordenadas — el dibujo **es** el producto | Mano gigante como motivo + teléfono con UI real y montos enormes ($2.140,50) | Hilos punteados que convergen a una wallet de ejemplo + sello circular giratorio | Isotipo de escalones que a tamaño chico se lee como **gráfico de barras**. Sin sistema de ilustración: cero dibujos que expliquen el mecanismo |
-| **Demo/mockup en el hero** | El sendero animado con nodos es la demo | Teléfono con la app viva (retiro esperando, botón frenar) | Tarjeta de wallet de ejemplo recibiendo pagos en vivo | Ninguno especificado visualmente: “ejemplo vivo” era una frase en la IA, no una composición |
-| **Copy** | “Tu camino es tu prueba.” (5 palabras) + 2 líneas de apoyo | “Tu plata sabe decir «espérate».” + 2 líneas | “Any coin in. Dollars out.” (4 palabras, una en color + subrayado) | Frases correctas y numerosas: explican en vez de afirmar. Sin actitud de mercado, sin una línea memorable |
-| **Ritmo desktop** | Campo único, sendero recorre todo el viewport, ticker inferior | Bandas de color por sección, cada sección es un telón completo | Hilos y tarjetas se repiten como sistema; secciones con respiro de cartelera | Secciones espaciadas “con buen criterio” genérico: columna móvil centrada con márgenes muertos en desktop |
-| **Microdetalles** | Etiquetas mono con coordenadas (“12°02′S · 77°01′O”), badges “EN STELLAR / VERIFICADO”, ticker | Checks de promesa bajo el CTA, etiquetas de modo, numeración en tarjetas 1-2-3 | Sello circular giratorio, numeración 1–4 en rombos unidos por hilo punteado, subrayado punteado amarillo | Solo chips de estado en la app. En landing: nada. Sin sellos, sin numeración, sin firma visual repetida |
+| **Hero scale/character** | Bricolage Grotesque **100 px**, line height 95 px, tracking −3.5 px. The headline *is* the layout | Bricolage **104 px** 800, line height 0.9. Two-line headline spanning the full content width | Bricolage **145.6 px** 800, line height 134 px. Takes up half the viewport | Fraunces declared but no hero scale specified: a landing page headline sized like a section heading. Nothing fills the screen: standard two-column SaaS hero |
+| **Color** | Continuous cream field + **a single accent** (burnt orange on a keyword and the trail) | **Full-screen electric blue field**; sections alternate between blue/cream/dark like stage backdrops | Cream + ink, **one word** in magenta and a signature yellow dotted underline | Tentative green `#146B45`: buttons and accents on cream. The brand never “fills” anything. Sound palette, but decorative rather than immersive |
+| **Visual motif integrated into the hero** | DNA trail with labeled event nodes and coordinates — the drawing **is** the product | Giant hand motif + phone with real UI and huge amounts ($2,140.50) | Dotted threads converging on a sample wallet + rotating circular seal | Stepped brand mark that reads as a **bar chart** at small sizes. No illustration system: zero drawings explaining the mechanism |
+| **Demo/mockup in the hero** | The animated trail with nodes is the demo | Phone showing the live app (withdrawal pending, stop button) | Sample wallet card receiving live payments | None specified visually: “live example” was a phrase in the information architecture, not a composition |
+| **Copy** | “Your path is your proof.” (5 words) + 2 supporting lines | “Your money knows when to say ‘hold on.’” + 2 lines | “Any coin in. Dollars out.” (4 words, one in color + underlined) | Plenty of sound sentences: they explain rather than declare. No market attitude, no memorable line |
+| **Desktop rhythm** | Single field, trail running across the entire viewport, ticker at the bottom | Color bands by section, each section a full backdrop | Threads and cards recur as a system; sections with billboard-like breathing room | Generic, “sensibly” spaced sections: centered mobile column with dead space on either side on desktop |
+| **Microdetails** | Monospaced coordinate labels (“12°02′S · 77°01′W”), “ON STELLAR / VERIFIED” badges, ticker | Checkmarked promises below the CTA, mode labels, cards numbered 1-2-3 | Rotating circular seal, numbers 1–4 in diamonds linked by a dotted thread, yellow dotted underline | Only status chips in the app. On the landing page: nothing. No seals, no numbering, no recurring visual signature |
 
-### Por qué la v1 se lee genérica (síntesis honesta)
+### Why v1 feels generic (an honest summary)
 
-1. **Escala:** ningún elemento está dimensionado para ser visto a 2 metros. Las referencias ponen el titular a 100–145 px; la v1 lo trataba como un H2 más.
-2. **Color sin ambiente:** el verde existía como acento de botón, no como campo. Awanta demuestra que un color de marca a pantalla completa *es* la identidad.
-3. **Isotipo equivocado:** escalones = barras. El referente de “precio que baja” era literal y frío; no había mercado, bodega, caja ni madrugada en ninguna parte.
-4. **Dibujo ausente:** las tres referencias **explican con el dibujo** (sendero = historial, mano = freno, hilos = converge). La v1 explicaba todo con texto y pedía leer. Para un bodeguero con las manos ocupadas, eso es exactamente el abandono que la propia v1 diagnosticaba.
-5. **Copy sin filo:** frases completas y amables. Falta la línea corta con actitud de mercado que se recuerda al cerrar la pestaña.
+1. **Scale:** nothing is sized to be seen from 2 meters away. The references set headlines at 100–145 px; v1 treated the headline like any other H2.
+2. **Color without atmosphere:** green was a button accent, not a field. Awanta shows that a full-screen brand color *is* the identity.
+3. **Wrong brand mark:** steps = bars. The visual shorthand for “falling prices” was literal and cold; there was no sign of a market, grocery store, box, or predawn shopping anywhere.
+4. **No illustrations:** all three references **explain through drawing** (trail = history, hand = brake, threads = convergence). v1 explained everything in text and asked people to read. For a shopkeeper with their hands full, that’s exactly the kind of drop-off v1 itself identified.
+5. **Copy without bite:** complete, friendly sentences. Missing is the short line with market attitude that sticks with you after you close the tab.
 
-Lo que la v1 hizo bien y **no se toca**: la disciplina de accesibilidad, Nielsen, microcopy en soles y la regla anti-jerga. La v2 cambia la expresión, no el sistema de uso.
-
----
-
-## 2. Concepto v2 — “La escalera de la madrugada”
-
-OFELTA sucede a las **3:30 a.m. en el mayorista**: bodegueros que llegan de a pocos, juntan sus pedidos y el precio baja por tramos. Ese momento es el sistema visual entero:
-
-- **El motivo:** una **escalera de etiquetas de precio** colgando del festón de un toldo de mercado, descendiendo de S/52 a S/46 a S/41 mientras bodeguitas se suman por un sendero punteado. No son barras: son **carteles de precio de puesto**, el objeto que el bodeguero lee todos los días.
-- **Las etiquetas** son la unidad gráfica repetida en todo el sitio: en el hero explican los tramos, en la app son el precio gigante, en el panel son los montos. Siempre con su argolla y su sombra de tinta.
-- **Los sellos:** dos sellos de tinta rotados −6° que recorren la página como ritos visuales: **“SE JUNTÓ · 32 BODEGAS”** (ámbar) y **“FALTAN 4 BODEGAS”** (tinta sobre ámbar). Son badges con trabajo, no decoración.
-- **El festón del toldo** (arcos semicirculares) es el divisor de secciones recurrente: el borde inferior de cada telón.
-- **La historia por scroll** tiene 5 actos, una idea por vista, mucho aire: ① De a pocos, pagas de más → ② Se juntan, baja el precio → ③ Tu plata está guardada → ④ Recoges tu caja → ⑤ Si no se juntan, te devuelven (rama visible dentro del mecanismo, no escondida en FAQ).
-
-Principio de ilustración (del usuario, textual): **“lo más didáctico posible, que se entienda con solo verlo en vez de leerlo; sin letras pegadas, sin demasiada carga cognitiva, los elementos respiran, bien seccionado, cuenta una historia.”** Cada ilustración de §5 se puede entender sin leer una sola frase: tutorial visual primero, texto que solo nombra.
+What v1 got right and **stays untouched**: rigorous accessibility practices, Nielsen, microcopy in soles, and the no-jargon rule. v2 changes the visual expression, not how the system works.
 
 ---
 
-## 3. Paleta v2 (campo pleno, identidad propia)
+## 2. v2 Concept — “The Predawn Staircase”
 
-No se hereda el naranja de Genomap, el azul de Awanta ni el magenta de Tezeo. OFELTA v2 es **verde mercado en campo + papel de afiche + naranja quemado/ámbar de etiqueta de precio.**
+OFELTA happens at **3:30 a.m. at the wholesale market**: shopkeepers trickle in, pool their orders, and the price drops in tiers. That moment defines the entire visual system:
 
-| Token | Hex | Rol | Contraste verificado |
+- **The motif:** a **staircase of price tags** hanging from the scalloped edge of a market awning, descending from S/52 to S/46 to S/41 as little grocery stores join in along a dotted trail. These aren’t bars: they’re **market-stall price signs**, the very thing shopkeepers read every day.
+- **The tags** are the recurring graphic unit across the site: in the hero they explain the tiers, in the app they display the giant price, and on the dashboard they show the amounts. Always with their hanging ring and ink shadow.
+- **The stamps:** two ink stamps rotated −6° recur throughout the page like visual rituals: **“GROUP COMPLETE · 32 STORES”** (amber) and **“4 MORE STORES NEEDED”** (ink on amber). These badges do a job; they’re not decoration.
+- **The scalloped awning trim** (semicircular arches) is the recurring section divider: the bottom edge of each backdrop.
+- **The scroll-driven story** has 5 acts, one idea per screen, plenty of breathing room: ① Buy a little at a time, pay more → ② Pool orders, the price drops → ③ Your money is held safely → ④ Pick up your box → ⑤ If the group falls short, you get a refund (a visible branch of the mechanism, not buried in the FAQ).
+
+Illustration principle (the user’s exact words): **“Make it as instructive as possible, so you understand it just by looking instead of reading; no letters crammed together, not too much cognitive load, the elements have room to breathe, clearly divided into sections, tells a story.”** Every illustration in §5 can be understood without reading a single sentence: visual tutorial first, text only to name what’s there.
+
+---
+
+## 3. v2 Palette (Full Color Fields, a Distinct Identity)
+
+OFELTA doesn’t inherit Genomap’s orange, Awanta’s blue, or Tezeo’s magenta. OFELTA v2 is **a field of market green + poster paper + price-tag burnt orange/amber.**
+
+| Token | Hex | Role | Verified contrast |
 |---|---|---|---|
-| `--color-field` | `#0A5C36` | **Campo hero y telones**: verde mercado profundo a pantalla completa | papel 7,53:1 · blanco 8,09:1 |
-| `--color-field-deep` | `#084C2C` | Pie del hero, bandas oscuras | papel 9,39:1 |
-| `--color-paper` | `#FFF6E3` | Papel de afiche (más cálido que v1) | tinta 14,82:1 |
-| `--color-white` | `#FFFFFF` | Tarjetas del diagrama sobre papel | — |
-| `--color-ink` | `#17251D` | Tinta de afiche: texto, bordes, ilustración | 14,82:1 sobre paper (AAA) |
-| `--color-amber` | `#FFC53D` | Etiqueta final, palabra acento sobre field, CTA sobre verde | sobre field 5,12:1 · tinta sobre ámbar 10,09:1 |
-| `--color-price` | `#E4572E` | Naranja quemado: precio grande en claro, A del logo | 3,43:1 → **solo ≥24 px** |
-| `--color-price-dark` | `#B33E08` | Precio en texto normal sobre claro | 5,41:1 (AA) |
-| `--color-amber-bright` | `#F28C28` | Trazo de flecha en ilustraciones | gráfico |
-| `--color-toldo-red` | `#C1272D` | Franjas del toldo en ilustraciones | decorativo, nunca texto |
-| `--color-error` / warning | `#B42318` / `#7A4A00` sobre `#FEF3C7` | Error / aviso | 6,12:1 / 6,72:1 (AA) |
+| `--color-field` | `#0A5C36` | **Hero field and backdrops**: full-screen deep market green | paper 7.53:1 · white 8.09:1 |
+| `--color-field-deep` | `#084C2C` | Bottom of hero, dark bands | paper 9.39:1 |
+| `--color-paper` | `#FFF6E3` | Poster paper (warmer than v1) | ink 14.82:1 |
+| `--color-white` | `#FFFFFF` | Diagram cards on paper | — |
+| `--color-ink` | `#17251D` | Poster ink: text, borders, illustration | 14.82:1 on paper (AAA) |
+| `--color-amber` | `#FFC53D` | Final tag, accent word on field, CTA on green | on field 5.12:1 · ink on amber 10.09:1 |
+| `--color-price` | `#E4572E` | Burnt orange: large price on light backgrounds, A in the logo | 3.43:1 → **only ≥24 px** |
+| `--color-price-dark` | `#B33E08` | Price in normal-sized text on light backgrounds | 5.41:1 (AA) |
+| `--color-amber-bright` | `#F28C28` | Arrow stroke in illustrations | graphic |
+| `--color-toldo-red` | `#C1272D` | Awning stripes in illustrations | decorative, never text |
+| `--color-error` / warning | `#B42318` / `#7A4A00` on `#FEF3C7` | Error / warning | 6.12:1 / 6.72:1 (AA) |
 
-Reglas nuevas v2: (1) el hero es **campo verde pleno** — nada de crema con acentos; (2) sobre el campo verde, el acento es **ámbar**, nunca el naranja quemado (2,20:1, ilegible); (3) las secciones claras usan papel `#FFF6E3`, nunca blanco clínico como fondo general.
+New v2 rules: (1) the hero is **a solid green field** — no cream with accents; (2) on the green field, the accent is **amber**, never burnt orange (2.20:1, illegible); (3) light sections use paper `#FFF6E3`, never clinical white as the overall background.
 
 ---
 
-## 4. Tipografías v2
+## 4. v2 Typography
 
-| Uso | Familia | Rol y justificación |
+| Use | Family | Role and rationale |
 |---|---|---|
-| **Display landing** | **Anton** (Google Fonts) | Rótulo pintado de mercado: grotesca condensada de afiche mayorista, mayúsculas, presencia de cartel. Se evaluó Bricolage Grotesque y se descartó como default: es la fuente de las tres referencias y daría olor a “template familiar”; Anton, además, tiene acentos y ñ correctos en su subset latino. Se usa **solo en landing**, nunca en la app del bodeguero |
-| **UI app + panel + cuerpo landing** | **Nunito** (se conserva de v1) | Legibilidad 45+: altura-x grande, formas abiertas. Cuerpo app 18 px, piso 17 px — **sin cambio** |
-| **Etiquetas, sellos, precios-tag, timers** | **IBM Plex Mono** | Voz de boleto/sello de caja: mayúsculas con tracking 0,14 em (“SE JUNTÓ”, “FALTAN 4 BODEGAS”, “CIERRA VIERNES 18:00”) |
+| **Landing page display** | **Anton** (Google Fonts) | Hand-painted market signage: a condensed grotesque with the all-caps presence of a wholesale market poster. Bricolage Grotesque was considered and rejected as the default: all three references use it, so it would feel like a familiar template. Anton also has proper accents and ñ in its Latin subset. Used **only on the landing page**, never in the shopkeeper app |
+| **App UI + dashboard + landing page body** | **Nunito** (retained from v1) | Legibility for ages 45+: large x-height, open forms. App body 18 px, minimum 17 px — **unchanged** |
+| **Labels, stamps, prices on tags, timers** | **IBM Plex Mono** | The voice of a ticket or checkout stamp: uppercase with 0.14 em tracking (“GROUP COMPLETE”, “4 MORE STORES NEEDED”, “CLOSES FRIDAY 18:00”) |
 
-Escala display: H1 `clamp(54px, 8.5vw, 124px)`, interlineado 0,98, tracking ~0. H2 de sección: `clamp(38px, 4.6vw, 68px)`. En móvil el H1 nunca baja de 54 px: el carácter no se negocia por espacio, se reacomoda el layout.
-
----
-
-## 5. Sistema de ilustraciones SVG (la explicación es el dibujo)
-
-Estilo único en los 4 archivos: **trazo de tinta grueso (6–7 px a viewBox de escena), rellenos planos de paleta v2, cero gradientes, cero texto-frase** (solo precios “S/52”, números 1-2-3 y el “S/” diegético). Legibles a 24–48 px en versión spot y escalables a hero sin perder lectura.
-
-1. **[hero-ofelta.svg](../frontend/public/illustrations/hero-ofelta.svg)** (1200×640, sobre campo verde) — *Se entiende sin leer:* sol de madrugada, dos bodeguitas llegando por un sendero punteado con signos “+”, un puesto principal cuyo vendedor baja cajas en escalera mientras tres etiquetas cuelgan cada vez más abajo (**S/52 → S/46 → S/41**), y una bodeguera que ya recoge su caja. Todo el mecanismo en una sola escena.
-2. **[mecanismo-ofelta.svg](../frontend/public/illustrations/mecanismo-ofelta.svg)** (1200×560, sobre papel) — *Diagrama en 3 viñetas numeradas:* **1** puestitos que convergen a una caja común · **2** etiquetas que descienden con flecha y contador de bodegas (+1) · **3** el mostrador con check de entrega. Abajo, la **rama de devolución** como franja verde: la caja vuelve con su “S/600” — el “¿y si no se junta?” explicado visualmente, no en una FAQ escondida.
-3. **[plata-guardada.svg](../frontend/public/illustrations/plata-guardada.svg)** (480×360) — *Custodia sin palabras:* billetes con “S/” dentro de una caja, protegidos por un escudo con un reloj-candado ámbar: tu plata queda quieta y con tiempo, no se mueve hasta que se junta (o vuelve).
-4. **[recojo-ofelta.svg](../frontend/public/illustrations/recojo-ofelta.svg)** (480×360) — *La entrega:* toldo de franjas, mostrador, bodeguera recibiendo su caja con el check verde de “sí, es tuya”.
+Display scale: H1 `clamp(54px, 8.5vw, 124px)`, line height 0.98, tracking ~0. Section H2: `clamp(38px, 4.6vw, 68px)`. On mobile, the H1 never drops below 54 px: character isn’t sacrificed for space; the layout adapts.
 
 ---
 
-## 6. Landing v2 — specs sección por sección (desktop y móvil)
+## 5. SVG Illustration System (the Drawing Is the Explanation)
 
-Ritmo general: **una idea por vista, respiro real** (`--section-pad-y` 72–140 px, `--gutter` hasta 96 px). Nada de columna móvil flotando: en desktop el contenido usa el ancho completo con márgenes de galería.
+One style across all 4 files: **thick ink strokes (6–7 px at scene viewBox scale), flat fills from the v2 palette, no gradients, no sentence-length text** (only prices like “S/52”, numbers 1-2-3, and the in-scene “S/”). Legible at 24–48 px as spot illustrations and scalable to hero size without losing clarity.
 
-### S0 · Barra sobre el campo
-- Fondo `--color-field`, logo alt (wordmark crema, A ámbar — `logo-ofelta-alt.svg`) a la izquierda.
-- Enlaces mono mayúsculas 15 px tracking 0,14 em: *CÓMO BAJA · TU PLATA · RECOGO · PREGUNTAS*.
-- CTA píldora ámbar “Guardar mi plaza” (tinta sobre ámbar, 10,09:1), ≥48 px de alto.
-
-### S1 · Hero (campo verde pleno, ≥100 svh)
-- **Desktop (≥1024 px):** grilla 12 columnas. Izquierda (7 col): etiqueta mono sobre ámbar “COMPRA GRUPADA — ACEITE, HOY”; H1 Anton `clamp(72px…124px)`: **«JUNTOS BAJA. SOLO, NO.»** con “BAJA” en ámbar; apoyo de **máx. 2 líneas** en Nunito 20 px papel al 90%: *“30 bodegas se juntan. El precio baja de S/52 a S/41. Si no se juntan, vuelve tu plata el viernes.”* CTAs: primario ámbar 64 px “Guardar mi plaza →”, secundario outline papel “Ver cómo baja”.
-- **Arte residente:** `hero-ofelta.svg` ocupa la derecha y sangra hasta el borde inferior derecho (5 col, solape con el festón divisor). El sello circular ámbar **“SE JUNTÓ · 32 BODEGAS”** rotado −6° se monta sobre la etiqueta S/41. Debajo de los CTAs, fila de micro-pruebas con check: *En soles, siempre · Con tu huella · Si no se junta, te devuelven*.
-- **Demo viva:** las tres etiquetas se asientan una tras otra al cargar (52 → 46 → 41, `motion-tag-settle`) y el contador “faltan X” se actualiza; interacción de repetición al hacer scroll de vuelta. Con `prefers-reduced-motion`, imagen estática en S/41 (el estado final siempre legible en texto).
-- **Móvil (<768 px):** H1 56–64 px, apoyo 18 px, CTAs apilados ancho completo (primario 64 px), ilustración a todo el ancho debajo (recorte `preserveAspectRatio="xMidYMid slice"` controlado para no perder las etiquetas), sello reducido a 84 px sobre la última etiqueta. Nada de carruseles ni columnas ocultas.
-
-### S2 · Acto 01 — “De a pocos, pagas de más” (papel)
-- Una sola etiqueta de precio gigante **S/52** con tachado ámbar y etiqueta mono “COMPRANDO SOLA”. Titular Anton H2: “De a pocos, pagas de más.” Una línea de apoyo. Número de sección mono “01 — EL PROBLEMA” alineado a la izquierda como rito de lectura.
-
-### S3 · Acto 02 — “Se juntan. Baja. Recoges.” (papel)
-- Titular H2 + `mecanismo-ofelta.svg` a todo lo ancho útil (máx. 1200 px, centrado con gutter). El diagrama ya trae numeración 1-2-3 y la rama de devolución: **cero texto explicativo duplicado**; la microcopy de la sección es solo el titular y una línea: “Y si no llegan a 30, tu plata vuelve sola.”
-
-### S4 · Acto 03 — “Tu plata no se suelta hasta que se junte” (cream)
-- Split 50/50: izquierda titular + 3 checks con microcopy de miedo respondido (*dónde queda, qué día vuelve, quién lo ve*); derecha `plata-guardada.svg` en spot grande (≥320 px). Fondo cream para descansar del verde del hero.
-
-### S5 · Acto 04 — “El lunes, tu caja” (papel)
-- Espejo de S4: `recojo-ofelta.svg` a la izquierda, titular + 2 líneas (punto de recojo, confirmación con check en la app) a la derecha. El festón del toldo abre la sección como divisor.
-
-### S6 · Para distribuidoras y asociaciones (field-deep)
-- Telón oscuro corto: “Tu camión sale lleno. Tu pago, seguro.” Pago adelantado garantizado y volumen juntado, en 2 bullets mono. CTA sobrio outline papel.
-
-### S7 · Preguntas con miedo (papel)
-- FAQ con las preguntas textuales del bodeguero: *¿Y si no llegamos? · ¿Dónde queda mi plata exactamente? · ¿Necesito saber de tecnología? · ¿Qué pasa si pierdo el celular?* Respuestas de 1–2 líneas, sin tecnicismos. Acordeón simple, targets ≥48 px.
-
-### S8 · Cierre (field, festón superior)
-- H1 Anton: “MAÑANA BAJA OTRA VEZ.” + CTA ámbar + nota mono: “SIN INSTALAR NADA · CON TU HUELLA · EN SOLES”. Footer en field-deep con logo alt chico y etiquetas mono.
-
-### Movimiento e interacción (general)
-- Una sola coreografía con significado: **la etiqueta cae a su tramo** (`--motion-tag-settle`, overshoot leve) y el sello entra rotado −6° con escala 0,92→1. Nada más se mueve.
-- Reveals de sección: *fade + translateY(16px)*, 220 ms. Con `prefers-reduced-motion`, todo estático y el precio final visible en texto.
-- Hover en etiquetas del hero: levantan 2 px (sombra de tinta), sin brillos.
+1. **[hero-ofelta.svg](../frontend/public/illustrations/hero-ofelta.svg)** (1200×640, on a green field) — *Clear without reading:* the early morning sun, two little neighborhood shops arriving along a dotted path marked with “+” signs, a main stall where the vendor lowers boxes in a stair-step pattern as three price tags hang progressively lower (**S/52 → S/46 → S/41**), and a shopkeeper already picking up her box. The entire mechanism in one scene.
+2. **[mecanismo-ofelta.svg](../frontend/public/illustrations/mecanismo-ofelta.svg)** (1200×560, on paper) — *Diagram in 3 numbered panels:* **1** small stalls converging on a shared box · **2** descending price tags with an arrow and a shop counter (+1) · **3** the counter with a delivery checkmark. Below, the **refund branch** appears as a green strip: the box returns with its “S/600” — answering “What if we don’t get enough shops?” visually, not in a buried FAQ.
+3. **[plata-guardada.svg](../frontend/public/illustrations/plata-guardada.svg)** (480×360) — *Safekeeping without words:* banknotes marked “S/” inside a box, protected by a shield with an amber clock-padlock: your money stays put, with a time limit, until enough shops join (or you get it back).
+4. **[recojo-ofelta.svg](../frontend/public/illustrations/recojo-ofelta.svg)** (480×360) — *The handoff:* striped awning, counter, shopkeeper receiving her box with a green checkmark that says “Yes, it’s yours.”
 
 ---
 
-## 7. Identidad v2 (logos)
+## 6. Landing Page v2 — Section-by-Section Specs (Desktop and Mobile)
 
-- **`logo-ofelta-v2.svg`** (primario sobre claro): isotipo de toldo con tres etiquetas que bajan — la última ámbar — + wordmark Anton en tinta con la A en naranja quemado. A tamaño chico se lee “puesto con precios que bajan”, **no** gráfico de barras: las etiquetas tienen argolla y giro, el festón del toldo las ordena.
-- **`logo-ofelta-icon-v2.svg`**: el isotipo solo en azulejo verde (app icon/favicon, mínimo 24 px).
-- **`logo-ofelta-alt.svg`** (dirección para campo): lockup completo sobre verde (wordmark crema, A ámbar) para nav y footer del hero. Es la versión que usa la landing sobre el telón verde.
+Overall rhythm: **one idea per viewport, real breathing room** (`--section-pad-y` 72–140 px, `--gutter` up to 96 px). No floating mobile-width column: on desktop, content uses the full width with gallery-style margins.
+
+### S0 · Navigation Bar on the Green Field
+- `--color-field` background, alternate logo (cream wordmark, amber A — `logo-ofelta-alt.svg`) on the left.
+- Uppercase mono links, 15 px, 0.14 em tracking: *HOW THE PRICE DROPS · YOUR MONEY · PICKUP · QUESTIONS*.
+- Amber pill CTA “Save my spot” (ink on amber, 10.09:1), ≥48 px tall.
+
+### S1 · Hero (Solid Green Field, ≥100 svh)
+- **Desktop (≥1024 px):** 12-column grid. Left (7 cols): mono label on amber “GROUP BUY — COOKING OIL, TODAY”; Anton H1 `clamp(72px…124px)`: **“TOGETHER, THE PRICE DROPS. ALONE, IT DOESN’T.”** with “DROPS” in amber; supporting copy in **2 lines max.**, Nunito 20 px, paper at 90% opacity: *“30 shops join forces. The price drops from S/52 to S/41. If not enough shops join, you get your money back on Friday.”* CTAs: primary amber 64 px “Save my spot →”, secondary paper outline “See how the price drops”.
+- **Hero artwork:** `hero-ofelta.svg` fills the right side and bleeds to the bottom-right edge (5 cols, overlapping the scalloped divider). The circular amber **“GOAL MET · 32 SHOPS”** seal, rotated −6°, overlaps the S/41 tag. Below the CTAs, a row of brief reassurances with checkmarks: *Always in soles · With your fingerprint · If not enough shops join, you get a refund*.
+- **Live demo:** the three tags settle into place one after another on load (52 → 46 → 41, `motion-tag-settle`), and the “X more needed” counter updates; the sequence replays when scrolling back. With `prefers-reduced-motion`, a static image at S/41 (the final state is always legible in text).
+- **Mobile (<768 px):** H1 56–64 px, supporting copy 18 px, stacked full-width CTAs (primary 64 px), full-width illustration below (controlled `preserveAspectRatio="xMidYMid slice"` cropping to keep the tags visible), seal reduced to 84 px over the last tag. No carousels or hidden columns.
+
+### S2 · Act 01 — “Buy a little at a time, pay more” (Paper)
+- A single giant **S/52** price tag with an amber strikethrough and a mono label reading “BUYING ON YOUR OWN”. Anton H2: “Buy a little at a time, pay more.” One line of supporting copy. Left-aligned mono section number “01 — THE PROBLEM” as a recurring reading cue.
+
+### S3 · Act 02 — “Shops join. The price drops. You pick up.” (Paper)
+- H2 + `mecanismo-ofelta.svg` across the full usable width (max. 1200 px, centered with gutter). The diagram already includes the 1-2-3 numbering and refund branch: **no duplicate explanatory text**; the section’s only copy is the headline and one line: “And if fewer than 30 shops join, you get your money back automatically.”
+
+### S4 · Act 03 — “Your money stays put until enough shops join” (Cream)
+- 50/50 split: left, headline + 3 checkmarks with microcopy addressing concerns (*where the money is held, what day it comes back, who can see it*); right, `plata-guardada.svg` as a large spot illustration (≥320 px). Cream background for a visual break from the green hero.
+
+### S5 · Act 04 — “Your box, on Monday” (Paper)
+- Mirror of S4: `recojo-ofelta.svg` on the left, headline + 2 lines (pickup location, confirmation with a checkmark in the app) on the right. The awning’s scalloped edge opens the section as a divider.
+
+### S6 · For Distributors and Associations (field-deep)
+- Short dark backdrop: “Your truck leaves full. Your payment is secure.” Guaranteed upfront payment and pooled order volume in 2 mono bullets. Understated paper-outline CTA.
+
+### S7 · Questions Behind the Worries (Paper)
+- FAQ in the shopkeeper’s own words: *What if we fall short? · Where exactly is my money held? · Do I need to be tech-savvy? · What if I lose my phone?* Answers in 1–2 lines, no jargon. Simple accordion, targets ≥48 px.
+
+### S8 · Closing (field, Scalloped Top Edge)
+- Anton H1: “TOMORROW, THE PRICE DROPS AGAIN.” + amber CTA + mono note: “NOTHING TO INSTALL · WITH YOUR FINGERPRINT · IN SOLES”. Footer in field-deep with a small alternate logo and mono labels.
+
+### Motion and Interaction (General)
+- A single meaningful sequence: **the tag drops to its price tier** (`--motion-tag-settle`, slight overshoot), and the seal enters rotated −6°, scaling from 0.92→1. Nothing else moves.
+- Section reveals: *fade + translateY(16px)*, 220 ms. With `prefers-reduced-motion`, everything stays static and the final price is visible in text.
+- On hover, hero tags lift 2 px (ink shadow), no glow.
 
 ---
 
-## 8. Qué se conserva de v1 (no negociable)
+## 7. Identity v2 (Logos)
 
-- **App del bodeguero:** Nunito, cuerpo 18 px (piso 17 px), targets ≥48 px y primario 64 px, contraste AA en superficies claras, **cero jerga cripto** (todo en soles), heurísticas de Nielsen mapeadas (visibilidad “faltan 4 bodegas”, prevención por lectura de vuelta, ayuda del campeón) y microcopy de estados de v1. Lo único que cambia en la app es piel: papel `#FFF6E3` y acentos etiqueta/ámbar de esta paleta.
-- **IA de pantallas B-01…B-08 y P-01…P-07 de v1 sigue vigente**; la v2 reescribe solo la expresión de la landing y el sistema de ilustración/motivo.
-- **Panel asociación:** Nunito + IBM Plex Mono, 16 px mínimo en tablas densas de escritorio.
+- **`logo-ofelta-v2.svg`** (primary on light backgrounds): awning symbol with three descending tags — the last one amber — + Anton wordmark in ink with a burnt-orange A. At small sizes, it reads as a “stall with falling prices”, **not** a bar chart: the tags have loops and sit at an angle, arranged along the awning’s scalloped edge.
+- **`logo-ofelta-icon-v2.svg`**: the symbol alone on a green tile (app icon/favicon, minimum 24 px).
+- **`logo-ofelta-alt.svg`** (green-field variant): full lockup on green (cream wordmark, amber A) for the hero navigation and footer. This is the version the landing page uses against the green backdrop.
 
-## 9. Qué debe implementar el agente principal en la landing
+---
 
-1. Importar `tokens-v2.css` (fuentes Anton/Nunito/IBM Plex Mono vía Google Fonts en el `index.html`) y usar los logos `logo-ofelta-v2.svg` / `logo-ofelta-alt.svg` según fondo.
-2. Hero en campo `--color-field` a 100 svh con la grilla 7/5 descrita, `hero-ofelta.svg` sangrando al borde, sello “SE JUNTÓ” montado, y la micro-animación de etiquetas (con fallback estático `prefers-reduced-motion`).
-3. Secciones S2–S8 en el orden y con los titulares/copy de §6, festón del toldo (`.ofelta-scallop`) como divisor entre telones, y las ilustraciones de `frontend/public/illustrations/` en sus actos (mecanismo a ancho completo en S3; spots ≥320 px en S4/S5).
-4. En móvil: H1 ≥54 px, CTAs apilados ancho completo, ilustración hero bajo el texto sin recortar etiquetas S/52→S/41, y targets ≥48 px en todo el FAQ.
+## 8. What Stays from v1 (Nonnegotiable)
 
-*OFELTA v2 — “la escalera de la madrugada”: toldo, cajas que se juntan y etiquetas que bajan. La ilustración explica; el texto solo nombra.*
+- **Shopkeeper app:** Nunito, 18 px body text (17 px minimum), targets ≥48 px and primary CTA 64 px, AA contrast on light surfaces, **no crypto jargon** (everything in soles), mapped Nielsen heuristics (visibility: “4 more shops needed”, error prevention through read-back, help from the champion), and v1 state microcopy. Only the app’s visual styling changes: paper `#FFF6E3` and tag/amber accents from this palette.
+- **The v1 information architecture for screens B-01…B-08 and P-01…P-07 remains in effect**; v2 revises only the landing page’s presentation and the illustration/motif system.
+- **Association dashboard:** Nunito + IBM Plex Mono, 16 px minimum in dense desktop tables.
+
+## 9. What the Main Agent Must Implement on the Landing Page
+
+1. Import `tokens-v2.css` (Anton/Nunito/IBM Plex Mono fonts via Google Fonts in `index.html`) and use `logo-ofelta-v2.svg` / `logo-ofelta-alt.svg` according to the background.
+2. Hero on `--color-field` at 100 svh with the 7/5 grid described above, `hero-ofelta.svg` bleeding to the edge, the “GOAL MET” seal overlaid, and the tag micro-animation (with a static `prefers-reduced-motion` fallback).
+3. Sections S2–S8 in the order and with the headlines/copy specified in §6, the scalloped awning edge (`.ofelta-scallop`) as a divider between backdrops, and the illustrations from `frontend/public/illustrations/` in their respective acts (full-width mechanism diagram in S3; spot illustrations ≥320 px in S4/S5).
+4. On mobile: H1 ≥54 px, stacked full-width CTAs, hero illustration below the text without cropping the S/52→S/41 tags, and targets ≥48 px throughout the FAQ.
+
+*OFELTA v2 — “the dawn staircase”: an awning, boxes coming together, and price tags dropping. The illustration explains; the text just names things.*

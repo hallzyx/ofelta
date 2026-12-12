@@ -1,251 +1,253 @@
-# OFELTA — Brand book v3
+# OFELTA — Brand Book v3
 
-> **Juntos baja. Solo, no.** Sistema de diseño para compras agrupadas de bodegueros peruanos: varias bodegas se juntan a un pedido mayorista, el precio baja por tramos (S/52 → S/46 → S/41 por caja) y, si no se alcanza el umbral, la plata vuelve sola.
+> Historical design record. For current behavior, see the [documentation map](../docs/README.md).
+
+> **Together, the price drops. Alone, it doesn’t.** A design system for group buying by Peruvian neighborhood shopkeepers: several shops join a wholesale order, the price drops in steps (S/52 → S/46 → S/41 per case), and if the threshold isn’t met, the money comes back automatically.
 >
-> Fuentes canónicas de esta carpeta: `tokens.css` (variables), `components.css` (clases `of-*`), `contrast.cjs` (contrastes computados — nunca afirmar un ratio sin correrlo), `preview.html` (guía viva), `IA.md`, `PERSONAS.md`, `AUDIT.md`, `HANDOFF.md`. La app actual (`frontend/src/`) todavía consume `tokens.css` + `tokens-v2.css` de v1/v2; esta carpeta es la fuente propuesta para reemplazarlos sin romperla (ver §11 y HANDOFF).
+> Canonical sources in this folder: `tokens.css` (variables), `components.css` (`of-*` classes), `contrast.cjs` (computed contrast ratios — never claim a ratio without running it), `preview.html` (living guide), `IA.md`, `PERSONAS.md`, `AUDIT.md`, `HANDOFF.md`. The current app (`frontend/src/`) still uses `tokens.css` + `tokens-v2.css` from v1/v2; this folder is the proposed source for replacing them without breaking the app (see §11 and HANDOFF).
 
 ---
 
-## 1. Concepto
+## 1. Concept
 
-### La historia del nombre
+### The story behind the name
 
-**OFELTA = OFERTA + Δ.** “Oferta” es lo que el bodeguero reconoce al instante. La letra distinta —la **L** y la **A triangular** del wordmark— es el Δ (delta): el símbolo de *cambio*, aquí siempre **a la baja**. OFELTA se pronuncia como se lee en un puesto: una oferta dicha en voz alta a las 4 a.m.
+**OFELTA = OFERTA + Δ.** “Oferta” (deal) is a word shopkeepers recognize instantly. The distinctive lettering — the **L** and the **triangular A** in the wordmark — represents Δ (delta): the symbol for *change*, always **downward** here. OFELTA sounds just as it reads at a market stall: a deal called out at 4 a.m.
 
-### La escalera de la madrugada
+### The predawn price staircase
 
-El sistema visual nace del momento real del producto: la compra mayorista de madrugada. De ahí sale todo:
+The visual system draws on the real moment at the heart of the product: buying wholesale before dawn. Everything flows from there:
 
-- **Las etiquetas de precio** (cartón con argolla, sombra de tinta, giro leve de afiche) son la unidad gráfica repetida: explican los tramos en el hero, son el precio gigante en la app y los montos en el panel.
-- **El festón del toldo** (semicírculos) es el divisor entre telones y el borde del isotipo.
-- **Las cajas** son cantidad, mercadería y recojo; nunca iconos de moneda.
-- **El sendero punteado** es la fila de bodegas que se van sumando hasta cerrar el pedido.
+- **Price tags** (cardboard with an eyelet, an ink shadow, a slight poster-like tilt) are the recurring graphic element: they explain the price steps in the hero, display the giant price in the app, and show amounts on the dashboard.
+- **The scalloped awning trim** (semicircles) divides the backdrops and forms the edge of the brand mark.
+- **Cases** represent quantity, merchandise, and pickup; never use coin icons.
+- **The dotted path** traces the line of shops joining until the order closes.
 
-Motivo rector en una frase: **“la ilustración explica; el texto solo nombra”**. Si una sección necesita un párrafo para entenderse, el dibujo está mal.
+The guiding principle in one sentence: **“The illustration explains; the text just names.”** If a section needs a paragraph to make sense, the drawing is wrong.
 
-### Personalidad
+### Personality
 
-| Somos | No somos |
+| We are | We are not |
 |---|---|
-| El campeón de la asociación que explica en persona, con calma | Una fintech fría que habla de “transacciones” |
-| Precio de mercado, escrito en soles y en cartón | Neón cripto, candados, monedas flotando |
-| Breves: titular de cartel + una línea | Manuales de ayuda, párrafos que compiten con el dibujo |
-| De tinta gruesa y bordes duros (se lee a pleno sol) | Degradados, glassmorphism, sombras suaves genéricas |
-| Confiables por lo que muestran (monto, fecha, estado) | “Confía en nosotros” sin datos a la vista |
+| The association champion who explains things calmly, in person | A cold fintech company that talks about “transactions” |
+| A market price, written in soles on cardboard | Crypto neon, padlocks, floating coins |
+| Brief: a poster headline + one line | Help manuals, paragraphs competing with the drawing |
+| Bold ink and hard edges (legible in full sunlight) | Gradients, glassmorphism, generic soft shadows |
+| Trustworthy because of what we show (amount, date, status) | “Trust us” with no facts in sight |
 
-### Reglas de voz
+### Voice rules
 
-1. Español de mercado, peruano, sin tecnicismos. Verbos conocidos: *guardar, juntar, bajar, recoger, devolver*.
-2. Titular corto con actitud (máx. 6 palabras en landing) + una línea de apoyo de máx. 2 renglones. Nada más.
-3. Todo monto en **soles con S/** y unidad (“por caja”). Toda fecha con día y hora (“viernes 18:00”).
-4. Los errores culpan al sistema, nunca al usuario, y siempre ofrecen el siguiente paso.
-5. El panel de asociación puede usar “liquidación/cierre”, pero mantiene soles y verbos simples. La app del bodeguero no usa ni un término de infraestructura.
+1. Use everyday Peruvian market Spanish, free of jargon. Familiar verbs: *save, join, drop, pick up, give back*.
+2. A short headline with attitude (max. 6 words on the landing page) + one supporting line spanning no more than 2 lines of text. Nothing else.
+3. Show every amount in **soles with S/** and a unit (“per case”). Include the day and time with every date (“Friday at 18:00”).
+4. Error messages blame the system, never the user, and always offer a next step.
+5. The association dashboard can use “settlement/closing” but sticks to soles and simple verbs. The shopkeeper app uses no infrastructure terminology whatsoever.
 
-### Vocabulario core
+### Core vocabulary
 
-| Decir en OFELTA | Significa | Nunca decir |
+| Say in OFELTA | Meaning | Never say |
 |---|---|---|
-| **Plaza** | Mi lugar en el pedido (cantidad reservada) | Cupo en smart contract, posición |
-| **Juntarse / juntar el pedido** | Alcanzar el umbral que baja el precio | Activar la orden, threshold |
-| **Tramo** | Nivel de precio (S/52 → S/46 → S/41) | Tier, nivel de precio dinámico |
-| **Guardar mi plaza** | CTA de confirmación | Confirmar transacción |
-| **Tu plata está guardada** | Fondos reservados en el pedido | Depósito en wallet/escrow |
-| **Te devuelven el viernes 18:00** | Reembolso por umbral no alcanzado | Reclama tu refund/claim |
-| **El mayorista / la distribuidora** | Quien entrega contra el pedido | Counterparty, proveedor on-chain |
-| **El campeón** | Persona de la asociación que ayuda en persona | Admin, soporte |
-| **En soles, siempre** | Todo monto visible en PEN | USDC/XLM en superficies bodeguero |
+| **Spot** | My place in the order (reserved quantity) | Smart contract slot, position |
+| **Join forces / bring the order together** | Reach the threshold that lowers the price | Activate the order, threshold |
+| **Price step** | Price level (S/52 → S/46 → S/41) | Tier, dynamic price level |
+| **Save my spot** | Confirmation CTA | Confirm transaction |
+| **Your money is set aside** | Funds reserved for the order | Wallet/escrow deposit |
+| **You’ll get your money back Friday at 18:00** | Refund when the threshold isn’t met | Claim your refund/claim |
+| **The wholesaler / the distributor** | Whoever fulfills the order | Counterparty, on-chain supplier |
+| **The champion** | Association member who helps in person | Admin, support |
+| **Always in soles** | Every visible amount in PEN | USDC/XLM on shopkeeper-facing screens |
 
-**Microcopy de muestra por estado** (la misma en preview y en producción):
+**Sample microcopy by state** (identical in preview and production):
 
-| Estado | Texto exacto |
+| State | Exact wording |
 |---|---|
-| Sin cuenta | “Primero crea tu cuenta con huella” (botón) · “Sin contraseñas ni códigos raros. Si tu huella no lee, usa el patrón de tu celular.” |
-| Plaza guardada | “Plaza guardada ✓ · Entraron 15 bodegas · Faltan 5 para S/41 · Cierra el viernes 18:00” |
-| Precio bajó | “Bajó a S/46 — entró la bodega 10” |
-| Se juntó | “¡Se juntó! Precio final S/41 · Recoge el lunes en el punto de tu asociación” |
-| No se juntó | “No llegamos a las 30 bodegas. Te devolvemos S/600 el viernes 18:00.” |
-| Error al guardar | “No se guardó. Toca otra vez — tu plata no se movió.” |
-| Sin conexión | “Queda guardado en tu teléfono. Se envía solo cuando vuelva la señal.” *(especificado; ver §11, aún no implementado)* |
+| No account | “First, create your account with your fingerprint” (button) · “No passwords or strange codes. If your fingerprint won’t scan, use your phone’s unlock pattern.” |
+| Spot saved | “Spot saved ✓ · 15 shops joined · 5 more to reach S/41 · Closes Friday at 18:00” |
+| Price dropped | “Down to S/46 — the 10th shop joined” |
+| Order came together | “We did it! Final price S/41 · Pick up Monday at your association’s pickup point” |
+| Order fell short | “We didn’t reach 30 shops. We’ll give you back S/600 on Friday at 18:00.” |
+| Error saving | “Couldn’t save. Tap again — your money hasn’t moved.” |
+| Offline | “Saved on your phone. It’ll send automatically when you have a signal again.” *(specified; see §11, not yet implemented)* |
 
 ---
 
 ## 2. Logo
 
-**Isotipo v2** (ver `../frontend/public/logo-ofelta-icon-v2.svg`, 64×64): azulejo verde `#0A5C36` radio 14; festón de toldo crema (banda + 4 semicírculos r=5,5); de él cuelgan **tres etiquetas** con argolla, giradas −6°/+2°/+7° y cada vez **más abajo y más chicas**; la última es ámbar `#FFC53D` (el precio final). Sin texto: a 24 px se lee “puesto con precios que bajan”, no un gráfico de barras.
+**Brand mark v2** (see `../frontend/public/logo-ofelta-icon-v2.svg`, 64×64): green tile `#0A5C36`, corner radius 14; cream scalloped awning trim (band + 4 semicircles, r=5.5); hanging from it are **three tags** with eyelets, rotated −6°/+2°/+7°, each **lower and smaller** than the last; the final tag is amber `#FFC53D` (the final price). No text: at 24 px it reads as “a stall with falling prices,” not a bar chart.
 
-**Wordmark v2** (ver `logo-ofelta-v2.svg`, 360×96): isotipo + “OFELTA” en Anton, tracking 1,5, la **A final en `#E4572E`** (triangular como el Δ). Sobre campo verde usar `logo-ofelta-alt.svg` (420×120: wordmark crema `#FFF6E3`, A ámbar `#FFC53D`, isotipo invertido en azulejo papel).
+**Wordmark v2** (see `logo-ofelta-v2.svg`, 360×96): brand mark + “OFELTA” in Anton, tracking 1.5, with the **final A in `#E4572E`** (triangular like Δ). On a green field, use `logo-ofelta-alt.svg` (420×120: cream wordmark `#FFF6E3`, amber A `#FFC53D`, reversed brand mark on a paper-colored tile).
 
-| Variante | Archivo | Cuándo |
+| Variant | File | When to use |
 |---|---|---|
-| Primario sobre claro | `logo-ofelta-v2.svg` | Header claro, footer claro, documentos |
-| Campo (hero/oscuro) | `logo-ofelta-alt.svg` | Header y footer sobre `--color-field` |
-| Isotipo solo | `logo-ofelta-icon-v2.svg` | Favicon, app-head (40 px), avatar de WhatsApp, sello chico |
+| Primary on light | `logo-ofelta-v2.svg` | Light header, light footer, documents |
+| Field (hero/dark) | `logo-ofelta-alt.svg` | Header and footer on `--color-field` |
+| Brand mark only | `logo-ofelta-icon-v2.svg` | Favicon, app-head (40 px), WhatsApp avatar, small stamp |
 
-- **Espacio libre:** alto de una etiqueta (≈20 unidades del viewBox 64) en los cuatro lados.
-- **Mínimos:** isotipo 24 px (favicon); lockup completo 96 px de ancho. A <32 px de ancho de lockup, usar solo isotipo.
-- **Fondos prohibidos:** foto con gente/movimiento detrás del wordmark; degradados; azul/magenta ajenos; rotar el lockup (las etiquetas ya traen su propio giro −6°/+7°: ese es el único dinamismo permitido).
-- **Monocromo (especificado, archivo pendiente):** isotipo+wordmark en un solo color (tinta sobre claro, papel sobre oscuro) para impresión de una tinta. Declarado en HANDOFF como pendiente — no existe el SVG aún.
-- **Texto→paths:** antes de imprimir, convertir el `<text>` del wordmark a paths (hoy depende de Anton/Arial Black instaladas).
+- **Clear space:** one tag height (≈20 units of the 64-unit viewBox) on all four sides.
+- **Minimum sizes:** brand mark 24 px (favicon); full lockup 96 px wide. At lockup widths <32 px, use the brand mark alone.
+- **Prohibited backgrounds and treatments:** photos with people/movement behind the wordmark; gradients; off-brand blue/magenta; rotating the lockup (the tags already have their own −6°/+7° tilt: that’s the only movement allowed).
+- **Monochrome (specified, file pending):** brand mark + wordmark in a single color (ink on light, paper on dark) for single-color printing. Listed as pending in HANDOFF — the SVG doesn’t exist yet.
+- **Text→paths:** before printing, convert the wordmark’s `<text>` to paths (currently relies on Anton/Arial Black being installed).
 
 ---
 
 ## 3. Color
 
-### Por qué estos colores
+### Why these colors
 
-El verde es el **toldo** y el campo de madrugada; el papel `#FFF6E3` es el **cartón de precio**; el ámbar es la **etiqueta final**; el naranja quemado es el precio tachado/bajando. Nada de azul eléctrico, naranja “blaze” ajeno ni magenta: tres familias propias (verde campo, papel/tinta, ámbar-naranja precio).
+Green is the **awning** and the predawn field; paper `#FFF6E3` is the **cardboard price tag**; amber is the **final tag**; burnt orange marks the crossed-out/falling price. No electric blue, off-brand “blaze” orange, or magenta: three distinct brand families (field green, paper/ink, amber-orange for prices).
 
-### Familias semánticas por estado del pedido (v3, nuevas)
+### Semantic color families by order state (new in v3)
 
-El color nunca va solo: cada estado = fondo tint + texto ink de la familia + glifo/texto.
+Color never stands alone: each state = tinted background + text in the family’s ink color + glyph/text.
 
-| Estado | Token fondo | Token texto | Uso |
+| State | Background token | Text token | Usage |
 |---|---|---|---|
-| Guardada (plaza tomada) | `--state-saved-bg` `#DCE8DD` | `--state-saved-ink` `#0B4A2F` (8,17:1 AAA) | Chip “✓ Plaza guardada”, dot “on” |
-| En curso (faltan bodegas) | `--state-progress-bg` `#FEF3C7` | `--state-progress-ink` `#7A4A00` (6,72:1 AA) | “Faltan 4 bodegas”, aviso de cierre próximo |
-| Juntada (umbral alcanzado) | `--state-done-bg` `#0A5C36` | `--state-done-ink` `#FFF6E3` (7,53:1 AAA) | Sello/estado final sobre field; alt clara: ink sobre `#DCE8DD` (12,61:1) |
-| Devuelta (no se juntó) | `--state-refund-bg` `#FFE3D3` | `--state-refund-ink` `#B33E08` (4,76:1 AA) | “Te devolvemos el viernes 18:00” |
-| Falló / error | `--state-failed-bg` `#FDECEA` | `--state-failed-ink` `#B42318` (6,12:1 AA) | Alertas, reintentos |
+| Saved (spot taken) | `--state-saved-bg` `#DCE8DD` | `--state-saved-ink` `#0B4A2F` (8.17:1 AAA) | “✓ Spot saved” chip, “on” dot |
+| In progress (more shops needed) | `--state-progress-bg` `#FEF3C7` | `--state-progress-ink` `#7A4A00` (6.72:1 AA) | “4 more shops needed,” closing-soon notice |
+| Order came together (threshold reached) | `--state-done-bg` `#0A5C36` | `--state-done-ink` `#FFF6E3` (7.53:1 AAA) | Stamp/final status on field; light alternative: ink on `#DCE8DD` (12.61:1) |
+| Refunded (order fell short) | `--state-refund-bg` `#FFE3D3` | `--state-refund-ink` `#B33E08` (4.76:1 AA) | “We’ll give you your money back Friday at 18:00” |
+| Failed / error | `--state-failed-bg` `#FDECEA` | `--state-failed-ink` `#B42318` (6.12:1 AA) | Alerts, retries |
 
-### Contraste (computado con `contrast.cjs`, no declarado)
+### Contrast (computed with `contrast.cjs`, not declared)
 
-Correr `node design/contrast.cjs` para regenerar. Salida verificada — **30 de 31 pares AA o mejor**; el único FAIL es intencional y documental:
+Run `node design/contrast.cjs` to regenerate. Verified output — **30 of 31 pairs meet AA or better**; the sole FAIL is intentional and included for documentation:
 
-| Par | Ratio | Nivel |
+| Pair | Ratio | Level |
 |---|---|---|
-| ink `#17251D` / paper `#FFF6E3` | 14,82:1 | AAA |
-| ink / white | 15,92:1 | AAA |
-| ink-soft `#3D4A42` / paper | 8,66:1 | AAA |
-| ink / cream `#FFEFC9` | 13,98:1 | AAA |
-| market-dark `#0B4A2F` / paper | 9,60:1 | AAA |
-| market `#146B45` / paper | 6,07:1 | AA |
-| price-dark `#B33E08` / paper · / white | 5,41:1 · 5,82:1 | AA |
-| price `#E4572E` / paper · / white | 3,43:1 · 3,68:1 | AA solo ≥24 px |
-| white / market · / market-dark | 6,52:1 · 10,32:1 | AA · AAA |
-| ink / amber `#FFC53D` | 10,09:1 | AAA |
-| paper / field `#0A5C36` · / field-deep `#084C2C` | 7,53:1 · 9,39:1 | AAA |
-| amber / field | 5,12:1 | AA |
-| **price `#E4572E` / field** | **2,20:1** | **FAIL — prohibido en texto sobre verde** |
-| guardada / en curso / juntada / devuelta | 8,17 / 6,72 / 7,53 / 4,76:1 | AAA / AA / AAA / AA |
-| error / paper · / white | 6,12:1 · 6,57:1 | AA |
-| focus `#B33E08` / paper | 5,41:1 | AA |
+| ink `#17251D` / paper `#FFF6E3` | 14.82:1 | AAA |
+| ink / white | 15.92:1 | AAA |
+| ink-soft `#3D4A42` / paper | 8.66:1 | AAA |
+| ink / cream `#FFEFC9` | 13.98:1 | AAA |
+| market-dark `#0B4A2F` / paper | 9.60:1 | AAA |
+| market `#146B45` / paper | 6.07:1 | AA |
+| price-dark `#B33E08` / paper · / white | 5.41:1 · 5.82:1 | AA |
+| price `#E4572E` / paper · / white | 3.43:1 · 3.68:1 | AA only at ≥24 px |
+| white / market · / market-dark | 6.52:1 · 10.32:1 | AA · AAA |
+| ink / amber `#FFC53D` | 10.09:1 | AAA |
+| paper / field `#0A5C36` · / field-deep `#084C2C` | 7.53:1 · 9.39:1 | AAA |
+| amber / field | 5.12:1 | AA |
+| **price `#E4572E` / field** | **2.20:1** | **FAIL — prohibited for text on green** |
+| saved / in progress / order came together / refunded | 8.17 / 6.72 / 7.53 / 4.76:1 | AAA / AA / AAA / AA |
+| error / paper · / white | 6.12:1 · 6.57:1 | AA |
+| focus `#B33E08` / paper | 5.41:1 | AA |
 
-Regla práctica: sobre el campo verde se habla en **papel o ámbar**; el naranja quemado solo vive sobre claro y en tamaños de precio.
+Rule of thumb: on a green field, use **paper or amber** for text; burnt orange belongs only on light backgrounds and at price-display sizes.
 
 ---
 
-## 4. Tipografía
+## 4. Typography
 
 Google Fonts: `Anton` · `Nunito 400;600;700;800;900` · `IBM Plex Mono 500;600;700`.
 
-| Rol | Fuente / peso | Tamaño | Tracking / leading | Por qué |
+| Role | Typeface / weight | Size | Tracking / leading | Rationale |
 |---|---|---|---|---|
-| Display landing | Anton 400 (único peso) | `clamp(54px, 8.5vw, 124px)` | tracking 0,005 em, lh 0,98, MAYÚSCULAS | Rótulo pintado de mercado: condensada, de afiche. Se evaluó Bricolage y se descartó: es el default de las tres referencias y olía a familia de templates; además su carácter “tech” compite con el mercado |
-| H2 landing | Anton | `clamp(38px, 4.6vw, 68px)` | lh 1,02 | Mismo sistema, un escalón abajo |
-| Titular app | Nunito 900 | 32 px (`--text-h1`); `.app-title` real: 28 px | lh 1,15 aprox. | La app no usa Anton: el bodeguero escanea, no lee afiches |
-| Precio héroe app | Nunito 900 tabular | 56 px (`--text-price-hero`) | lh 1,05 | El monto manda; tabular para que no baile al cambiar |
-| Precio demo landing | Nunito 900 tabular | `clamp(48px, 6vw, 72px)` | — | Mismo rol, escala de cartelera |
-| Cuerpo app | Nunito 400/600 | **18 px** (`--text-body`), piso 17 px | lh 1,45 | Legibilidad 45+ a pleno sol; nunca menor en superficie bodeguero |
-| Etiquetas/sellos | IBM Plex Mono 600/700 | 15 px (`--text-label`), 14 px en sellos chicos | tracking 0,14 em, MAYÚSCULAS | Voz de boleto/sello de caja: técnica pero en dosis mínimas, siempre acompañada de texto claro |
-| Panel (escritorio) | Nunito + Mono | cuerpo 18, tablas 16 (`--text-panel-small`) | lh 1,45 | Usuario experto; la densidad mayor se tolera solo ahí |
+| Landing page display | Anton 400 (only weight) | `clamp(54px, 8.5vw, 124px)` | tracking 0.005 em, lh 0.98, ALL CAPS | Hand-painted market sign: condensed, poster-like. Bricolage was considered and rejected: it was the default in all three references and made them feel like a family of templates; its “tech” character also clashes with the market setting |
+| Landing page H2 | Anton | `clamp(38px, 4.6vw, 68px)` | lh 1.02 | Same system, one step down |
+| App headline | Nunito 900 | 32 px (`--text-h1`); actual `.app-title`: 28 px | lh approx. 1.15 | The app doesn’t use Anton: shopkeepers scan, not read posters |
+| App hero price | Nunito 900 tabular | 56 px (`--text-price-hero`) | lh 1.05 | The amount takes priority; tabular figures keep it steady as it changes |
+| Landing page demo price | Nunito 900 tabular | `clamp(48px, 6vw, 72px)` | — | Same role, billboard scale |
+| App body | Nunito 400/600 | **18 px** (`--text-body`), minimum 17 px | lh 1.45 | Readable in full sunlight for ages 45+; never smaller in the shopkeeper interface |
+| Labels/stamps | IBM Plex Mono 600/700 | 15 px (`--text-label`), 14 px on small stamps | tracking 0.14 em, ALL CAPS | The voice of a ticket or checkout stamp: technical but used sparingly, always paired with plain language |
+| Dashboard (desktop) | Nunito + Mono | body 18, tables 16 (`--text-panel-small`) | lh 1.45 | Expert users; higher density is acceptable only here |
 
-**Presupuesto tipográfico por pantalla (app):** máximo **5 tamaños** visibles (etiqueta 17, cuerpo 18, estado 20, precio 56, titular 28/32). Si una pantalla nueva necesita un sexto tamaño, primero se revisa la pantalla, no se agrega el tamaño. (La landing no tiene este techo: su sistema es póster, no herramienta.)
+**Typography budget per screen (app):** no more than **5 sizes** visible (label 17, body 18, status 20, price 56, headline 28/32). If a new screen needs a sixth size, review the screen first rather than adding the size. (The landing page has no such cap: its design system is for a poster, not a tool.)
 
 ---
 
-## 5. Layout y grid
+## 5. Layout and Grid
 
-### Landing (desktop primero en composición, móvil primero en lectura)
+### Landing Page (Desktop-First Composition, Mobile-First Reading Order)
 
-- Contenedor: `--container: 1180px`, gutter `clamp(20px, 6vw, 96px)`. En desktop el contenido **sangra a los bordes del gutter**, no flota centrado: el hero es campo pleno de borde a borde y la ilustración toca el borde derecho.
-- Hero desktop (≥1024 px): grilla **6fr / 6fr**, `min-height: calc(100svh - 76px)` (76 px = alto del header v2), padding-top 48 px. Titular a 122,4 px medidos a 1440 px de viewport.
-- Hero móvil (<1024 px): una columna; H1 piso 54 px; CTAs apilados ancho completo; ilustración debajo a 100% (373 px medidos a 390 px).
-- Secciones: `--section-pad-y: clamp(72px, 10vw, 140px)` vertical, una idea por vista. Divisor festón `.ofelta-scallop` (24 px de alto, patrón 48 px) entre telones.
-- Breakpoints del sistema: **640** (sello chico, footer), **860/880** (nav y grillas), **900** (splits), **1024** (hero 2 col y layout app 2 col).
+- Container: `--container: 1180px`, gutter `clamp(20px, 6vw, 96px)`. On desktop, content **bleeds to the gutter edges** rather than floating in the center: the hero background runs edge to edge, and the illustration touches the right edge.
+- Desktop hero (≥1024 px): **6fr / 6fr** grid, `min-height: calc(100svh - 76px)` (76 px = v2 header height), padding-top 48 px. Headline measured at 122.4 px in a 1440 px viewport.
+- Mobile hero (<1024 px): single column; H1 minimum 54 px; stacked, full-width CTAs; illustration below at 100% (measured at 373 px in a 390 px viewport).
+- Sections: `--section-pad-y: clamp(72px, 10vw, 140px)` vertically, one idea per viewport. Scalloped divider `.ofelta-scallop` (24 px high, 48 px pattern) between backdrops.
+- System breakpoints: **640** (small stamp, footer), **860/880** (nav and grids), **900** (split layouts), **1024** (2-column hero and 2-column app layout).
 
-### App bodeguero
+### Shopkeeper App
 
-- Móvil: columna única `--app-max-width: 480px`, padding-x 20 px (medido: `scrollWidth` 402 px a viewport 390 — **overflow horizontal de 12 px**, hallazgo AUDIT F-04).
-- Desktop (≥1024 px): la columna se abre a **1120 px en 2 columnas** (`1fr` principal + `380px` lateral sticky `top:24px`, gap 32 px) — corrección ya integrada, verificada en captura `app-desktop-1440.png`.
-- Una acción primaria por pantalla, siempre full-width abajo en móvil; en desktop va al final de la tarjeta de su paso (no flotante).
+- Mobile: single column `--app-max-width: 480px`, padding-x 20 px (measured: `scrollWidth` 402 px in a 390 px viewport — **12 px horizontal overflow**, AUDIT finding F-04).
+- Desktop (≥1024 px): the column expands to **1120 px across 2 columns** (`1fr` main + `380px` sticky sidebar `top:24px`, gap 32 px) — fix already integrated and verified in screenshot `app-desktop-1440.png`.
+- One primary action per screen, always full-width at the bottom on mobile; on desktop, it sits at the end of its step card (not floating).
 
 ---
 
 ## 6. Motion
 
-Principios (con valores de token, no adjetivos):
+Principles (with token values, not adjectives):
 
-1. **La etiqueta cae, el resto no baila.** Único movimiento con significado: al cambiar de tramo, la etiqueta de precio se asienta con `--motion-tag-settle` (240 ms, `cubic-bezier(.2,.9,.25,1.2)` — rebote leve de cartón que cae). El conteo “faltan X” anima en 600 ms (`--dur-count`).
-2. **El sello se estampa:** escala .92→1 + giro −10°→−6° en 240 ms con `--ease-settle`. Sin rebotes repetidos (una vez por estado).
-3. **Pendiente se mueve, fallido se queda quieto:** durante “guardando…”, solo el botón cambia de texto y baja opacidad a .55; el error aparece estático con borde de alerta. Nada parpadea.
-4. **Duraciones cerradas:** press 120 ms (`--dur-press`) · panel/sheet 220 ms (`--dur-panel`) · tag-settle 240 ms · conteo 600 ms. Sin duraciones nuevas sin token.
-5. **Reduced motion manda:** con `prefers-reduced-motion`, todos los tokens a 0 ms (regla en `tokens.css`) y el estado final se lee en texto (“Bajó a S/46”). Hoy la landing implementada **no** anima el dibujo del sendero (eso está especificado, no construido: §11).
-
----
-
-## 7. Momentos firma (signature moments)
-
-1. **Hero — la escalera se dibuja sola (especificado, parcial hoy):** las tres etiquetas se asientan en secuencia 52→46→41 con su sombra de tinta mientras el contador baja; el sello “SE JUNTÓ” se estampa sobre la última. Hoy en producción las etiquetas del SVG son estáticas y la animación vive en el widget de precio (intervalo 2.400 ms por bodega, botón “+1 bodega”). La versión completa (trazo del sendero dibujándose) está en HANDOFF como pendiente.
-2. **Plaza guardada:** check verde de 96 px + frase de estado completa en una sola lectura (20 px/900). Sin confeti, sin sonido: el momento es la frase.
-3. **El reembolso se nombra con fecha:** “Te devolvemos S/600 el viernes 18:00” — el momento de confianza más importante del producto, con monto y día, nunca “reembolso procesado”.
+1. **The tag drops; everything else stays put.** The only meaningful motion: when the price tier changes, the price tag settles with `--motion-tag-settle` (240 ms, `cubic-bezier(.2,.9,.25,1.2)` — the slight bounce of a falling cardboard tag). The “X more needed” count animates over 600 ms (`--dur-count`).
+2. **The stamp lands:** scale .92→1 + rotation −10°→−6° over 240 ms with `--ease-settle`. No repeated bouncing (once per state).
+3. **Pending moves; failed stays still:** during “Saving…”, only the button changes text and drops to .55 opacity; the error appears without motion, with an alert border. Nothing flashes.
+4. **Fixed durations:** press 120 ms (`--dur-press`) · panel/sheet 220 ms (`--dur-panel`) · tag-settle 240 ms · count 600 ms. No new durations without a token.
+5. **Reduced motion takes precedence:** with `prefers-reduced-motion`, all tokens are set to 0 ms (rule in `tokens.css`), and the final state is spelled out (“Price dropped to S/46”). The current landing page does **not** animate the path being drawn (specified, not built: §11).
 
 ---
 
-## 8. Especificación de pantallas
+## 7. Signature Moments
 
-### Landing (L-01…L-08): ver `IA.md` §2 para mapa completo y `frontend/src/LandingV2.tsx` como implementación actual. Titulares exactos: H1 “JUNTOS BAJA. SOLO, NO.” · S2 “DE A POCOS, PAGAS DE MÁS.” · S3 “SE JUNTAN. BAJA. RECOGES.” · S4 “TU PLATA NO SE SUELTA HASTA QUE SE JUNTE.” · S5 “EL LUNES, TU CAJA.” · S6 “TU CAMIÓN SALE LLENO. TU PAGO, SEGURO.” · S8 “MAÑANA BAJA OTRA VEZ.”
+1. **Hero — the staircase draws itself (specified, partially implemented today):** the three tags settle in sequence 52→46→41 with their ink shadows as the counter ticks down; the “GROUP COMPLETE” stamp lands on the last one. In production today, the SVG tags are static, and the animation runs in the price widget (2,400 ms interval per shop, “+1 shop” button). The full version (the path drawing itself) is listed as pending in HANDOFF.
+2. **Spot reserved:** 96 px green check + a complete status message readable at a glance (20 px/900). No confetti, no sound: the message is the moment.
+3. **The refund comes with a date:** “We’ll refund S/600 on Friday at 18:00” — the product’s most important trust-building moment, with the amount and day, never “refund processed.”
 
-### App bodeguero (pasos reales implementados hoy)
+---
 
-| Paso | Pantalla | Acción primaria única | Estado legible |
+## 8. Screen Specifications
+
+### Landing Page (L-01…L-08): see `IA.md` §2 for the full map and `frontend/src/LandingV2.tsx` for the current implementation. Exact headlines: H1 “TOGETHER, THE PRICE DROPS. ALONE, IT DOESN’T.” · S2 “BUY A LITTLE AT A TIME, PAY TOO MUCH.” · S3 “TEAM UP. THE PRICE DROPS. PICK UP.” · S4 “YOUR MONEY STAYS PUT UNTIL THE GROUP IS COMPLETE.” · S5 “MONDAY, YOUR CASE IS READY.” · S6 “YOUR TRUCK LEAVES FULL. YOUR PAYMENT IS SECURE.” · S8 “TOMORROW, THE PRICE DROPS AGAIN.”
+
+### Shopkeeper App (Steps Currently Implemented)
+
+| Step | Screen | Single primary action | Readable status |
 |---|---|---|---|
-| 1 | Tu bodega (nombre + cuenta con huella o demo) | 64 px “Crear mi cuenta con huella” | “Sin cuenta aún” / “Cuenta con huella ✓” |
-| 2 | Pedido abierto | 64 px “Guardar mi plaza” | Precio gigante + “Faltan 5 para el mejor precio” |
-| 3 | Confirmar (lectura de vuelta) | 64 px “Sí, guardar mi plaza” / “Confirmar con tu huella” | Monto a guardar hoy + devolución si baja/no se junta |
-| 4 | Plaza guardada | Ghost “Ver el pedido” | Check 96 px + frase de estado completa |
+| 1 | Your shop (name + fingerprint account or demo) | 64 px “Create my account with my fingerprint” | “No account yet” / “Fingerprint account ✓” |
+| 2 | Open order | 64 px “Reserve my spot” | Oversized price + “5 more needed for the best price” |
+| 3 | Confirm (review details) | 64 px “Yes, reserve my spot” / “Confirm with your fingerprint” | Amount to set aside today + refund if the price drops/the group doesn’t fill |
+| 4 | Spot reserved | Ghost “View order” | 96 px check + complete status message |
 
-### Panel asociación/distribuidora
+### Association/Distributor Dashboard
 
-Especificado en `IA.md` (P-01…P-07). **No construido**: no hay UI de panel en la app actual; el único rastro es el panel técnico de demo (contrato, fuente de la orden, tipo de cambio), que es superficie de desarrollador, no del panel.
-
----
-
-## 9. Accesibilidad (checklist con estado)
-
-- [x] Contraste AA o mejor verificado por script en todo par de texto en uso (`design/contrast.cjs`, 30/31; el FAIL es par prohibido documentado).
-- [x] Foco visible 3 px (`--color-focus`) + offset 3 px en botones, links, inputs y `summary` (regla global en `app.css` + `.of-*:focus-visible` en components.css).
-- [x] Targets ≥48 px; primario 64 px; stepper 64×64 px con `aria-label` (“Quitar/Agregar una caja”).
-- [x] Estado nunca solo por color: texto + glifo en chips, dots acompañados de frase, precio tachado + precio nuevo.
-- [x] `aria-live="polite"` en widget de precio, paso listo y registro de actividad; errores con `role="alert"`.
-- [x] `prefers-reduced-motion`: tokens a 0 ms (especificado en tokens v1/v2/v3; la landing actual no tiene animaciones de dibujo que desactivar).
-- [ ] **Hecho en AUDIT como pendiente:** `summary` de FAQ mide 40 px de alto (< 48 px de piso) — subir a 48 px.
-- [ ] **Pendiente:** pasada real con lector de pantalla (NVDA/VoiceOver) y zoom 200 % en la app; hoy solo hay declaración.
-- [ ] **Pendiente:** nombre accesible para la ilustración hero en móvil cuando el sello la tapa (el `alt` actual describe la escena completa que en 390 px no se ve entera).
+Specified in `IA.md` (P-01…P-07). **Not built**: the current app has no dashboard UI; the only trace is the technical demo panel (contract, order source, exchange rate), a developer interface, not part of the dashboard.
 
 ---
 
-## 10. Ilustraciones (sistema, no assets sueltos)
+## 9. Accessibility (Status Checklist)
 
-| Archivo | viewBox | Fondo esperado | Regla de recorte |
+- [x] AA contrast or better verified by script for every text color pairing in use (`design/contrast.cjs`, 30/31; the FAIL is a documented, prohibited pairing).
+- [x] Visible 3 px focus indicator (`--color-focus`) + 3 px offset on buttons, links, inputs, and `summary` (global rule in `app.css` + `.of-*:focus-visible` in components.css).
+- [x] Targets ≥48 px; primary action 64 px; stepper 64×64 px with `aria-label` (“Remove/Add one case”).
+- [x] Status never conveyed by color alone: text + glyph on chips, dots paired with a message, struck-through price + new price.
+- [x] `aria-live="polite"` on the price widget, completion step, and activity log; errors use `role="alert"`.
+- [x] `prefers-reduced-motion`: tokens set to 0 ms (specified in tokens v1/v2/v3; the current landing page has no drawing animations to disable).
+- [ ] **Flagged as pending in AUDIT:** FAQ `summary` is 40 px high (< 48 px minimum) — increase to 48 px.
+- [ ] **Pending:** hands-on testing with a screen reader (NVDA/VoiceOver) and 200% zoom in the app; currently only a statement of support.
+- [ ] **Pending:** accessible name for the mobile hero illustration when the stamp obscures it (the current `alt` describes the full scene, which is not entirely visible at 390 px).
+
+---
+
+## 10. Illustrations (A System, Not Standalone Assets)
+
+| File | viewBox | Expected background | Cropping rule |
 |---|---|---|---|
-| `illustrations/hero-ofelta.svg` | 1200×640 | `--color-field` (trazo crema) | **No recortar** etiquetas S/52→S/41 ni el sol; en móvil se escala completa (nunca `slice` que corte la bodeguera de la derecha, hallazgo AUDIT F-02) |
-| `illustrations/mecanismo-ofelta.svg` | 1200×560 | paper/white | No recortar la franja de devolución inferior: es la mitad del mensaje |
-| `illustrations/plata-guardada.svg` | 480×360 | cream/white | Spot ≥320 px en página; el reloj-candado nunca se tapa con texto |
-| `illustrations/recojo-ofelta.svg` | 480×360 | paper/white | El check verde no se recorta: es el “sí, es tuyo” |
+| `illustrations/hero-ofelta.svg` | 1200×640 | `--color-field` (cream strokes) | **Do not crop** the S/52→S/41 tags or the sun; on mobile, scale the entire illustration (never use `slice` to cut off the shopkeeper on the right, AUDIT finding F-02) |
+| `illustrations/mecanismo-ofelta.svg` | 1200×560 | paper/white | Do not crop the bottom refund strip: it carries half the message |
+| `illustrations/plata-guardada.svg` | 480×360 | cream/white | Spot illustration ≥320 px on the page; text must never cover the clock-padlock |
+| `illustrations/recojo-ofelta.svg` | 480×360 | paper/white | Never crop the green check: it says “yes, it’s yours” |
 
-Trazo: tinta `#17251D` 6–7 px a estas escalas, rellenos planos de paleta v2, cero degradados. Texto dentro del SVG: solo precios (“S/52”) y numeración 1-2-3 en Anton; ninguna frase.
+Strokes: `#17251D` ink, 6–7 px at these scales, flat fills from the v2 palette, no gradients. Text inside the SVG: only prices (“S/52”) and 1-2-3 numbering in Anton; no phrases.
 
 ---
 
-## 11. Descrito pero no construido todavía (honesto)
+## 11. Specified but Not Yet Built (An Honest Accounting)
 
-- **Panel asociación/distribuidora (P-01…P-07):** especificado en IA.md, sin UI. Hoy la “asociación” es copy de landing.
-- **Animación del sendero del hero** (dibujo progresivo del camino y caída de etiquetas): especificada en §7; hoy el hero es SVG estático + widget con intervalo.
-- **Logo monocromo** y **OG/share images**: pendientes de archivo (ver §2).
-- **Modo oscuro de app:** no existe por diseño (la superficie bodeguero es clara siempre, por sol de mostrador). Las secciones oscuras de landing son telones, no un tema.
-- **Recuperación de cuenta** (flujo “perdí mi celular”): respondida en FAQ con prosa (“tu campeón puede ayudarte”), **sin pantalla ni flujo** implementado.
-- **Offline real:** el microcopy “queda guardado en tu teléfono” está escrito en specs; la app actual no tiene cola offline implementada (el error de red sale como alerta y reintento manual).
-- **Glosario en producto** (“¿Qué es…?” tipo Genomap): no existe; la ayuda hoy es B-07 declarada + nota al pie del paso 1.
-- **Capturas del panel y de estados de error reales de la app:** las capturas de `design/screenshots/` cubren landing hero/mecanismo y app inicial; no hay capturas de confirmar/listo/error en vivo (ver AUDIT).
+- **Association/distributor dashboard (P-01…P-07):** specified in IA.md, no UI. Today, the “association” exists only in the landing page copy.
+- **Hero path animation** (path drawn progressively, tags dropping): specified in §7; the current hero is a static SVG + a widget running on a timer.
+- **Monochrome logo** and **OG/share images**: files pending (see §2).
+- **App dark mode:** absent by design (the shopkeeper interface is always light because of sunlight at the counter). The landing page’s dark sections are backdrops, not a theme.
+- **Account recovery** (“I lost my phone” flow): addressed in the FAQ in prose (“your champion can help you”), **no screen or flow** implemented.
+- **True offline support:** the microcopy “It’s saved on your phone” appears in the specs; the current app has no offline queue (network errors trigger an alert and require a manual retry).
+- **In-product glossary** (Genomap-style “What is…?”): none; help currently consists of the specified B-07 + a footnote in step 1.
+- **Screenshots of the dashboard and actual app error states:** the screenshots in `design/screenshots/` cover the landing page hero/mechanism and the initial app screen; there are no live screenshots of the confirmation/completion/error states (see AUDIT).
 
-*OFELTA v3 — la escalera de la madrugada: toldo, cajas que se juntan y etiquetas que bajan. La ilustración explica; el texto solo nombra.*
+*OFELTA v3 — the staircase at dawn: an awning, cases coming together, and price tags dropping. The illustration explains; the text simply names.*
