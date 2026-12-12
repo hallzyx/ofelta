@@ -138,6 +138,38 @@ test(
     const refund = await waitFor(second.id, "refunded");
     const settled = await waitFor(first.id, "settled");
     assert.ok(refund.closing && settled.closing);
+    assert.equal(refund.payout, null);
+    assert.deepEqual(settled.payout, {
+      vendor: "11.5971429",
+      fee: "0.1171428",
+    });
+    const payments = async (hash: string) => {
+      const result = await fetch(
+        "https://horizon-testnet.stellar.org/transactions/" +
+          hash +
+          "/operations",
+      );
+      assert.ok(result.ok);
+      return (await result.json())._embedded.records.map(
+        (op: { amount: string; to: string; asset_code: string }) => {
+          assert.equal(op.asset_code, "USDZ");
+          return [op.to, op.amount];
+        },
+      );
+    };
+    function recipient(role: string) {
+      const row = db.prepare("SELECT v FROM meta WHERE k=?").get(role) as {
+        v: string;
+      };
+      return Keypair.fromSecret(row.v).publicKey();
+    }
+    assert.deepEqual(await payments(settled.closing), [
+      [recipient("vendor_secret"), "11.5971429"],
+      [recipient("treasury_secret"), "0.1171428"],
+    ]);
+    assert.deepEqual(await payments(refund.closing), [
+      [recipient("issuer_secret"), "11.7142857"],
+    ]);
     const account = await api("account");
     assert.equal(account.orders.length, 2);
     assert.equal(account.available, 2959);

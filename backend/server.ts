@@ -108,6 +108,7 @@ type Order = {
   units: number;
   total: number;
   pen_per_usdz: number;
+  fee_bps: number;
   state: string;
   paid: number;
   created: number;
@@ -125,6 +126,7 @@ const config: Record<Product, [number, number]> = {
 };
 const START = 3000;
 const PEN_PER_USDZ = 3.5;
+const FEE_BPS = 100;
 const now = Date.now;
 const rpc = new RpcServer("https://soroban-testnet.stellar.org", {
   timeout: 12,
@@ -139,8 +141,26 @@ CREATE INDEX IF NOT EXISTS purchase_round ON purchases(offer_id);
 CREATE TABLE IF NOT EXISTS shop_keys (owner TEXT PRIMARY KEY, signer TEXT NOT NULL);
 `);
 // Las reservas anteriores deben cerrarse con el mismo importe que se emitió.
-if (!db.prepare("PRAGMA table_info(purchases)").all().some(c => c.name === "pen_per_usdz")) {
-  db.exec("ALTER TABLE purchases ADD COLUMN pen_per_usdz REAL NOT NULL DEFAULT 3.78");
+if (
+  !db
+    .prepare("PRAGMA table_info(purchases)")
+    .all()
+    .some((c) => c.name === "pen_per_usdz")
+) {
+  db.exec(
+    "ALTER TABLE purchases ADD COLUMN pen_per_usdz REAL NOT NULL DEFAULT 3.78",
+  );
+}
+// Las reservas ya aceptadas conservan una comisión de cero.
+if (
+  !db
+    .prepare("PRAGMA table_info(purchases)")
+    .all()
+    .some((c) => c.name === "fee_bps")
+) {
+  db.exec(
+    "ALTER TABLE purchases ADD COLUMN fee_bps INTEGER NOT NULL DEFAULT 0 CHECK(fee_bps IN (0,100))",
+  );
 }
 function one<T>(sql: string, ...args: (string | number)[]) {
   return db.prepare(sql).get(...args) as T | undefined;
@@ -280,6 +300,8 @@ function view(order: Order) {
     total: order.total,
     amountUsdz: amount(order),
     penPerUsdz: order.pen_per_usdz,
+    feeBps: order.fee_bps,
+    payout: order.state === "settled" ? split(order) : null,
     state: order.state,
     paid: order.paid,
     created: order.created,
@@ -332,7 +354,15 @@ function getKey(role: string) {
   return key;
 }
 const amount = (o: Order) => (o.total / o.pen_per_usdz).toFixed(7);
-let ready = false;
+// En USDZ se liquida con siete decimales, sin redondear dos veces.
+function split(order: Order) {
+  const gross = BigInt(amount(order).replace(".", ""));
+  const fee = (gross * BigInt(order.fee_bps)) / 10_000n;
+  const format = (n: bigint) =>
+    `${n / 10000000n}.${String(n % 10000000n).padStart(7, "0")}`;
+  return { vendor: format(gross - fee), fee: format(fee) };
+}
+const ready = new Set<string>();
 async function processOrder(order: Order) {
   const reserving = order.state === "pending";
   const o = offer(order.offer_id)!;
@@ -340,6 +370,8 @@ async function processOrder(order: Order) {
   const issuer = getKey("issuer_secret"),
     vault = getKey("reserve_secret"),
     vendor = getKey("vendor_secret");
+  const treasury =
+    !reserving && full && order.fee_bps ? getKey("treasury_secret") : null;
   const asset = new Asset("USDZ", issuer.publicKey());
   const source = reserving ? issuer : vault;
   let hash = reserving ? order.hash : order.closing;
@@ -352,66 +384,70 @@ async function processOrder(order: Order) {
       run("UPDATE purchases SET state='failed' WHERE id=?", order.id);
       return;
     }
-    if (!ready) {
-      for (const kp of [issuer, vault, vendor]) {
-        const url =
-          "https://horizon-testnet.stellar.org/accounts/" + kp.publicKey();
-        let resp = await fetch(url, { signal: AbortSignal.timeout(9000) });
-        if (resp.status === 404) {
-          await fetch("https://friendbot.stellar.org/?addr=" + kp.publicKey(), {
-            signal: AbortSignal.timeout(18000),
-          });
-          resp = await fetch(url, { signal: AbortSignal.timeout(9000) });
-        }
-        if (!resp.ok) throw new Error("Cuenta no disponible");
-        if (
-          kp !== issuer &&
-          !(await resp.json()).balances.some(
-            (b: { asset_code: string; asset_issuer: string }) =>
-              b.asset_code === "USDZ" && b.asset_issuer === issuer.publicKey(),
-          )
-        ) {
-          const trust = new TransactionBuilder(
-            await rpc.getAccount(kp.publicKey()),
-            { networkPassphrase: Networks.TESTNET, fee: "10000" },
-          )
-            .addOperation(Operation.changeTrust({ asset }))
-            .setTimeout(60)
-            .build();
-          trust.sign(kp);
-          const sent = await rpc.sendTransaction(trust);
-          if (sent.status === "ERROR")
-            throw new Error("No se pudo preparar USDZ");
-          for (let n = 0; n < 15; n++) {
-            await new Promise((resolve) => setTimeout(resolve, 1000));
-            if ((await rpc.getTransaction(sent.hash)).status === "SUCCESS")
-              break;
-          }
-          if ((await rpc.getTransaction(sent.hash)).status !== "SUCCESS")
-            throw new Error("Cuenta pendiente");
-        }
+    const required =
+      reserving || !full ? [issuer, vault] : [vault, vendor, treasury];
+    for (const kp of required) {
+      if (!kp || ready.has(kp.publicKey())) continue;
+      const url =
+        "https://horizon-testnet.stellar.org/accounts/" + kp.publicKey();
+      let resp = await fetch(url, { signal: AbortSignal.timeout(9000) });
+      if (resp.status === 404) {
+        await fetch("https://friendbot.stellar.org/?addr=" + kp.publicKey(), {
+          signal: AbortSignal.timeout(18000),
+        });
+        resp = await fetch(url, { signal: AbortSignal.timeout(9000) });
       }
-      ready = true;
+      if (!resp.ok) throw new Error("Cuenta no disponible");
+      if (
+        kp !== issuer &&
+        !(await resp.json()).balances.some(
+          (b: { asset_code: string; asset_issuer: string }) =>
+            b.asset_code === "USDZ" && b.asset_issuer === issuer.publicKey(),
+        )
+      ) {
+        const trust = new TransactionBuilder(
+          await rpc.getAccount(kp.publicKey()),
+          { networkPassphrase: Networks.TESTNET, fee: "10000" },
+        )
+          .addOperation(Operation.changeTrust({ asset }))
+          .setTimeout(60)
+          .build();
+        trust.sign(kp);
+        const sent = await rpc.sendTransaction(trust);
+        if (sent.status === "ERROR")
+          throw new Error("No se pudo preparar USDZ");
+        for (let n = 0; n < 15; n++) {
+          await new Promise((resolve) => setTimeout(resolve, 1000));
+          if ((await rpc.getTransaction(sent.hash)).status === "SUCCESS") break;
+        }
+        if ((await rpc.getTransaction(sent.hash)).status !== "SUCCESS")
+          throw new Error("Cuenta pendiente");
+      }
+      ready.add(kp.publicKey());
     }
     const acct = await rpc.getAccount(source.publicKey());
     const expires = Math.floor(
       Math.min(now() + 90000, reserving ? o.deadline_ts : Infinity) / 1000,
     );
     if (expires * 1000 < now() + 5000) return;
-    const tx = new TransactionBuilder(acct, {
+    const transfer = (to: Keypair, value: string) =>
+      Operation.payment({ destination: to.publicKey(), asset, amount: value });
+    const builder = new TransactionBuilder(acct, {
       fee: "10000",
       networkPassphrase: Networks.TESTNET,
-    })
-      .addMemo(Memo.text("OF-" + order.id.slice(0, 20)))
-      .addOperation(
-        Operation.payment({
-          destination: (reserving ? vault : full ? vendor : issuer).publicKey(),
-          asset,
-          amount: amount(order),
-        }),
-      )
-      .setTimebounds(0, expires)
-      .build();
+    }).addMemo(Memo.text("OF-" + order.id.slice(0, 20)));
+    if (reserving || !full) {
+      builder.addOperation(transfer(reserving ? vault : issuer, amount(order)));
+    } else {
+      const { vendor: net, fee } = split(order);
+      builder.addOperation(transfer(vendor, net));
+      // Ambas operaciones se confirman o se revierten juntas.
+      if (fee !== "0.0000000") {
+        if (!treasury) throw new Error("Tesorería no disponible");
+        builder.addOperation(transfer(treasury, fee));
+      }
+    }
+    const tx = builder.setTimebounds(0, expires).build();
     tx.sign(source);
     hash = tx.hash().toString("hex");
     envelope = tx.toXDR();
@@ -599,7 +635,7 @@ function checkout(owner: string, b: Checkout, origin: string) {
   const target = b.personal ? insert(key, true) : o.id;
   run("INSERT OR IGNORE INTO shop_keys VALUES(?,?)", owner, b.signer);
   run(
-    "INSERT INTO purchases(id,owner,signer,offer_id,name,units,total,state,created,pen_per_usdz) VALUES(?,?,?,?,?,?,?,'pending',?,?)",
+    "INSERT INTO purchases(id,owner,signer,offer_id,name,units,total,state,created,pen_per_usdz,fee_bps) VALUES(?,?,?,?,?,?,?,'pending',?,?,?)",
     b.id,
     owner,
     b.signer,
@@ -609,6 +645,7 @@ function checkout(owner: string, b: Checkout, origin: string) {
     total,
     now(),
     PEN_PER_USDZ,
+    FEE_BPS,
   );
   return view(purchase(b.id)!);
 }
