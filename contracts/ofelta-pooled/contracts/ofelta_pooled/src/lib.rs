@@ -16,6 +16,9 @@ pub enum Error {
     AlreadyCommitted = 7,
     NotOrganizer = 8,
     DeadlineNotReached = 9,
+    InvalidPolicy = 10,
+    MissingCommitment = 11,
+    Capacity = 12,
 }
 
 #[contracttype]
@@ -59,6 +62,7 @@ pub enum DataKey {
     Order(u64),
     Commitment(u64, Address),
     NextOrderId,
+    Policy,
 }
 
 #[contract]
@@ -89,28 +93,61 @@ fn store_order(env: &Env, order_id: u64, order: &Order) {
         .set(&DataKey::Order(order_id), order);
 }
 
-fn settle_refunds(env: &Env, order_id: u64, order: &Order) {
-    let token_client = token::Client::new(env, &order.token);
-    let contract_address = env.current_contract_address();
+// V2: a bounded batch keeps closing within the transaction resource budget.
+const MAX_SHOPS: u32 = 12;
+const MAX_DURATION: u64 = 7 * 86400;
+const FEE_DIVISOR: i128 = 100;
+const FEE_BPS: u32 = (10_000 / FEE_DIVISOR) as u32;
+
+#[contracttype]
+#[derive(Clone)]
+pub struct Policy {
+    pub operator: Address,
+    pub treasury: Address,
+    pub asset: Address,
+    pub fee_bps: u32,
+}
+
+fn refund(env: &Env, order_id: u64, order: &Order, price: i128) -> Result<(), Error> {
+    let token = token::Client::new(env, &order.token);
     for participant in order.participants.iter() {
-        if let Some(commitment) = env
+        let c: Commitment = env
             .storage()
             .persistent()
-            .get::<DataKey, Commitment>(&DataKey::Commitment(order_id, participant.clone()))
-        {
-            if commitment.deposited > 0 {
-                token_client.transfer(
-                    &contract_address,
-                    &participant,
-                    &commitment.deposited,
-                );
-            }
+            .get(&DataKey::Commitment(order_id, participant.clone()))
+            .ok_or(Error::MissingCommitment)?;
+        let due = price
+            .checked_mul(i128::from(c.units))
+            .ok_or(Error::InvalidUnits)?;
+        let change = c.deposited.checked_sub(due).ok_or(Error::InvalidUnits)?;
+        if change < 0 {
+            return Err(Error::InvalidUnits);
+        }
+        if change > 0 {
+            token.transfer(&env.current_contract_address(), &participant, &change);
         }
     }
+    Ok(())
 }
 
 #[contractimpl]
 impl Contract {
+    pub fn __constructor(env: Env, operator: Address, treasury: Address, asset: Address) {
+        assert!(treasury != env.current_contract_address() && treasury != asset);
+        env.storage().instance().set(
+            &DataKey::Policy,
+            &Policy {
+                operator,
+                treasury,
+                asset,
+                fee_bps: FEE_BPS,
+            },
+        );
+    }
+
+    pub fn policy(env: Env) -> Policy {
+        env.storage().instance().get(&DataKey::Policy).unwrap()
+    }
     /// Create a pooled purchase order.
     ///
     /// Prices are per-unit amounts in the token's smallest unit, ordered from the
@@ -133,17 +170,30 @@ impl Contract {
         tier3_price: i128,
     ) -> Result<u64, Error> {
         organizer.require_auth();
+        let policy = Self::policy(env.clone());
+        if organizer != policy.operator {
+            return Err(Error::NotOrganizer);
+        }
+        if token != policy.asset
+            || distributor == policy.treasury
+            || distributor == env.current_contract_address()
+        {
+            return Err(Error::InvalidPolicy);
+        }
 
         let valid_tiers = tier1_min > 0
             && tier2_min > tier1_min
             && tier3_min > tier2_min
             && tier1_price > tier2_price
             && tier2_price > tier3_price
-            && tier3_price > 0;
+            && tier3_price > 0
+            && tier3_min <= MAX_SHOPS;
         if !valid_tiers {
             return Err(Error::InvalidTiers);
         }
-        if deadline <= env.ledger().timestamp() {
+        if deadline <= env.ledger().timestamp()
+            || deadline - env.ledger().timestamp() > MAX_DURATION
+        {
             return Err(Error::InvalidDeadline);
         }
 
@@ -152,9 +202,10 @@ impl Contract {
             .persistent()
             .get(&DataKey::NextOrderId)
             .unwrap_or(1);
-        env.storage()
-            .persistent()
-            .set(&DataKey::NextOrderId, &(order_id + 1));
+        env.storage().persistent().set(
+            &DataKey::NextOrderId,
+            &order_id.checked_add(1).ok_or(Error::Capacity)?,
+        );
 
         let order = Order {
             organizer,
@@ -180,12 +231,7 @@ impl Contract {
 
     /// Join an order: deposit `units * tier1_price` (the worst-case price).
     /// The difference vs. the final tier price is refunded at closing.
-    pub fn commit(
-        env: Env,
-        order_id: u64,
-        participant: Address,
-        units: u32,
-    ) -> Result<(), Error> {
+    pub fn commit(env: Env, order_id: u64, participant: Address, units: u32) -> Result<(), Error> {
         participant.require_auth();
         if units == 0 {
             return Err(Error::InvalidUnits);
@@ -199,6 +245,17 @@ impl Contract {
             return Err(Error::AlreadyCommitted);
         }
 
+        if order.participants.len() >= MAX_SHOPS {
+            return Err(Error::Capacity);
+        }
+        order.total_units = order
+            .total_units
+            .checked_add(units)
+            .ok_or(Error::InvalidUnits)?;
+        order
+            .tier1_price
+            .checked_mul(i128::from(order.total_units))
+            .ok_or(Error::InvalidUnits)?;
         let deposited: i128 = (units as i128)
             .checked_mul(order.tier1_price)
             .ok_or(Error::InvalidUnits)?;
@@ -208,12 +265,10 @@ impl Contract {
             &deposited,
         );
 
-        env.storage().persistent().set(
-            &key,
-            &Commitment { units, deposited },
-        );
+        env.storage()
+            .persistent()
+            .set(&key, &Commitment { units, deposited });
         order.participants.push_back(participant.clone());
-        order.total_units += units;
         store_order(&env, order_id, &order);
 
         env.events().publish(
@@ -226,7 +281,7 @@ impl Contract {
     /// Close an order after its deadline.
     ///
     /// - If the participant threshold for tier 1 was reached, the distributor is
-    ///   paid `total_units * final_price` and every participant is refunded the
+    ///   paid the final total less the platform fee and every participant is refunded the
     ///   difference vs. tier-1 price.
     /// - Otherwise every deposit is refunded in full.
     pub fn close_order(env: Env, order_id: u64) -> Result<OrderState, Error> {
@@ -238,47 +293,32 @@ impl Contract {
             return Err(Error::DeadlineNotReached);
         }
 
-        let token_client = token::Client::new(&env, &order.token);
-        let contract_address = env.current_contract_address();
         let count = order.participants.len();
-
         let final_state = match price_for_count(&order, count) {
             Some(final_price) => {
-                let total_due: i128 = (order.total_units as i128)
+                let gross = i128::from(order.total_units)
                     .checked_mul(final_price)
                     .ok_or(Error::InvalidUnits)?;
-                token_client.transfer(
-                    &contract_address,
-                    &order.distributor.clone(),
-                    &total_due,
-                );
-                for participant in order.participants.iter() {
-                    if let Some(commitment) = env.storage().persistent().get::<
-                        DataKey,
-                        Commitment,
-                    >(&DataKey::Commitment(
-                        order_id,
-                        participant.clone(),
-                    )) {
-                        let due: i128 = (commitment.units as i128) * final_price;
-                        let refund = commitment.deposited - due;
-                        if refund > 0 {
-                            token_client.transfer(
-                                &contract_address,
-                                &participant,
-                                &refund,
-                            );
-                        }
-                    }
+                // One percent, rounded down once in atomic units. Never charge on change.
+                let fee = gross / FEE_DIVISOR;
+                let net = gross - fee;
+                let policy = Self::policy(env.clone());
+                let token = token::Client::new(&env, &order.token);
+                let escrow = env.current_contract_address();
+                refund(&env, order_id, &order, final_price)?;
+                token.transfer(&escrow, &order.distributor, &net);
+                if fee > 0 {
+                    token.transfer(&escrow, &policy.treasury, &fee);
                 }
+                env.events()
+                    .publish(("ofelta", "payout"), (order_id, gross, net, fee));
                 OrderState::Executed
             }
             None => {
-                settle_refunds(&env, order_id, &order);
+                refund(&env, order_id, &order, 0)?;
                 OrderState::Refunded
             }
         };
-
         order.state = final_state;
         store_order(&env, order_id, &order);
         env.events()
@@ -294,10 +334,14 @@ impl Contract {
         }
         let organizer = order.organizer.clone();
         organizer.require_auth();
-        settle_refunds(&env, order_id, &order);
+        if env.ledger().timestamp() >= order.deadline {
+            return Err(Error::OrderClosed);
+        }
+        refund(&env, order_id, &order, 0)?;
         order.state = OrderState::Cancelled;
         store_order(&env, order_id, &order);
-        env.events().publish(("ofelta", "cancel_order"), (order_id,));
+        env.events()
+            .publish(("ofelta", "cancel_order"), (order_id,));
         Ok(())
     }
 
