@@ -1,3 +1,4 @@
+import { t } from "../lib/i18n";
 import Brand from "../Brand";
 import { useEffect, useState } from "react";
 import {
@@ -78,10 +79,10 @@ export interface BodegueroContext {
   doDemoFund: () => void;
 }
 const TITLES: Record<string, string> = {
-  "/bodega/cuenta": "Mi cuenta",
-  "/bodega/mis-pedidos": "Mis pedidos",
-  "/bodega/mis-colectas": "Mis colectas",
-  "/bodega/ofertas": "Ofertas de hoy",
+  "/bodega/cuenta": t("Mi cuenta"),
+  "/bodega/mis-pedidos": t("Mis pedidos"),
+  "/bodega/mis-colectas": t("Mis colectas"),
+  "/bodega/ofertas": t("Ofertas de hoy"),
 };
 export default function BodegueroShell() {
   const navigate = useNavigate();
@@ -134,7 +135,7 @@ export default function BodegueroShell() {
 
   // Cada página con su pestaña y el scroll arriba al cambiar de ruta.
   useEffect(() => {
-    document.title = (TITLES[location.pathname] ?? "Tu pedido") + " · OFELTA";
+    document.title = (TITLES[location.pathname] ?? t("Tu pedido")) + " · OFELTA";
     if (location.hash)
       document.getElementById(location.hash.slice(1))?.scrollIntoView();
     else window.scrollTo(0, 0);
@@ -169,12 +170,12 @@ export default function BodegueroShell() {
       !window.isSecureContext
     ) {
       setError(
-        "No podemos abrir la verificación aquí. Usa un navegador compatible o continúa sin huella.",
+        t("No podemos abrir la verificación aquí. Usa un navegador compatible o continúa sin huella."),
       );
       return;
     }
     if (!document.hasFocus()) {
-      setError("Vuelve a esta pestaña y toca el botón otra vez.");
+      setError(t("Vuelve a esta pestaña y toca el botón otra vez."));
       return;
     }
     const login = mode === "login";
@@ -187,7 +188,7 @@ export default function BodegueroShell() {
       approved = true;
       setAccessStage(login || pending?.sent ? "checking" : "activating");
     };
-    setBusy("Verificando tu acceso…");
+    setBusy(t("Verificando tu acceso…"));
     setAccessStage(
       login
         ? "login"
@@ -217,7 +218,7 @@ export default function BodegueroShell() {
       localStorage.removeItem("ofelta_demo_ready");
       setHasStoredPasskey(true);
       setAuth({ kind: "passkey", walletId: res.walletId, keyId: res.keyId });
-      setWelcome(login ? "Sesión iniciada" : "Tu cuenta está lista");
+      setWelcome(login ? t("Sesión iniciada") : t("Tu cuenta está lista"));
       navigate(destination, { replace: true });
     } catch (err) {
       const cancelled = closed || interrupted(err);
@@ -225,31 +226,31 @@ export default function BodegueroShell() {
       if (pending?.sent && !next) {
         setHasStoredPasskey(true);
         setError(
-          "Tu cuenta ya está activa. Solo falta iniciar sesión con tu llave.",
+          t("Tu cuenta ya está activa. Solo falta iniciar sesión con tu llave."),
         );
       } else if (next?.sent) {
         setError(
-          "Recibimos tu confirmación. Falta comprobar la activación. Revisa tu conexión y vuelve a consultar.",
+          t("Recibimos tu confirmación. Falta comprobar la activación. Revisa tu conexión y vuelve a consultar."),
         );
       } else if (next) {
         setError(
           approved
-            ? "Confirmaste tu llave, pero la activación no terminó. Revisa tu conexión y repite solo el paso 2."
+            ? t("Confirmaste tu llave, pero la activación no terminó. Revisa tu conexión y repite solo el paso 2.")
             : cancelled
-              ? "La ventana se cerró o se acabó el tiempo. Tu llave sigue guardada. Solo falta el paso 2."
-              : "No pudimos confirmar tu llave. Usa el mismo dispositivo y la misma llave del paso 1.",
+              ? t("La ventana se cerró o se acabó el tiempo. Tu llave sigue guardada. Solo falta el paso 2.")
+              : t("No pudimos confirmar tu llave. Usa el mismo dispositivo y la misma llave del paso 1."),
         );
       } else if (login) {
         setError(
           cancelled
-            ? "Se cerró la ventana de acceso. Tu cuenta sigue guardada. Intenta entrar de nuevo."
-            : "No pudimos verificar tu acceso. Revisa tu conexión y vuelve a usar tu llave guardada.",
+            ? t("Se cerró la ventana de acceso. Tu cuenta sigue guardada. Intenta entrar de nuevo.")
+            : t("No pudimos verificar tu acceso. Revisa tu conexión y vuelve a usar tu llave guardada."),
         );
       } else {
         setError(
           cancelled
-            ? "La ventana se cerró antes de terminar. Puedes volver a intentar el paso 1."
-            : "No pudimos guardar tu llave. Revisa que el dispositivo tenga un bloqueo de pantalla y vuelve a intentarlo.",
+            ? t("La ventana se cerró antes de terminar. Puedes volver a intentar el paso 1.")
+            : t("No pudimos guardar tu llave. Revisa que el dispositivo tenga un bloqueo de pantalla y vuelve a intentarlo."),
         );
       }
     } finally {
@@ -260,18 +261,18 @@ export default function BodegueroShell() {
   }
   async function doDemoFund() {
     if (busy || restoring || pending) return;
-    setBusy("Preparando tu cuenta…");
+    setBusy(t("Preparando tu cuenta…"));
     setError(null);
     try {
       const kp = getDemoKeypair();
-      setWelcome("Sesión iniciada");
+      setWelcome(t("Sesión iniciada"));
       localStorage.setItem("ofelta_demo_ready", "1");
       localStorage.removeItem(LOGGED_OUT_KEY);
       localStorage.setItem("ofelta_bodega", bodega);
       setAuth({ kind: "demo", pubkey: kp.publicKey() });
       navigate(destination, { replace: true });
     } catch {
-      setError("No se pudo preparar tu cuenta. Toca otra vez.");
+      setError(t("No se pudo preparar tu cuenta. Toca otra vez."));
     } finally {
       setBusy(null);
     }
@@ -313,12 +314,12 @@ export default function BodegueroShell() {
   const accountPage = location.pathname === "/bodega/cuenta";
   const publicPage = accountPage || location.pathname === "/bodega/ofertas";
   const links = [
-    { to: "ofertas", label: "Ofertas", Icon: LayoutGrid },
+    { to: "ofertas", label: t("Ofertas"), Icon: LayoutGrid },
     ...(auth
       ? [
-          { to: "mis-pedidos", label: "Mis pedidos", Icon: ReceiptText },
-          { to: "mis-colectas", label: "Mis colectas", Icon: UsersRound },
-          { to: "cuenta", label: "Mi cuenta", Icon: CircleUserRound },
+          { to: "mis-pedidos", label: t("Mis pedidos"), Icon: ReceiptText },
+          { to: "mis-colectas", label: t("Mis colectas"), Icon: UsersRound },
+          { to: "cuenta", label: t("Mi cuenta"), Icon: CircleUserRound },
         ]
       : []),
   ];
@@ -347,26 +348,26 @@ export default function BodegueroShell() {
   return (
     <div className={"bg commerce" + (auth ? " signed" : " guest")}>
       <a className="bg-skip" href="#contenido-bg">
-        Saltar al contenido
+        {t("Saltar al contenido")}
       </a>
       {(!accountPage || auth) && (
         <header className="bg-head">
           <div className="bg-head-in">
-            <Link className="bg-brand" to="/" aria-label="Ofelta, inicio">
+            <Link className="bg-brand" to="/" aria-label={t("Ofelta, inicio")}>
               <Brand />
             </Link>
-            <nav className="bg-tabs" aria-label="Tu bodega">
+            <nav className="bg-tabs" aria-label={t("Tu bodega")}>
               {nav}
             </nav>
             {auth ? (
               <button className="bg-logout" onClick={doLogout}>
                 <LogOut size={17} />
-                Cerrar sesión
+                {t("Cerrar sesión")}
               </button>
             ) : !restoring ? (
               <Link className="shop-login" to="/bodega/cuenta">
                 <LogIn size={18} />
-                {pending ? "Continuar registro" : "Iniciar sesión"}
+                {pending ? t("Continuar registro") : t("Iniciar sesión")}
               </Link>
             ) : null}
           </div>
@@ -377,7 +378,7 @@ export default function BodegueroShell() {
           <div className="access-welcome" role="status">
             <Check size={20} />
             {welcome} · {bodega}
-            <button onClick={() => setWelcome("")} aria-label="Cerrar aviso">
+            <button onClick={() => setWelcome("")} aria-label={t("Cerrar aviso")}>
               ×
             </button>
           </div>
@@ -385,7 +386,7 @@ export default function BodegueroShell() {
         {publicPage || auth ? (
           <Outlet context={ctx} />
         ) : restoring ? (
-          <p role="status">Revisando tu cuenta…</p>
+          <p role="status">{t("Revisando tu cuenta…")}</p>
         ) : (
           <Navigate
             to={
@@ -397,7 +398,7 @@ export default function BodegueroShell() {
         )}
       </main>
       {auth && (
-        <nav className="bg-bottomnav" aria-label="Tu bodega">
+        <nav className="bg-bottomnav" aria-label={t("Tu bodega")}>
           {nav}
         </nav>
       )}

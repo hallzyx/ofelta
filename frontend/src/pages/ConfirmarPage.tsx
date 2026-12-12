@@ -1,3 +1,4 @@
+import { t } from "../lib/i18n";
 import { useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { FingerprintPattern, LoaderCircle, ShieldCheck } from "lucide-react";
@@ -35,7 +36,7 @@ export default function ConfirmarPage({
     onSending(true);
     setError("");
     setStage(
-      biometric ? "Confirma una vez con tu llave." : "Autorizando tu reserva…",
+      biometric ? t("Confirma una vez con tu llave.") : t("Autorizando tu reserva…"),
     );
     try {
       const order = await checkout(
@@ -45,7 +46,7 @@ export default function ConfirmarPage({
         units,
         name,
         request.current,
-        () => setStage("Enviando tu pedido…"),
+        () => setStage(t("Enviando tu pedido…")),
       );
       navigate("/bodega/sala/" + order.id, {
         replace: true,
@@ -55,7 +56,7 @@ export default function ConfirmarPage({
       setError(
         e instanceof Error
           ? e.message
-          : "Revisa Mis pedidos antes de volver a intentar.",
+          : t("Revisa Mis pedidos antes de volver a intentar."),
       );
       onSending(false);
       setStage("");
@@ -63,20 +64,20 @@ export default function ConfirmarPage({
   }
   return (
     <aside className="panel">
-      <small>Paso 2 de 2 · {personal ? "Nueva colecta" : "Tu pedido"}</small>
-      <h2>Confirma tu reserva</h2>
+      <small>{t("Paso 2 de 2 ·")} {personal ? t("Nueva colecta") : t("Tu pedido")}</small>
+      <h2>{t("Confirma tu reserva")}</h2>
       <div className="line">
         {quantity} × S/{offer.price_pen}
         <b>S/{total}</b>
       </div>
       <div className="line">
-        Saldo disponible <b>S/{balance}</b>
+        {t("Saldo disponible")} <b>S/{balance}</b>
       </div>
       <div className="line">
-        Te quedarán <b>S/{balance - total}</b>
+        {t("Te quedarán")} <b>S/{balance - total}</b>
       </div>
       <div className="line sum">
-        A reservar <b>S/{total}</b>
+        {t("A reservar")} <b>S/{total}</b>
       </div>
       <div className="currency-detail">
         {(total / rate).toFixed(7)} USDZ · 1 USDZ = S/{rate.toFixed(2)}
@@ -84,13 +85,13 @@ export default function ConfirmarPage({
       <div className="protection">
         <ShieldCheck />
         <span>
-          El dinero queda reservado hasta el cierre. Si no se juntan{" "}
-          {offer.target} bodegas, vuelven los S/{total} completos.
+          {t("El dinero queda reservado hasta el cierre. Si no se juntan")}{" "}
+          {offer.target} {t("bodegas, vuelven los S/")}{total} {t("completos.")}
         </span>
       </div>
       {error && (
         <p className="access-alert" role="alert">
-          {error} <Link to="/bodega/mis-pedidos">Ver mis pedidos</Link>
+          {error} <Link to="/bodega/mis-pedidos">{t("Ver mis pedidos")}</Link>
         </p>
       )}
       <button className="pay" disabled={!!stage} onClick={pay}>
@@ -102,12 +103,12 @@ export default function ConfirmarPage({
         ) : (
           <>
             {biometric && <FingerprintPattern />}
-            {personal ? "Crear y reservar" : "Confirmar pago de"} S/{total}
+            {personal ? t("Crear y reservar") : t("Confirmar pago de")} S/{total}
           </>
         )}
       </button>
       <p className="note">
-        Stellar Testnet. No se cobra dinero real.
+        {t("Stellar Testnet. No se cobra dinero real.")}
       </p>
     </aside>
   );

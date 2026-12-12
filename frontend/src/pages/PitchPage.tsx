@@ -1,3 +1,4 @@
+import { t, language, artwork } from "../lib/i18n";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
@@ -11,39 +12,39 @@ import {
   Store,
   X,
 } from "lucide-react";
-import Brand from "../Brand";
+import { StellarBrand } from "../Brand";
 import "../styles/pitch.css";
 
 const slides = [
   {
-    label: "La bodega de Rosa",
+    label: t("La bodega de Rosa"),
     seconds: 8,
     notes:
-      "Imaginen a Rosa. Tiene una bodega de barrio y le queda una sola botella de aceite. Hoy necesita reponer una caja.",
+      t("Imaginen a Rosa. Tiene una bodega de barrio y le queda una sola botella de aceite. Hoy necesita reponer una caja."),
   },
   {
-    label: "El problema",
+    label: t("El problema"),
     seconds: 10,
     notes:
-      "Si compra sola, la caja le cuesta cincuenta y dos soles. Para conseguir un descuento tendría que comprar más y quedarse sin efectivo para otros productos.",
+      t("Si compra sola, la caja le cuesta cincuenta y dos soles. Para conseguir un descuento tendría que comprar más y quedarse sin efectivo para otros productos."),
   },
   {
-    label: "Bodegas en el Perú",
+    label: t("Bodegas en el Perú"),
     seconds: 10,
     notes:
-      "Y Rosa no está sola. Según PRODUCE, en el Perú hay más de cuatrocientas mil bodegas formales. ¿Qué pasaría si juntaran sus pedidos?",
+      t("Y Rosa no está sola. Según PRODUCE, en el Perú hay más de cuatrocientas mil bodegas formales. ¿Qué pasaría si juntaran sus pedidos?"),
   },
   {
-    label: "La compra en grupo",
+    label: t("La compra en grupo"),
     seconds: 11,
     notes:
-      "Con Ofelta, Rosa se une a otras cuatro bodegas. Cada una pide una caja y paga cuarenta y un soles. Rosa ahorra once sin comprar de más.",
+      t("Con Ofelta, Rosa se une a otras cuatro bodegas. Cada una pide una caja y paga cuarenta y un soles. Rosa ahorra once sin comprar de más."),
   },
   {
-    label: "Ofelta en acción",
+    label: t("Ofelta en acción"),
     seconds: 9,
     notes:
-      "Rosa reserva su parte. Si el grupo no se completa al cierre, recupera todo su dinero. Veamos cómo lo hace desde su celular.",
+      t("Rosa reserva su parte. Si el grupo no se completa al cierre, recupera todo su dinero. Veamos cómo lo hace desde su celular."),
   },
 ];
 const last = slides.length - 1;
@@ -55,11 +56,11 @@ function Slide({ index }: { index: number }) {
         <>
           <div>
             <h1>
-              A Rosa le queda <em>una botella</em> de aceite
+              {t("A Rosa le queda")} <em>{t("una botella")}</em> {t("de aceite")}
             </h1>
-            <p>Hoy necesita reponer una caja.</p>
+            <p>{t("Hoy necesita reponer una caja.")}</p>
           </div>
-          <img src="/bodega-rosa.svg" alt="Rosa en el mostrador de su bodega" />
+          <img src={artwork("/bodega-rosa.svg")} alt={t("Rosa en el mostrador de su bodega")} />
         </>
       );
     case 1:
@@ -67,14 +68,14 @@ function Slide({ index }: { index: number }) {
         <>
           <div>
             <h1>
-              El descuento exige <em>comprar más</em>
+              {t("El descuento exige")} <em>{t("comprar más")}</em>
             </h1>
-            <p>Si llena el almacén de aceite, ¿con qué repone el arroz?</p>
+            <p>{t("Si llena el almacén de aceite, ¿con qué repone el arroz?")}</p>
           </div>
           <div className="pitch-oil">
-            <img src="/promo-0.svg" alt="Aceite de girasol" />
+            <img src={artwork("/promo-0.svg")} alt={t("Aceite de girasol")} />
             <strong>
-              S/52 <span>por caja, sola</span>
+              S/52 <span>{t("por caja, sola")}</span>
             </strong>
           </div>
         </>
@@ -82,15 +83,15 @@ function Slide({ index }: { index: number }) {
     case 2:
       return (
         <div className="pitch-stat">
-          <h1>Rosa no está sola</h1>
+          <h1>{t("Rosa no está sola")}</h1>
           <strong>403 412</strong>
-          <p>bodegas formales en el Perú en 2025</p>
+          <p>{t("bodegas formales en el Perú en 2025")}</p>
           <a
             target="_blank"
             rel="noreferrer"
             href="https://www.producempresarial.pe/wp-content/uploads/2026/09/PPT_-Bodegueros_2025_04.08.2026_rev.pdf"
           >
-            Fuente: PRODUCE · Bodegueros 2025 · Agosto de 2026 ↗
+            {t("Fuente: PRODUCE · Bodegueros 2025 · Agosto de 2026 ↗")}
           </a>
         </div>
       );
@@ -99,9 +100,9 @@ function Slide({ index }: { index: number }) {
         <>
           <div>
             <h1>
-              Cinco bodegas, <em>un solo pedido</em>
+              {t("Cinco bodegas,")} <em>{t("un solo pedido")}</em>
             </h1>
-            <p>Con Ofelta, cada bodega compra solo la caja que necesita.</p>
+            <p>{t("Con Ofelta, cada bodega compra solo la caja que necesita.")}</p>
             <div className="pitch-stores" aria-hidden="true">
               {Array.from({ length: 5 }, (_, i) => (
                 <Store key={i} />
@@ -109,16 +110,16 @@ function Slide({ index }: { index: number }) {
             </div>
           </div>
           <div className="pitch-ticket">
-            <b>La compra de Rosa</b>
-            <span>Aceite de girasol · 12 botellas</span>
+            <b>{t("La compra de Rosa")}</b>
+            <span>{t("Aceite de girasol · 12 botellas")}</span>
             <div>
-              Compra sola <s>S/52</s>
+              {t("Compra sola")} <s>S/52</s>
             </div>
             <div>
-              En grupo <b>S/41</b>
+              {t("En grupo")} <b>S/41</b>
             </div>
             <div>
-              Ahorra <b>S/11</b>
+              {t("Ahorra")} <b>S/11</b>
             </div>
           </div>
         </>
@@ -128,14 +129,14 @@ function Slide({ index }: { index: number }) {
         <>
           <div>
             <h1>
-              ¿Y si el grupo <em>no se completa?</em>
+              {t("¿Y si el grupo")} <em>{t("no se completa?")}</em>
             </h1>
-            <p>Al cierre, Rosa recupera el total de su reserva.</p>
+            <p>{t("Al cierre, Rosa recupera el total de su reserva.")}</p>
             <Link to="/bodega/ofertas" className="pitch-demo">
-              Ver la demo <ArrowRight />
+              {t("Ver la demo")} <ArrowRight />
             </Link>
           </div>
-          <img src="/bolsa.svg" alt="Bolsa de compras de Ofelta" />
+          <img src={artwork("/bolsa.svg")} alt={t("Bolsa de compras de Ofelta")} />
         </>
       );
   }
@@ -152,8 +153,8 @@ export default function PitchPage() {
   function detach() {
     const win = window.open("", "_blank", "popup,width=520,height=430");
     if (!win) return;
-    win.document.title = "Ofelta · Guion del orador";
-    win.document.documentElement.lang = "es";
+    win.document.title = t("Ofelta · Guion del orador");
+    win.document.documentElement.lang = language;
     win.document.body.style.cssText =
       "background:#142350;color:white;font:22px/1.45 system-ui;padding:20px";
     win.addEventListener("pagehide", () => setPopup(null), { once: true });
@@ -162,7 +163,7 @@ export default function PitchPage() {
   }
   useEffect(() => {
     const before = document.title;
-    document.title = "Ofelta · Presentación";
+    document.title = t("Ofelta · Presentación");
     const fullscreen = () => setProjector(!!document.fullscreenElement);
     document.addEventListener("fullscreenchange", fullscreen);
     return () => {
@@ -213,7 +214,7 @@ export default function PitchPage() {
   return (
     <main className={"pitch pitch-" + index}>
       <header>
-        <Brand />
+        <StellarBrand />
         <span>{slide.label}</span>
       </header>
       <section
@@ -236,11 +237,11 @@ export default function PitchPage() {
         <aside>
           {script}
           <div>
-            <button onClick={detach} title="Leer en otra ventana">
+            <button onClick={detach} title={t("Leer en otra ventana")}>
               <PanelsTopLeft />
-              Separar notas
+              {t("Separar notas")}
             </button>
-            <button aria-label="Cerrar notas" onClick={() => setNotes(false)}>
+            <button aria-label={t("Cerrar notas")} onClick={() => setNotes(false)}>
               <X />
             </button>
           </div>
@@ -249,19 +250,19 @@ export default function PitchPage() {
       {popup && createPortal(script, popup.document.body)}
       <footer>
         <button
-          title="Notas del orador (Ctrl + .)"
-          aria-label="Notas del orador"
+          title={t("Notas del orador (Ctrl + .)")}
+          aria-label={t("Notas del orador")}
           aria-keyshortcuts="Control+."
           aria-pressed={notes || !!popup}
           onClick={() => (popup ? popup.close() : setNotes(!notes))}
         >
           <NotebookText />
-          <span>Notas · Ctrl + .</span>
+          <span>{t("Notas · Ctrl + .")}</span>
         </button>
-        <nav aria-label="Diapositivas">
+        <nav aria-label={t("Diapositivas")}>
           <button
             disabled={!index}
-            aria-label="Anterior"
+            aria-label={t("Anterior")}
             onClick={() => setIndex(index - 1)}
           >
             <ArrowLeft />
@@ -271,7 +272,7 @@ export default function PitchPage() {
           </b>
           <button
             disabled={index === last}
-            aria-label="Siguiente"
+            aria-label={t("Siguiente")}
             onClick={() => setIndex(index + 1)}
           >
             <ArrowRight />
@@ -280,7 +281,7 @@ export default function PitchPage() {
         {document.fullscreenEnabled && (
           <button
             aria-label={
-              projector ? "Salir de pantalla completa" : "Pantalla completa"
+              projector ? t("Salir de pantalla completa") : t("Pantalla completa")
             }
             onClick={() =>
               projector

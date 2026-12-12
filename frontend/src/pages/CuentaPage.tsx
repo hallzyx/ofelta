@@ -1,3 +1,4 @@
+import { t, artwork } from "../lib/i18n";
 import { Balance } from "./MisPedidosPage";
 import { useEffect, useRef, useState } from "react";
 import { Link, useOutletContext } from "react-router-dom";
@@ -19,32 +20,32 @@ import "../styles/access.css";
 
 const messages = {
   creating: [
-    "Guarda tu llave",
-    "Acepta «Crear» o «Guardar» en la ventana de tu dispositivo. Después vuelve aquí para el paso 2.",
+    t("Guarda tu llave"),
+    t("Acepta «Crear» o «Guardar» en la ventana de tu dispositivo. Después vuelve aquí para el paso 2."),
   ],
   confirming: [
-    "Confirma que eres tú",
-    "Elige la llave de Ofelta que acabas de guardar y desbloquea tu dispositivo otra vez.",
+    t("Confirma que eres tú"),
+    t("Elige la llave de Ofelta que acabas de guardar y desbloquea tu dispositivo otra vez."),
   ],
   activating: [
-    "Estamos activando tu cuenta",
-    "Ya completaste las dos confirmaciones. Mantén esta página abierta. Te llevaremos a las ofertas en cuanto esté lista.",
+    t("Estamos activando tu cuenta"),
+    t("Ya completaste las dos confirmaciones. Mantén esta página abierta. Te llevaremos a las ofertas en cuanto esté lista."),
   ],
   recovering: [
-    "Revisando tu cuenta",
-    "Si ya está activa, te pediremos tu llave una vez para entrar.",
+    t("Revisando tu cuenta"),
+    t("Si ya está activa, te pediremos tu llave una vez para entrar."),
   ],
   login: [
-    "Confirma que eres tú",
-    "Usa la llave de Ofelta y desbloquea tu dispositivo una sola vez.",
+    t("Confirma que eres tú"),
+    t("Usa la llave de Ofelta y desbloquea tu dispositivo una sola vez."),
   ],
   checking: [
-    "Verificando tu acceso",
-    "Ya recibimos tu confirmación. Espera aquí mientras abrimos tu cuenta.",
+    t("Verificando tu acceso"),
+    t("Ya recibimos tu confirmación. Espera aquí mientras abrimos tu cuenta."),
   ],
   demo: [
-    "Preparando tu cuenta",
-    "No necesitas confirmar nada. Te llevaremos a las ofertas cuando esté lista.",
+    t("Preparando tu cuenta"),
+    t("No necesitas confirmar nada. Te llevaremos a las ofertas cuando esté lista."),
   ],
 };
 
@@ -58,37 +59,37 @@ function BodegaScene({
   const headlines = {
     start: (
       <>
-        Tu bodega,
+        {t("Tu bodega,")}
         <br />
-        mejor acompañada.
+        {t("mejor acompañada.")}
       </>
     ),
     confirm: (
       <>
-        Un paso más
-        <br />y ya estás dentro.
+        {t("Un paso más")}
+        <br />{t("y ya estás dentro.")}
       </>
     ),
     ready: (
       <>
-        Preparamos
+        {t("Preparamos")}
         <br />
-        tu acceso.
+        {t("tu acceso.")}
       </>
     ),
     return: (
       <>
-        Qué gusto
+        {t("Qué gusto")}
         <br />
-        tenerte de vuelta.
+        {t("tenerte de vuelta.")}
       </>
     ),
   };
-  const sign = name.trim() || "Tu bodega";
+  const sign = name.trim() || t("Tu bodega");
   return (
     <aside className="access-scene" aria-hidden="true">
       <div className="scene-copy">
-        <span>OFELTA · COMPRAS EN GRUPO</span>
+        <span>{t("OFELTA · COMPRAS EN GRUPO")}</span>
         <p key={step}>{headlines[step]}</p>
       </div>
       <div className="scene-store">
@@ -102,7 +103,7 @@ function BodegaScene({
         >
           <path d="M4 22q11-3 18 7 4-12 17-13M54 8q8-2 13 5 4-9 13-10M72 30q6-1 10 4 2-7 10-8" />
         </svg>
-        <img src="/bodega-rosa.svg" alt="" width="600" height="470" />
+        <img src={artwork("/bodega-rosa.svg")} alt="" width="600" height="470" />
         <div className="scene-sign">
           <span
             style={{
@@ -158,11 +159,11 @@ export default function CuentaPage() {
   }, [stage, pending, error]);
 
   if (restoring)
-    return <p role="status">Buscando tu cuenta en este navegador…</p>;
+    return <p role="status">{t("Buscando tu cuenta en este navegador…")}</p>;
 
   const nameField = (
     <div className="access-name">
-      <label htmlFor="bodega">Nombre de tu bodega</label>
+      <label htmlFor="bodega">{t("Nombre de tu bodega")}</label>
       <input
         id="bodega"
         className="bg-input"
@@ -175,9 +176,9 @@ export default function CuentaPage() {
         }}
         onBlur={() => {
           if (auth && !bodega.trim())
-            setBodega(localStorage.getItem("ofelta_bodega") || "Mi bodega");
+            setBodega(localStorage.getItem("ofelta_bodega") || t("Mi bodega"));
         }}
-        placeholder="Ej. Bodega Quispe"
+        placeholder={t("Ej. Bodega Quispe")}
         autoComplete="organization"
         disabled={!!busy}
       />
@@ -187,22 +188,22 @@ export default function CuentaPage() {
   if (auth)
     return (
       <section className="bg-card access">
-        <p className="bg-kicker">Mi bodega</p>
+        <p className="bg-kicker">{t("Mi bodega")}</p>
         <h1 className="bg-h1" id="cuenta-title">
-          Tu cuenta
+          {t("Tu cuenta")}
         </h1>
         <p className="access-ready">
           <BadgeCheck />
-          Sesión iniciada{" "}
-          {auth.kind === "passkey" ? "con tu llave" : "sin huella"}
+          {t("Sesión iniciada")}{" "}
+          {auth.kind === "passkey" ? t("con tu llave") : t("sin huella")}
         </p>
         <Balance />
         {nameField}
         <Link className="bg-btn-primary block" to="/bodega/ofertas">
-          Ver las ofertas <ArrowRight />
+          {t("Ver las ofertas")} <ArrowRight />
         </Link>
         <button className="bg-btn-ghost block" onClick={doLogout}>
-          Salir de mi cuenta
+          {t("Salir de mi cuenta")}
         </button>
       </section>
     );
@@ -210,38 +211,38 @@ export default function CuentaPage() {
   const heading = stage
     ? messages[stage][0]
     : pending?.sent
-      ? "Revisemos la activación"
+      ? t("Revisemos la activación")
       : pending
-        ? "¡Llave guardada!"
+        ? t("¡Llave guardada!")
         : login
-          ? "Qué bueno verte de nuevo"
-          : "Bienvenido a Ofelta";
+          ? t("Qué bueno verte de nuevo")
+          : t("Bienvenido a Ofelta");
   const intro =
     !supported && !stage && !pending
-      ? "Puedes continuar sin huella en este navegador."
+      ? t("Puedes continuar sin huella en este navegador.")
       : stage
         ? messages[stage][1]
         : pending?.sent
-          ? "Ya diste las dos aprobaciones. Comprueba si tu cuenta está lista antes de entrar."
+          ? t("Ya diste las dos aprobaciones. Comprueba si tu cuenta está lista antes de entrar.")
           : pending
-            ? "Falta una confirmación para activar tu cuenta. Usa la misma llave que acabas de guardar."
+            ? t("Falta una confirmación para activar tu cuenta. Usa la misma llave que acabas de guardar.")
             : login
-              ? "Tu llave ya está guardada. Solo necesitas una confirmación para entrar."
-              : "La primera vez verás dos ventanas. Te acompañamos en cada paso.";
+              ? t("Tu llave ya está guardada. Solo necesitas una confirmación para entrar.")
+              : t("La primera vez verás dos ventanas. Te acompañamos en cada paso.");
 
   return (
     <div className="access-layout">
       <section className="bg-card access" aria-labelledby="cuenta-title">
         <p className="bg-kicker">
           {stage === "demo"
-            ? "Acceso sin huella"
+            ? t("Acceso sin huella")
             : login
-              ? "Iniciar sesión"
+              ? t("Iniciar sesión")
               : approved
-                ? "Dos pasos completados"
+                ? t("Dos pasos completados")
                 : pending
-                  ? "Paso 2 de 2"
-                  : "Primera vez · Paso 1 de 2"}
+                  ? t("Paso 2 de 2")
+                  : t("Primera vez · Paso 1 de 2")}
         </p>
         <div aria-live="polite" aria-atomic="true">
           <h1 ref={titleRef} tabIndex={-1} className="bg-h1" id="cuenta-title">
@@ -255,7 +256,7 @@ export default function CuentaPage() {
           <p className="access-shop">{pending?.name || bodega}</p>
         )}
         {!login && stage !== "demo" && supported && (
-          <ol className="access-path" aria-label="Registro con llave de acceso">
+          <ol className="access-path" aria-label={t("Registro con llave de acceso")}>
             <li
               className={pending ? "complete" : "current"}
               aria-current={!pending ? "step" : undefined}
@@ -263,12 +264,11 @@ export default function CuentaPage() {
               <span>{pending ? <Check size={18} /> : 1}</span>
               <div>
                 <strong>
-                  {pending ? "Llave guardada" : "Guarda tu llave"}
+                  {pending ? t("Llave guardada") : t("Guarda tu llave")}
                 </strong>
                 {!pending && (
                   <p>
-                    Acepta crear una «llave de acceso» con tu huella, rostro o
-                    PIN.
+                    {t("Acepta crear una «llave de acceso» con tu huella, rostro o PIN.")}
                   </p>
                 )}
               </div>
@@ -280,13 +280,13 @@ export default function CuentaPage() {
               <span>{approved ? <Check size={18} /> : 2}</span>
               <div>
                 <strong>
-                  {approved ? "Identidad confirmada" : "Confirma que eres tú"}
+                  {approved ? t("Identidad confirmada") : t("Confirma que eres tú")}
                 </strong>
                 {!approved && (
                   <p>
                     {pending
-                      ? "Toca «Confirmar mi llave». Esta segunda ventana es normal."
-                      : "Vuelve aquí y usa tu llave otra vez. En los siguientes ingresos bastará una confirmación."}
+                      ? t("Toca «Confirmar mi llave». Esta segunda ventana es normal.")
+                      : t("Vuelve aquí y usa tu llave otra vez. En los siguientes ingresos bastará una confirmación.")}
                   </p>
                 )}
               </div>
@@ -295,11 +295,11 @@ export default function CuentaPage() {
         )}
         {!supported && (
           <p className="access-alert" role="note">
-            Aquí no se puede abrir la verificación de tu dispositivo.{" "}
+            {t("Aquí no se puede abrir la verificación de tu dispositivo.")}{" "}
             {location.hostname === "127.0.0.1" ? (
-              <a href={localhostUrlForCurrentPath()}>Abrir en localhost</a>
+              <a href={localhostUrlForCurrentPath()}>{t("Abrir en localhost")}</a>
             ) : (
-              "Abre Ofelta en un navegador compatible con una conexión segura."
+              t("Abre Ofelta en un navegador compatible con una conexión segura.")
             )}
           </p>
         )}
@@ -313,11 +313,11 @@ export default function CuentaPage() {
             <LoaderCircle aria-hidden="true" />
             {slow
               ? waiting
-                ? "¿No ves la ventana? Revisa tu dispositivo o el celular que usaste. Si la cierras, podrás reintentar este paso."
-                : "Está tardando más de lo habitual. Revisa tu conexión y mantén abierta esta página."
+                ? t("¿No ves la ventana? Revisa tu dispositivo o el celular que usaste. Si la cierras, podrás reintentar este paso.")
+                : t("Está tardando más de lo habitual. Revisa tu conexión y mantén abierta esta página.")
               : waiting
-                ? "Esperando tu confirmación…"
-                : "Un momento, por favor…"}
+                ? t("Esperando tu confirmación…")
+                : t("Un momento, por favor…")}
           </div>
         ) : (
           <>
@@ -329,17 +329,17 @@ export default function CuentaPage() {
               >
                 <FingerprintPattern size={23} />
                 {login
-                  ? "Entrar con mi llave"
+                  ? t("Entrar con mi llave")
                   : pending?.sent
-                    ? "Revisar activación"
+                    ? t("Revisar activación")
                     : pending
-                      ? "Confirmar mi llave"
-                      : "Crear mi llave de acceso"}
+                      ? t("Confirmar mi llave")
+                      : t("Crear mi llave de acceso")}
               </button>
             )}
             {supported && !pending && !login && !bodega.trim() && (
               <p className="access-hint">
-                Escribe el nombre para habilitar los botones.
+                {t("Escribe el nombre para habilitar los botones.")}
               </p>
             )}
             {pending &&
@@ -347,11 +347,10 @@ export default function CuentaPage() {
               (discard ? (
                 <div className="access-reset">
                   <p>
-                    Si vuelves al inicio, perderás este avance. La llave seguirá
-                    en tu dispositivo.
+                    {t("Si vuelves al inicio, perderás este avance. La llave seguirá en tu dispositivo.")}
                   </p>
                   <button onClick={() => setDiscard(false)}>
-                    Seguir en el paso 2
+                    {t("Seguir en el paso 2")}
                   </button>
                   <button
                     onClick={() => {
@@ -359,7 +358,7 @@ export default function CuentaPage() {
                       resetRegistration();
                     }}
                   >
-                    Descartar avance
+                    {t("Descartar avance")}
                   </button>
                 </div>
               ) : (
@@ -367,7 +366,7 @@ export default function CuentaPage() {
                   className="access-link"
                   onClick={() => setDiscard(true)}
                 >
-                  No encuentro mi llave
+                  {t("No encuentro mi llave")}
                 </button>
               ))}
             {!pending && (
@@ -377,14 +376,14 @@ export default function CuentaPage() {
                 onClick={doDemoFund}
               >
                 <MonitorSmartphone size={20} />
-                Continuar sin huella
+                {t("Continuar sin huella")}
               </button>
             )}
             {!pending && (
               <p className="access-hint">
                 {login
-                  ? "Sin huella entrarás a una cuenta distinta en este navegador."
-                  : "La cuenta sin huella se guarda solo en este navegador."}
+                  ? t("Sin huella entrarás a una cuenta distinta en este navegador.")
+                  : t("La cuenta sin huella se guarda solo en este navegador.")}
               </p>
             )}
           </>
@@ -393,16 +392,14 @@ export default function CuentaPage() {
           <details className="access-help">
             <summary>
               <Smartphone size={18} />
-              ¿Usas tu celular desde una computadora?
+              {t("¿Usas tu celular desde una computadora?")}
             </summary>
             <p>
-              Elige la opción de usar otro dispositivo. Activa Bluetooth en
-              ambos, acerca el celular y escanea el código QR con la cámara.
-              Aprueba en el celular y vuelve a esta pantalla.
+              {t("Elige la opción de usar otro dispositivo. Activa Bluetooth en ambos, acerca el celular y escanea el código QR con la cámara. Aprueba en el celular y vuelve a esta pantalla.")}
             </p>
             {!login && (
               <p>
-                Si aparece otro QR en el paso 2, escanéalo con el mismo celular.
+                {t("Si aparece otro QR en el paso 2, escanéalo con el mismo celular.")}
               </p>
             )}
           </details>

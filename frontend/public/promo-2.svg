@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320">
+<style>.en{display:none}#en:target ~ * .en{display:inline}#en:target ~ * .es{display:none}</style><g id="en"/>
 <defs>
 <linearGradient id="shade">
 <stop stop-color="#17234f" stop-opacity=".34"/><stop offset=".15" stop-color="white" stop-opacity=".03"/><stop offset=".24" stop-color="white" stop-opacity=".45"/><stop offset=".35" stop-color="white" stop-opacity="0"/><stop offset=".7" stop-color="#331505" stop-opacity="0"/><stop offset=".94" stop-color="#30130a" stop-opacity=".28"/><stop offset="1" stop-color="white" stop-opacity=".4"/>
@@ -8,7 +9,7 @@
 <defs><g id="can"><path d="M-105 0H105V90Q0 125-105 90Z" fill="#ed4937"/>
 <path d="M-105 86Q0 121 105 86" stroke="#eeeacd" fill="none" stroke-width="12"/>
 <path d="M-70 42q31-29 61 0l16-10v22L-9 46q-30 25-61-4" fill="#fff9d3"/><circle cx="-54" cy="41" r="3" fill="#15285a"/>
-<text x="13" y="56" font-family="Georgia" font-size="31" font-style="italic" font-weight="bold" fill="#fffade">Mar</text><text y="82" text-anchor="middle" font-family="Arial" fill="#fff" font-size="14" letter-spacing="5">ATÚN</text>
+<text x="13" y="56" font-family="Georgia" font-size="31" font-style="italic" font-weight="bold" fill="#fffade">Mar</text><g><text class="es" y="82" text-anchor="middle" font-family="Arial" fill="#fff" font-size="14" letter-spacing="5">ATÚN</text><text class="en" y="82" text-anchor="middle" font-family="Arial" fill="#fff" font-size="14" letter-spacing="5">TUNA</text></g>
 <path d="M-105 0H105V90Q0 125-105 90Z" fill="url(#shade)"/>
 <ellipse rx="105" ry="19" fill="#b8c3d4" stroke="#fcf7df" stroke-width="5"/><ellipse rx="90" ry="14" fill="none" stroke="#647190" stroke-width="2"/><ellipse cx="-32" rx="24" ry="6" fill="none" stroke="#fff" stroke-width="5"/></g></defs>
 <use href="#can" transform="translate(240 179) rotate(11)"/><use href="#can" transform="translate(170 67) rotate(-14)"/>

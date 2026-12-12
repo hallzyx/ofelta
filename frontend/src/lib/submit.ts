@@ -1,3 +1,4 @@
+import { t } from "./i18n";
 import {
   Keypair,
   Operation,
@@ -35,7 +36,7 @@ function toBuiltTransaction(input: Submittable): any {
     return TransactionBuilder.fromXDR(input, NETWORK_PASSPHRASE);
   }
   if (input instanceof AssembledTransaction) {
-    if (!input.built) throw new Error("La transacción aún no está preparada");
+    if (!input.built) throw new Error(t("La transacción aún no está preparada"));
     return input.built;
   }
   return input;
@@ -121,7 +122,7 @@ async function submitViaDemoFeePayer(built: any): Promise<SubmitResult> {
     if (sent.status === "ERROR") {
       return {
         success: false,
-        error: `La red rechazó la transacción (${sent.errorResult?.toXDR?.() ?? sent.status})`,
+        error: t("La red rechazó la transacción ({0})", sent.errorResult?.toXDR?.() ?? sent.status),
       };
     }
     const hash = sent.hash as string;
@@ -129,11 +130,11 @@ async function submitViaDemoFeePayer(built: any): Promise<SubmitResult> {
       const res: any = await rpc.getTransaction(hash);
       if (res.status === "SUCCESS") return { success: true, hash };
       if (res.status === "FAILED") {
-        return { success: false, error: "La transacción falló en la red" };
+        return { success: false, error: t("La transacción falló en la red") };
       }
       await new Promise((r) => setTimeout(r, 2000));
     }
-    return { success: false, error: "La red demoró demasiado en confirmar" };
+    return { success: false, error: t("La red demoró demasiado en confirmar") };
   } catch (err) {
     return {
       success: false,
@@ -181,10 +182,10 @@ export async function submitRelayer(input: Submittable): Promise<SubmitResult> {
     const payload: any = await res.json().catch(() => undefined);
     if (!res.ok || payload?.success === false) {
       relayerError =
-        payload?.error?.message || payload?.error || `Error del relayer (HTTP ${res.status})`;
+        payload?.error?.message || payload?.error || t("Error del relayer (HTTP {0})", res.status);
     } else {
       const hash = payload?.data?.hash;
-      if (!hash) return { success: false, error: "El relayer no devolvió hash" };
+      if (!hash) return { success: false, error: t("El relayer no devolvió hash") };
       return { success: true, hash };
     }
   } catch (err) {
@@ -198,7 +199,7 @@ export async function submitRelayer(input: Submittable): Promise<SubmitResult> {
     if (fallback.success) return fallback;
     return {
       success: false,
-      error: `${relayerError}; tampoco se pudo enviar con la cuenta sin huella (${fallback.error})`,
+      error: t("{0}; tampoco se pudo enviar con la cuenta sin huella ({1})", relayerError, fallback.error),
     };
   }
   return { success: false, error: relayerError };

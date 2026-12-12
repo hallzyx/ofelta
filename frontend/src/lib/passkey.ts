@@ -1,3 +1,4 @@
+import { t } from "./i18n";
 import { Buffer } from "buffer";
 import { PasskeyKit, PasskeySigner, PasskeyClient, deriveContractAddress, extractPublicKeyFromAttestation, type CreateWalletResult } from "passkey-kit";
 import { LocalStorageAdapter } from "passkey-kit/storage";
@@ -7,7 +8,7 @@ import { submitRelayer } from "./submit";
 
 export const pkStorage = new LocalStorageAdapter();
 const CEREMONY_TIMEOUT_MS = 180_000;
-const APP_NAME = "OFELTA — mi bodega";
+const APP_NAME = t("OFELTA — mi bodega");
 
 export function interrupted(error: unknown): boolean {
   if (!(error instanceof Error)) return false;
@@ -72,7 +73,7 @@ export function discardRegistration() {
 }
 
 export async function createBodegaKey(name: string) {
-  if (draft) throw new Error("Hay un registro pendiente");
+  if (draft) throw new Error(t("Hay un registro pendiente"));
   const { rawResponse } = await pkAccount.createKey(APP_NAME, name);
   saveDraft({ name, rawResponse });
 }
@@ -123,7 +124,7 @@ function attachWalletState(keyIdBase64: string, contractId: string): void {
 
 export async function finishRegistration(afterApproval: () => void, onCancel: () => void): Promise<PasskeyIdentity> {
   const pending = draft;
-  if (!pending) throw new Error("No hay registro pendiente");
+  if (!pending) throw new Error(t("No hay registro pendiente"));
   const kit = new EnrollmentKit(pending.rawResponse, afterApproval, onCancel);
   let created: CreateWalletResult;
   let hash: string;
@@ -131,7 +132,7 @@ export async function finishRegistration(afterApproval: () => void, onCancel: ()
     // Ya se envió: comprobar el mismo envío, nunca volver a desplegarlo.
     const key = await kit.createKey();
     if (deriveContractAddress(key.keyIdBuffer, kit.deployerPublicKey, NETWORK_PASSPHRASE) !== pending.sent.contractId) {
-      throw new Error("El envío no corresponde a esta llave");
+      throw new Error(t("El envío no corresponde a esta llave"));
     }
     hash = pending.sent.hash;
     created = {
@@ -141,12 +142,12 @@ export async function finishRegistration(afterApproval: () => void, onCancel: ()
   } else {
     created = await kit.createWallet(APP_NAME, pending.name);
     const deploy = await submitRelayer(created.signedTx);
-    if (!deploy.success || !deploy.hash) throw new Error("Activación pendiente");
+    if (!deploy.success || !deploy.hash) throw new Error(t("Activación pendiente"));
     hash = deploy.hash;
     saveDraft({ ...pending, sent: { hash, contractId: created.contractId } });
   }
   const birth = await kit.confirmWalletCreation(created, hash);
-  if (birth.contractId !== created.contractId) throw new Error("Cuenta no verificada");
+  if (birth.contractId !== created.contractId) throw new Error(t("Cuenta no verificada"));
   saveDraft(null);
   // Al retomar un envío previo pedimos una prueba fresca antes de entrar.
   if (pending.sent) return loginWithPasskey(afterApproval);
@@ -193,7 +194,7 @@ export async function reconnectStoredPasskey(): Promise<PasskeyIdentity | null> 
 export async function loginWithPasskey(afterApproval?: () => void): Promise<PasskeyIdentity> {
   const stored = await getStoredPasskeyIdentity();
   if (!stored) {
-    throw new Error("No hay una cuenta con huella guardada en este navegador.");
+    throw new Error(t("No hay una cuenta con huella guardada en este navegador."));
   }
   const conn = await new PasskeyKit(kitOptions(afterApproval)).connectWallet({ keyId: stored.keyId });
   attachWalletState(conn.keyIdBase64, conn.contractId);

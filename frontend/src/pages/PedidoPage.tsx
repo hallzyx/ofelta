@@ -1,3 +1,4 @@
+import { t, localized } from "../lib/i18n";
 import { useEffect, useState } from "react";
 import {
   Link,
@@ -54,8 +55,8 @@ export default function PedidoPage() {
   if (!data || !auth)
     return (
       <div className="flow panel" role="status">
-        {error || "Buscando tu oferta y tu saldo…"}
-        {error && <Link to="/bodega/ofertas"> Volver a ofertas</Link>}
+        {error || t("Buscando tu oferta y tu saldo…")}
+        {error && <Link to="/bodega/ofertas"> {t("Volver a ofertas")}</Link>}
       </div>
     );
   const { offer: o, account } = data;
@@ -63,7 +64,7 @@ export default function PedidoPage() {
     !create && account.orders.find((order) => order.offer.id === o.id);
   const total = units * o.price_pen;
   const unavailable = !create && (!o.remaining || o.deadline_ts <= Date.now());
-  const pack = o.unit_label.includes("pack") ? "pack" : "caja";
+  const pack = o.unit_label.includes("pack") ? "pack" : t("caja");
   const quantity = `${units} ${pack}${units === 1 ? "" : "s"}`;
   const change = (value: boolean) => {
     setReview(value);
@@ -77,43 +78,43 @@ export default function PedidoPage() {
         onClick={() => (review ? change(false) : navigate("/bodega/ofertas"))}
       >
         <ArrowLeft />
-        {review ? "Cambiar cantidad" : "Volver a ofertas"}
+        {review ? t("Cambiar cantidad") : t("Volver a ofertas")}
       </button>
       <div className="flow-grid">
         <div className="panel product">
           <img src={photo(o)} alt="" />
           <div>
             <small>{o.distributor}</small>
-            <h1>{o.product}</h1>
+            <h1>{localized(o.product)}</h1>
             <div className="unit-price">
-              S/{o.price_pen} <span>{o.unit_label}</span> <s>S/{o.was_pen}</s>
+              S/{o.price_pen} <span>{localized(o.unit_label)}</span> <s>S/{o.was_pen}</s>
             </div>
             <div className="fact">
               <UsersRound />
               {create
-                ? `Tu bodega abre el grupo de ${o.target}.`
-                : `${o.joinedCount} de ${o.target} bodegas · faltan ${o.remaining}`}
+                ? t("Tu bodega abre el grupo de {0}.", o.target)
+                : t("{0} de {1} bodegas · faltan {2}", o.joinedCount, o.target, o.remaining)}
             </div>
             <div className="fact">
               <CalendarDays />
               {create
-                ? "Cierra 3 días después de crearlo."
-                : `Cierre: ${dateLabel(o.deadline_ts)}`}
+                ? t("Cierra 3 días después de crearlo.")
+                : t("Cierre: {0}", dateLabel(o.deadline_ts))}
             </div>
           </div>
         </div>
         {existing ? (
           <aside className="panel">
-            <h2>Ya estás en este pedido</h2>
+            <h2>{t("Ya estás en este pedido")}</h2>
             <Link className="pay" to={"/bodega/sala/" + existing.id}>
-              Ver mi pedido
+              {t("Ver mi pedido")}
             </Link>
           </aside>
         ) : unavailable ? (
           <aside className="panel">
-            <h2>Esta ronda cerró</h2>
+            <h2>{t("Esta ronda cerró")}</h2>
             <Link className="pay" to="/bodega/ofertas">
-              Ver nuevas ofertas
+              {t("Ver nuevas ofertas")}
             </Link>
           </aside>
         ) : review ? (
@@ -131,16 +132,15 @@ export default function PedidoPage() {
         ) : (
           <aside className="panel">
             <small>
-              Paso 1 de 2 · {create ? "Nueva colecta" : "Tu pedido"}
+              {t("Paso 1 de 2 ·")} {create ? t("Nueva colecta") : t("Tu pedido")}
             </small>
-            <h2>¿Cuánto necesitas?</h2>
+            <h2>{t("¿Cuánto necesitas?")}</h2>
             <p>
-              Elige la cantidad para tu bodega. Ocupas un solo lugar en el
-              grupo.
+              {t("Elige la cantidad para tu bodega. Ocupas un solo lugar en el grupo.")}
             </p>
             <div className="quantity">
               <button
-                aria-label="Quitar una unidad"
+                aria-label={t("Quitar una unidad")}
                 disabled={units === 1}
                 onClick={() => setUnits(units - 1)}
               >
@@ -148,7 +148,7 @@ export default function PedidoPage() {
               </button>
               <strong aria-live="polite">{quantity}</strong>
               <button
-                aria-label="Agregar una unidad"
+                aria-label={t("Agregar una unidad")}
                 disabled={units === 24}
                 onClick={() => setUnits(units + 1)}
               >
@@ -156,25 +156,25 @@ export default function PedidoPage() {
               </button>
             </div>
             <div className="line">
-              Precio individual <s>S/{units * o.was_pen}</s>
+              {t("Precio individual")} <s>S/{units * o.was_pen}</s>
             </div>
             <div className="line saving">
-              Ahorras en grupo <strong>S/{units * o.was_pen - total}</strong>
+              {t("Ahorras en grupo")} <strong>S/{units * o.was_pen - total}</strong>
             </div>
             <div className="line sum">
-              Total a reservar <b>S/{total}</b>
+              {t("Total a reservar")} <b>S/{total}</b>
             </div>
             <button
               className="pay"
               disabled={total > account.available}
               onClick={() => change(true)}
             >
-              Revisar pago <ArrowRight />
+              {t("Revisar pago")} <ArrowRight />
             </button>
             <p className="note">
               {total > account.available
-                ? "Saldo insuficiente. Reduce la cantidad."
-                : `Saldo disponible: S/${account.available} (${equivalent(account.available, account.penPerUsdz)}). Aún no se ha reservado nada.`}
+                ? t("Saldo insuficiente. Reduce la cantidad.")
+                : t("Saldo disponible: S/{0} ({1}). Aún no se ha reservado nada.", account.available, equivalent(account.available, account.penPerUsdz))}
             </p>
           </aside>
         )}

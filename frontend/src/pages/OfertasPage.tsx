@@ -1,3 +1,4 @@
+import { t, localized, artwork } from "../lib/i18n";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useOutletContext } from "react-router-dom";
 import {
@@ -19,9 +20,9 @@ import type { BodegueroContext } from "./BodegueroShell";
 import "../styles/marketplace.css";
 
 const categories = [
-  { name: "Aceites", key: "aceite", icon: CookingPot },
-  { name: "Bebidas", key: "agua", icon: Droplets },
-  { name: "Conservas", key: "conserva", icon: Fish },
+  { name: t("Aceites"), key: "aceite", icon: CookingPot },
+  { name: t("Bebidas"), key: "agua", icon: Droplets },
+  { name: t("Conservas"), key: "conserva", icon: Fish },
 ];
 
 const normalize = (value: string) =>
@@ -51,7 +52,7 @@ function Highlights({
   return (
     <section
       className={`promo promo-${index}`}
-      aria-label="Productos destacados"
+      aria-label={t("Productos destacados")}
       aria-roledescription="carrusel"
       onTouchStart={(event) => {
         start.current = event.touches[0].clientX;
@@ -64,39 +65,39 @@ function Highlights({
       <div key={offer.id} className="promo-content" aria-live="polite">
         <div className="promo-copy">
           <span>
-            <Tag size={16} /> Precio de grupo
+            <Tag size={16} /> {t("Precio de grupo")}
           </span>
-          <h2>{offer.product.split("·")[0].trim()}</h2>
+          <h2>{localized(offer.product).split("·")[0].trim()}</h2>
           <p>
-            <strong>S/{offer.price_pen}</strong> {offer.unit_label}{" "}
+            <strong>S/{offer.price_pen}</strong> {localized(offer.unit_label)}{" "}
             <s>S/{offer.was_pen}</s>
           </p>
           <button onClick={() => onSelect(offer)}>
-            Ver producto <ArrowRight size={18} />
+            {t("Ver producto")} <ArrowRight size={18} />
           </button>
         </div>
         <div className="promo-art">
-          <img src={`/promo-${index}.svg`} alt="" />
+          <img src={artwork(`/promo-${index}.svg`)} alt="" />
           <span>
-            Ahorras<b>S/{offer.was_pen - offer.price_pen}</b>
+            {t("Ahorras")}<b>S/{offer.was_pen - offer.price_pen}</b>
           </span>
         </div>
       </div>
       {items.length > 1 && (
         <div className="promo-controls">
-          <button aria-label="Anterior" onClick={() => move(-1)}>
+          <button aria-label={t("Anterior")} onClick={() => move(-1)}>
             <ChevronLeft />
           </button>
           {items.map((item, i) => (
             <button
               key={item.id}
-              aria-label={`Mostrar ${item.product}`}
+              aria-label={t("Mostrar {0}", localized(item.product))}
               aria-pressed={current === i}
               onClick={() => setSlide(i)}
               className="promo-dot"
             />
           ))}
-          <button aria-label="Siguiente" onClick={() => move(1)}>
+          <button aria-label={t("Siguiente")} onClick={() => move(1)}>
             <ChevronRight />
           </button>
         </div>
@@ -160,7 +161,7 @@ export default function OfertasPage() {
   const visible = sorted.filter((o) => {
     const index = productIndex(o);
     const text = normalize(
-      `${o.product} ${o.distributor} ${categories[index]?.name ?? ""}`,
+      `${localized(o.product)} ${o.distributor} ${categories[index]?.name ?? ""}`,
     );
     return (
       (category < 0 || category === index) &&
@@ -183,20 +184,20 @@ export default function OfertasPage() {
   return (
     <section className="mp shop" aria-labelledby="ofertas-title">
       <div className="shop-top">
-        <h1 id="ofertas-title">Ofertas de hoy</h1>
+        <h1 id="ofertas-title">{t("Ofertas de hoy")}</h1>
         <label className="shop-search">
           <Search size={20} />
           <input
             type="search"
-            aria-label="Buscar producto o distribuidora"
-            placeholder="Buscar en ofertas"
+            aria-label={t("Buscar producto o distribuidora")}
+            placeholder={t("Buscar en ofertas")}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
         </label>
         <a className="shop-create" href="#crear">
           <Plus size={18} />
-          Crear colecta
+          {t("Crear colecta")}
         </a>
       </div>
       {!query.trim() && (
@@ -210,13 +211,13 @@ export default function OfertasPage() {
         />
       )}
       <div className="shop-tools">
-        <div role="group" aria-label="Categorías">
+        <div role="group" aria-label={t("Categorías")}>
           <button
             aria-pressed={category === -1}
             onClick={() => setCategory(-1)}
           >
             <LayoutGrid />
-            Todas
+            {t("Todas")}
           </button>
           {categories.map(({ name, icon: Icon }, i) => (
             <button
@@ -232,20 +233,20 @@ export default function OfertasPage() {
       </div>
       <div className="shop-heading">
         <h2>
-          {category < 0 ? "Todos los productos" : categories[category].name}{" "}
+          {category < 0 ? t("Todos los productos") : categories[category].name}{" "}
           <span aria-live="polite">{visible.length}</span>
         </h2>
         <label>
           <ArrowDownUp size={16} />
           <select
             value={order}
-            aria-label="Ordenar ofertas"
+            aria-label={t("Ordenar ofertas")}
             onChange={(e) => setOrder(e.target.value)}
           >
-            <option value="available">Con cupos primero</option>
-            <option value="price">Menor precio</option>
-            <option value="saving">Mayor ahorro</option>
-            <option value="deadline">Cierre más cercano</option>
+            <option value="available">{t("Con cupos primero")}</option>
+            <option value="price">{t("Menor precio")}</option>
+            <option value="saving">{t("Mayor ahorro")}</option>
+            <option value="deadline">{t("Cierre más cercano")}</option>
           </select>
         </label>
       </div>
@@ -254,12 +255,12 @@ export default function OfertasPage() {
           {issue}
         </p>
       )}
-      {!offers.length && !issue && <p role="status">Buscando ofertas…</p>}
+      {!offers.length && !issue && <p role="status">{t("Buscando ofertas…")}</p>}
       {!!offers.length && !visible.length && (
         <div className="shop-empty" role="status">
           <Search />
-          <h3>No encontramos productos</h3>
-          <button onClick={clearFilters}>Ver todas las ofertas</button>
+          <h3>{t("No encontramos productos")}</h3>
+          <button onClick={clearFilters}>{t("Ver todas las ofertas")}</button>
         </div>
       )}
       <div className="mp-grid">
@@ -286,18 +287,18 @@ export default function OfertasPage() {
                 />
                 <span className="mp-save">
                   {open
-                    ? `Ahorras S/${o.was_pen - o.price_pen}`
+                    ? t("Ahorras S/{0}", o.was_pen - o.price_pen)
                     : expired
-                      ? "Finalizada"
-                      : "Grupo completo"}
+                      ? t("Finalizada")
+                      : t("Grupo completo")}
                 </span>
               </div>
               <div className="mp-body">
                 <p className="mp-dist">{o.distributor}</p>
-                <h3>{o.product}</h3>
+                <h3>{localized(o.product)}</h3>
                 <div className="mp-price-row">
                   <span className="mp-price">S/{o.price_pen}</span>
-                  <span className="mp-per">{o.unit_label}</span>
+                  <span className="mp-per">{localized(o.unit_label)}</span>
                   <s className="mp-was">S/{o.was_pen}</s>
                 </div>
                 <div className="mp-slots">
@@ -305,19 +306,19 @@ export default function OfertasPage() {
                     <div className="mp-fill" style={{ width: pct + "%" }} />
                   </div>
                   <p>
-                    {o.joinedCount} de {o.target} bodegas{" "}
+                    {o.joinedCount} {t("de")} {o.target} {t("bodegas")}{" "}
                     {open && (
                       <span className="mp-warn">
                         {o.remaining === 1
-                          ? "Falta 1"
-                          : `Faltan ${o.remaining}`}
+                          ? t("Falta 1")
+                          : t("Faltan {0}", o.remaining)}
                       </span>
                     )}
                   </p>
                 </div>
                 <p className="mp-meta">
                   <Clock3 size={16} />
-                  {expired ? "Oferta cerrada" : deadlineLabel(o.deadline_ts)}
+                  {expired ? t("Oferta cerrada") : deadlineLabel(o.deadline_ts)}
                 </p>
                 <div className="mp-cta">
                   {open ? (
@@ -326,7 +327,7 @@ export default function OfertasPage() {
                       disabled={restoring}
                       onClick={() => openProduct(o)}
                     >
-                      Unirme a esta oferta
+                      {t("Unirme a esta oferta")}
                       <ArrowRight size={19} />
                     </button>
                   ) : (
@@ -337,7 +338,7 @@ export default function OfertasPage() {
                         onClick={() => openProduct(o, true)}
                       >
                         <Plus size={18} />
-                        Crear otra colecta
+                        {t("Crear otra colecta")}
                       </button>
                     )
                   )}
@@ -348,8 +349,8 @@ export default function OfertasPage() {
         })}
       </div>
       <section className="mp-create" id="crear">
-        <h2>Crea tu propia colecta</h2>
-        <p>Elige un producto y abre un nuevo grupo con tu bodega.</p>
+        <h2>{t("Crea tu propia colecta")}</h2>
+        <p>{t("Elige un producto y abre un nuevo grupo con tu bodega.")}</p>
         <div className="mp-create-row">
           {offers.map((o) => (
             <button
@@ -359,7 +360,7 @@ export default function OfertasPage() {
               onClick={() => openProduct(o, true)}
             >
               <Plus size={18} />
-              {o.product.split("·")[0]}
+              {localized(o.product).split("·")[0]}
             </button>
           ))}
         </div>

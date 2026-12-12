@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 570">
+<style>.en{display:none}#en:target ~ * .en{display:inline}#en:target ~ * .es{display:none}</style><g id="en"/>
 <defs>
  <linearGradient id="oil"><stop stop-color="#eb8312"/><stop offset=".16" stop-color="#ffca16"/><stop offset=".3" stop-color="#fff28c"/><stop offset=".46" stop-color="#ffcf0d"/><stop offset=".86" stop-color="#ffac00"/><stop offset="1" stop-color="#d8720e"/></linearGradient>
  <linearGradient id="paper" x2=".9" y2="1"><stop stop-color="#ffdfa0"/><stop offset="1" stop-color="#edaf62"/></linearGradient>
@@ -30,7 +31,7 @@
  <path fill="#1db9b1" d="M0 67h105v183H0zM24 0h98v19H24z"/>
  <path fill="#00848c" d="M105 67h50v184h-50z"/>
  <path fill="#fffbe6" d="M0 140Q25 117 54 142T105 134v118H0"/>
- <text fill="#fffbe6" x="52" y="110" text-anchor="middle" font-family="Arial" font-weight="900" font-size="28" letter-spacing="-2">LECHE</text>
+ <g><text class="es" fill="#fffbe6" x="52" y="110" text-anchor="middle" font-family="Arial" font-weight="900" font-size="28" letter-spacing="-2">LECHE</text><text class="en" fill="#fffbe6" x="52" y="110" text-anchor="middle" font-family="Arial" font-weight="900" font-size="28" letter-spacing="-2">MILK</text></g>
  <path fill="#12999c" d="M53 149q-33 44 0 45q33-1 0-45"/>
  <path stroke="#b0ecdc" stroke-width="3" d="M114 80h32m-32 8h32m-32 8h32m-32 8h28m-28 22h32m-32 8h32m-32 8h32m-32 8h21"/>
 </g>

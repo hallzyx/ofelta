@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 470">
+<style>.en{display:none}#en:target ~ * .en{display:inline}#en:target ~ * .es{display:none}</style><g id="en"/>
  <defs>
   <pattern id="awning" width="80" height="80" patternUnits="userSpaceOnUse" x="60" y="110">
    <path fill="#ff563b" d="M0 0h40v54a20 20 0 0 1-40 0Z"/>
@@ -30,7 +31,7 @@
  <g transform="rotate(6 435 266)">
   <path stroke="#162f82" fill="none" stroke-width="2" d="M399 254l36-32 37 32"/>
   <rect x="398" y="251" width="76" height="31" rx="4" fill="#fffbed"/>
-  <text x="436" y="272" font-family="Arial" font-weight="bold" font-size="14" text-anchor="middle" fill="#193ebc">ABIERTO</text>
+  <g><text class="es" x="436" y="272" font-family="Arial" font-weight="bold" font-size="14" text-anchor="middle" fill="#193ebc">ABIERTO</text><text class="en" x="436" y="272" font-family="Arial" font-weight="bold" font-size="14" text-anchor="middle" fill="#193ebc">OPEN</text></g>
  </g>
  <circle cx="404" cy="333" r="6" fill="#ffe36c"/>
  <path d="M165 333q-24-40 7-90c10-56 92-61 105 1l17 90" fill="#352340"/>
@@ -45,7 +46,7 @@
  <path d="M109 356h232v38H109Z" stroke="#739bfd" stroke-width="3" fill="none"/>
  <rect x="129" y="43" width="342" height="90" rx="14" fill="#1239b6"/>
  <rect x="136" y="50" width="328" height="76" rx="10" fill="none" stroke="#8199ff" stroke-width="2"/>
- <text x="300" y="94" font-family="Georgia" font-size="41" font-weight="bold" font-style="italic" text-anchor="middle" fill="#fff5ce">Bodega Rosa</text>
+ <g><text class="es" x="300" y="94" font-family="Georgia" font-size="41" font-weight="bold" font-style="italic" text-anchor="middle" fill="#fff5ce">Bodega Rosa</text><text class="en" x="300" y="94" font-family="Georgia" font-size="41" font-weight="bold" font-style="italic" text-anchor="middle" fill="#fff5ce">Rosa’s Shop</text></g>
  <path d="M60 110h480v80H60Z" fill="url(#awning)"/>
  <path d="M60 110h480v9H60Z" fill="#6a2635" opacity=".18"/>
  <g transform="translate(504 409)">

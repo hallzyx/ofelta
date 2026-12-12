@@ -5,6 +5,16 @@
  --color-market:var(--blue);--color-market-dark:#112f99;--color-field:var(--blue);--color-field-deep:#102b91;
  --color-market-tint:#ecf0ff;--color-price-dark:#183cb2;--color-amber:var(--sun);--color-focus:#fc8412;
 }
+.stellar-brand {
+  display: inline-grid;
+  justify-items: center;
+  gap: 5px;
+  font: 500 clamp(12px, 1vw, 15px)/1.2 var(--font-sans);
+  white-space: nowrap;
+}
+.stellar-credit {display:inline-flex;align-items:center}
+.stellar-credit svg {width:1.18em;height:1.18em;margin:0 .18em 0 .4em}
+.stellar-brand strong {font-weight: 800}
 .wordmark {display:inline-flex;align-items:center;gap:8px;font:800 39px/1 var(--font-display);letter-spacing:-.075em;color:white}
 .wordmark img,.bg-brand .wordmark img {width:39px;height:39px}
 .bg-head {background:var(--blue);border:0}

@@ -681,3 +681,6 @@
   .commerce .balance { padding: 18px; }
   .commerce .access-welcome { bottom: calc(84px + env(safe-area-inset-bottom)); }
 }
+.payout-detail {font-size:15px;overflow-wrap:anywhere}
+.payout-detail summary {color:var(--blue);cursor:pointer;font-weight:750}
+.flow .payout-detail p {margin:6px 0}

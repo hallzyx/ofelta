@@ -1,3 +1,4 @@
+import { t, localized, locale } from "./i18n";
 import { Buffer } from "buffer";
 import { startAuthentication } from "@simplewebauthn/browser";
 import { pkStorage } from "./passkey";
@@ -26,6 +27,8 @@ export interface Order {
   units: number;
   total: number;
   amountUsdz: string;
+  feeBps: number;
+  payout: { vendor: string; fee: string } | null;
   penPerUsdz: number;
   created: number;
   paid: number | null;
@@ -69,12 +72,12 @@ async function request<T>(
     body: body ? JSON.stringify(body) : undefined,
     signal: AbortSignal.timeout(12000),
   }).catch(() => {
-    throw new Error("No hay conexión con Ofelta. Vuelve a intentarlo.");
+    throw new Error(t("No hay conexión con Ofelta. Vuelve a intentarlo."));
   });
   const result = await res.json().catch(() => null);
   if (!res.ok || !result)
     throw new Error(
-      result?.error || "Ofelta no está disponible. Intenta de nuevo.",
+      (result?.error && localized(result.error)) || t("Ofelta no está disponible. Intenta de nuevo."),
     );
   return result;
 }
@@ -125,13 +128,13 @@ export async function checkout(
   if (auth.kind === "demo") {
     const kp = getDemoKeypair();
     if (kp.publicKey() !== auth.pubkey)
-      throw new Error("Vuelve a entrar con tu cuenta.");
+      throw new Error(t("Vuelve a entrar con tu cuenta."));
     proof = { signer: auth.pubkey, signature: base64url(kp.sign(challenge)) };
   } else {
     const record = (await pkStorage.getAll()).find(
       (item) => item.keyId === auth.keyId && item.contractId === auth.walletId,
     );
-    if (!record) throw new Error("Vuelve a iniciar sesión con tu llave.");
+    if (!record) throw new Error(t("Vuelve a iniciar sesión con tu llave."));
     const { response } = await startAuthentication({
       optionsJSON: {
         challenge: base64url(challenge),
@@ -142,7 +145,7 @@ export async function checkout(
       },
     }).catch(() => {
       throw new Error(
-        "No recibimos tu confirmación. No se reservó dinero. Puedes volver a intentarlo.",
+        t("No recibimos tu confirmación. No se reservó dinero. Puedes volver a intentarlo."),
       );
     });
     proof = {
@@ -159,7 +162,7 @@ export function photo(o: Offer) {
   return `/producto-${o.product.startsWith("Aceite") ? 0 : o.product.startsWith("Agua") ? 1 : 2}.webp`;
 }
 export function dateLabel(ts: number) {
-  return new Date(ts).toLocaleString("es-PE", {
+  return new Date(ts).toLocaleString(locale, {
     day: "numeric",
     month: "short",
     hour: "2-digit",
@@ -169,9 +172,9 @@ export function dateLabel(ts: number) {
 }
 export function deadlineLabel(ts: number): string {
   const days = Math.ceil((ts - Date.now()) / 86400000);
-  if (days <= 0) return "Cierra hoy";
-  if (days === 1) return "Cierra mañana";
-  return "Cierra en " + days + " días";
+  if (days <= 0) return t("Cierra hoy");
+  if (days === 1) return t("Cierra mañana");
+  return t("Cierra en {0} días", days);
 }
 
 export function equivalent(pen: number, rate: number) {

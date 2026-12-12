@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320">
+<style>.en{display:none}#en:target ~ * .en{display:inline}#en:target ~ * .es{display:none}</style><g id="en"/>
 <defs>
 <linearGradient id="shade">
 <stop stop-color="#17234f" stop-opacity=".34"/><stop offset=".15" stop-color="white" stop-opacity=".03"/><stop offset=".24" stop-color="white" stop-opacity=".45"/><stop offset=".35" stop-color="white" stop-opacity="0"/><stop offset=".7" stop-color="#331505" stop-opacity="0"/><stop offset=".94" stop-color="#30130a" stop-opacity=".28"/><stop offset="1" stop-color="white" stop-opacity=".4"/>
@@ -13,7 +14,7 @@
 <g fill="none" stroke="#573918" stroke-opacity=".24" stroke-width="3"><path d="M-56 109q56 8 112 0m-112 11q56 8 112 0m-112 11q56 8 112 0m-112 134q56 8 112 0m-112 11q56 8 112 0"/></g>
 <rect x="-24" y="4" width="48" height="25" fill="#163ac0" rx="5"/><rect x="-23" y="5" width="46" height="22" fill="url(#cap)"/><path d="M-24 32h48" stroke="#13359e" stroke-width="5"/>
 <path d="M-58 139q58 9 116 0v114q-58 10-116 0Z" fill="#fff9d9"/>
-<path d="M-57 187L-21 148 8 186 30 163 57 195V247Q0 256-57 247Z" fill="#0562b8"/><path d="M-43 184L-21 148 4 181-19 167Z" fill="#b0eaff"/><text y="219" fill="#fff" font-family="Georgia" font-size="34" font-weight="bold" font-style="italic" text-anchor="middle">Sierra</text><text y="237" fill="#fff" text-anchor="middle" font-family="Arial" font-size="10" letter-spacing="2">AGUA · 3 L</text>
+<path d="M-57 187L-21 148 8 186 30 163 57 195V247Q0 256-57 247Z" fill="#0562b8"/><path d="M-43 184L-21 148 4 181-19 167Z" fill="#b0eaff"/><text y="219" fill="#fff" font-family="Georgia" font-size="34" font-weight="bold" font-style="italic" text-anchor="middle">Sierra</text><g><text class="es" y="237" fill="#fff" text-anchor="middle" font-family="Arial" font-size="10" letter-spacing="2">AGUA · 3 L</text><text class="en" y="237" fill="#fff" text-anchor="middle" font-family="Arial" font-size="10" letter-spacing="2">WATER · 3 L</text></g>
 <use href="#case" fill="url(#shade)"/>
 </g>
 </defs>

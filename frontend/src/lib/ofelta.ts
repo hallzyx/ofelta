@@ -1,3 +1,4 @@
+import { t } from "./i18n";
 import {
   Asset,
   Contract,
@@ -158,7 +159,7 @@ export async function readPenRate(): Promise<PenRate> {
       "Public Global Stellar Network ; September 2015",
     );
     const price = Number(BigInt(priceData.price)) / 10 ** Number(decimals);
-    if (!price || price <= 0) throw new Error("PEN sin precio en el feed");
+    if (!price || price <= 0) throw new Error(t("PEN sin precio en el feed"));
     return { penPerUsd: 1 / price, source: "Reflector" };
   } catch {
     return { penPerUsd: 3.78, source: "demo" };
@@ -186,14 +187,14 @@ export function getDemoKeypair(): Keypair {
 async function sendAndPoll(tx: any, signer: Keypair) {
   tx.sign(signer);
   const sent: any = await rpc.sendTransaction(tx);
-  if (sent.status === "ERROR") throw new Error(`Error de red: ${sent.errorResult?.toXDR?.() ?? sent.status}`);
+  if (sent.status === "ERROR") throw new Error(t("Error de red: {0}", sent.errorResult?.toXDR?.() ?? sent.status));
   for (let i = 0; i < 15; i++) {
     const res: any = await rpc.getTransaction(sent.hash);
     if (res.status === "SUCCESS") return sent.hash as string;
-    if (res.status === "FAILED") throw new Error("La transacción falló en la red");
+    if (res.status === "FAILED") throw new Error(t("La transacción falló en la red"));
     await new Promise((r) => setTimeout(r, 2000));
   }
-  throw new Error("La red demoró demasiado");
+  throw new Error(t("La red demoró demasiado"));
 }
 
 export async function fundDemoAccount(
@@ -201,7 +202,7 @@ export async function fundDemoAccount(
   log: (msg: string) => void,
 ): Promise<string> {
   const pub = kp.publicKey();
-  log("Preparando tu cuenta…");
+  log(t("Preparando tu cuenta…"));
   await fetch(`https://friendbot.stellar.org/?addr=${pub}`).catch(() => undefined);
   let account: any = await rpc.getAccount(pub).catch(async () => {
     await new Promise((r) => setTimeout(r, 2500));
@@ -219,7 +220,7 @@ export async function fundDemoAccount(
     (b) => b.asset_code === "USDC",
   );
   if (!hasTrustline) {
-    log("Abriendo espacio en tu cuenta…");
+    log(t("Abriendo espacio en tu cuenta…"));
     const tx = new TransactionBuilder(account, {
       fee: "100000",
       networkPassphrase: NETWORK_PASSPHRASE,
@@ -231,7 +232,7 @@ export async function fundDemoAccount(
     account = await rpc.getAccount(pub);
   }
 
-  log("Dejando todo listo para tu plaza…");
+  log(t("Dejando todo listo para tu plaza…"));
   const tx = new TransactionBuilder(account, {
     fee: "1000000",
     networkPassphrase: NETWORK_PASSPHRASE,
@@ -249,7 +250,7 @@ export async function fundDemoAccount(
     .setTimeout(120)
     .build();
   const hash = await sendAndPoll(tx, kp);
-  log("Cuenta lista. Ya puedes guardar tu plaza.");
+  log(t("Cuenta lista. Ya puedes guardar tu plaza."));
   return hash;
 }
 
@@ -306,7 +307,7 @@ export async function commitWithDemoSigner(
     sent?.sendTransactionResponse?.hash ??
     sent?.getTransactionResponse?.hash ??
     sent?.hash;
-  if (!hash) throw new Error("La transacción se envió pero la red no devolvió el hash");
+  if (!hash) throw new Error(t("La transacción se envió pero la red no devolvió el hash"));
   return hash;
 }
 
@@ -322,7 +323,7 @@ export async function commitWithPasskey(
   at = await signWithPasskey(at, keyId);
   const res = await submitRelayer(at);
   if (!res.success || !res.hash) {
-    throw new Error(res.error || "No se pudo guardar tu plaza. Toca otra vez — tu plata no se movió.");
+    throw new Error(res.error || t("No se pudo guardar tu plaza. Toca otra vez — tu plata no se movió."));
   }
   return res.hash;
 }
