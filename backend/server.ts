@@ -17,6 +17,10 @@ if (
 )
   throw new Error("Solo disponible en modo hackathon local");
 const PORT = Number(process.env.PORT || 8787);
+const HOST = process.env.HOST || "127.0.0.1";
+const publicOrigin = process.env.PUBLIC_ORIGIN
+  ? new URL(process.env.PUBLIC_ORIGIN).origin
+  : undefined;
 const NAMES = [
   "Bodega Rosa",
   "Bodega El Sol",
@@ -660,7 +664,9 @@ const app = http.createServer(async (req, res) => {
   };
   if (
     origin &&
-    !/^http:\/\/(localhost|127\.0\.0\.1):(?:5173|4173)$/.test(origin)
+    (publicOrigin
+      ? origin !== publicOrigin
+      : !/^http:\/\/(localhost|127\.0\.0\.1):(?:5173|4173)$/.test(origin))
   )
     return send(403, { error: "Origen no permitido" });
   if (origin) res.setHeader("Access-Control-Allow-Origin", origin);
@@ -721,6 +727,6 @@ const app = http.createServer(async (req, res) => {
 tick();
 setInterval(tick, 500);
 setInterval(worker, 1200);
-app.listen(PORT, "127.0.0.1", () =>
+app.listen(PORT, HOST, () =>
   console.log("OFELTA · hackathon local · Stellar Testnet · " + PORT),
 );

@@ -6,7 +6,7 @@
 
 **Ofelta helps neighborhood shops in Peru reach wholesale prices together.** Rosa needs one case of sunflower oil. Buying it alone costs S/52. In the demo, five shops can get the same case for S/41 each. Rosa saves S/11 without tying up her cash in extra inventory.
 
-[Run locally](#run-locally) · [Demo script](docs/DEMO.md) · [Architecture](ARCHITECTURE.md) · [Settlement evidence](docs/liquidacion-usdz-v2.md) · [All docs](docs/README.md)
+[Run locally](#run-locally) · [Dokploy](#deploy-the-testnet-demo-on-dokploy) · [Demo script](docs/DEMO.md) · [Architecture](ARCHITECTURE.md) · [Settlement evidence](docs/liquidacion-usdz-v2.md) · [All docs](docs/README.md)
 
 ![Ofelta’s English landing page showing the group buying proposal](docs/images/landing-en.webp)
 
@@ -44,6 +44,15 @@ pnpm dev
 Open [the pitch](http://localhost:5173/PPT), [the landing page](http://localhost:5173/) or [the marketplace](http://localhost:5173/bodega/ofertas). Use `localhost` for passkeys. The browser’s primary language selects Spanish for `es` and all `es-*` locales, English otherwise. Prices remain in Peruvian soles.
 
 > **First run:** Creating a Testnet account or trustline can take time. A pending order is not a receipt. Check **My orders** before trying again. Keep `backend/data.sqlite` local: it contains test keys and order history.
+
+## Deploy the Testnet demo on Dokploy
+
+1. Create a **Docker Compose** application from this repository. Select `main` and set the Compose path to [`./compose.yaml`](compose.yaml).
+2. Set `PUBLIC_ORIGIN=https://ofelta.example.com` in the Compose environment, replacing the example with your exact public origin. Use HTTPS for passkeys. Redeploy after changing it.
+3. In **Domains**, route the hostname and path `/` to service **frontend**, container port **8080**, with HTTPS enabled. Traefik handles public ports. Leave **backend** private.
+4. Open `/api/health` on that domain and check for `"ok":true` and `"network":"testnet"`. Then open `/PPT` or `/bodega/ofertas`.
+
+Both services use only `expose`. [Nginx](frontend/nginx.conf) serves the SPA and proxies `/api/` to `backend:8787`. Keep one backend replica and retain the `ofelta-data` volume across redeploys. It holds SQLite history and Testnet keys at `/data/data.sqlite`. A fresh volume starts a separate demo with its own issuer; the local database is excluded from the image.
 
 ## Verify the project
 

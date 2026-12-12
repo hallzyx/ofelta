@@ -18,7 +18,7 @@ Use Node.js 22.18+ from this directory. `npm start` passes `--hackathon` and ena
 | `SIMULATION_ENABLED` | Enabled by the hackathon startup command | `0` prevents startup. |
 | `NODE_ENV` | Inherited | `production` prevents startup. |
 
-Set variables in the shell before launching. The server does not read `.env` automatically. Browser origins are restricted to localhost and 127.0.0.1 on ports 5173 and 4173.
+Set variables in the shell before launching. The server does not read `.env` automatically. By default, browser origins are restricted to localhost and 127.0.0.1 on ports 5173 and 4173. In [Compose](../compose.yaml), `HOST=0.0.0.0` enables container networking and `PUBLIC_ORIGIN` replaces the development allowlist with one exact browser origin. See [Dokploy setup](../README.md#deploy-the-testnet-demo-on-dokploy).
 
 ## Payment lifecycle
 

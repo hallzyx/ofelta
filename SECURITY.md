@@ -2,7 +2,7 @@
 
 [Home](README.md) / [Documentation](docs/README.md) / Security
 
-**Scope: a local Stellar Testnet demonstration.** Ofelta does not process fiat payments or verify physical delivery. The internal review covers the [Rust escrow](contracts/ofelta-pooled/contracts/ofelta_pooled/src/lib.rs) and the [local settlement service](backend/server.ts). It is not an independent audit.
+**Scope: a Stellar Testnet demonstration, run locally or on Dokploy.** Ofelta does not process fiat payments or verify physical delivery. The internal review covers the [Rust escrow](contracts/ofelta-pooled/contracts/ofelta_pooled/src/lib.rs) and the [local settlement service](backend/server.ts). It is not an independent audit.
 
 | Boundary | Current control | Remaining limitation |
 | --- | --- | --- |
