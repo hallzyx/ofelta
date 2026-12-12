@@ -1,131 +1,65 @@
-# OFELTA — Juntos compramos más barato
+<p align="center"><img src="frontend/public/favicon-ofelta.svg" width="68" alt="Ofelta storefront"></p>
 
-## Demo actual · Stellar Testnet
+# Ofelta · Buy together, pay less
 
-Con Node.js 22.18 o superior y pnpm, abre dos terminales desde la raíz:
+![Stellar Testnet](https://img.shields.io/badge/Stellar-Testnet-142350) ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6) ![Runtime](https://img.shields.io/badge/Node.js-22.18%2B-357444) ![Languages](https://img.shields.io/badge/UI-ES%20%2F%20EN-1B41C9) ![Stage](https://img.shields.io/badge/Hackathon-MVP-FFDC49)
 
-1. En `backend/`, ejecuta `npm ci` y después `npm start`.
-2. En `frontend/`, ejecuta `pnpm install` y después `pnpm dev`.
+**Ofelta helps neighborhood shops in Peru reach wholesale prices together.** Rosa needs one case of sunflower oil. Buying it alone costs S/52. In the demo, five shops can get the same case for S/41 each. Rosa saves S/11 without tying up her cash in extra inventory.
 
-Abre [la presentación](http://localhost:5173/PPT) (flechas para navegar, **Ctrl + .** para las notas) o [el marketplace](http://localhost:5173/bodega/ofertas).
-Usa `localhost` para las llaves de acceso.
+[Run locally](#run-locally) · [Demo script](docs/DEMO.md) · [Architecture](ARCHITECTURE.md) · [Settlement evidence](docs/liquidacion-usdz-v2.md) · [All docs](docs/README.md)
 
-La demo usa USDZ en Stellar Testnet y saldos ilustrativos. El servidor gestiona las reservas y los cierres. Consulta [el flujo actual y las pruebas](backend/README.md).
-La documentación que sigue describe el prototipo original con Soroban y USDC.
+![Ofelta’s English landing page showing the group buying proposal](docs/images/landing-en.webp)
 
-## Prototipo original
+## What to review in two minutes
 
-**Compras agrupadas para bodegueros peruanos, sobre Stellar/Soroban.**
+| Question | Where to look |
+| --- | --- |
+| Why build this? | [Five-slide pitch](frontend/src/pages/PitchPage.tsx) · [PRODUCE, August 2026](https://www.producempresarial.pe/wp-content/uploads/2026/09/PPT_-Bodegueros_2025_04.08.2026_rev.pdf) reports **403,412** formal shops in 2025. This is market context, not Ofelta adoption. |
+| What does a shopkeeper do? | [Browse offers](frontend/src/pages/OfertasPage.tsx), join an open round or start a group, reserve funds and follow the [order room](frontend/src/pages/SalaPage.tsx). |
+| What actually moves on Stellar? | [The server](backend/server.ts) issues test USDZ to a reserve account and signs **classic Stellar payments** at closing. [Testnet integration test](backend/integration.test.ts). |
+| What runs on Soroban? | [The separate Rust contract](contracts/ofelta-pooled/) escrows deposits, applies price tiers and splits proceeds. [Executed settlement](https://stellar.expert/explorer/testnet/tx/df0ac8aa8c23981ca0ec20268b6e20c95135715f2fb1e4ebfcd5160db50d0421). |
+| How does Ofelta earn revenue? | On a successful new purchase, the distributor receives the final amount less a **1% commission**. No added buyer fee. No commission on refunds. |
+| What is simulated? | The starting S/3,000 credit, other shops joining and fulfillment. **No real money or deliveries.** The web demo does not call the V2 escrow. [Trust boundaries](SECURITY.md). |
 
-Una bodega sola compra al precio más caro. OFELTA junta los pedidos de varias
-bodegas para comprar al por mayor: el precio por caja **baja por tramos** conforme
-entran más bodegas (S/52 → S/46 → S/41), y si no se alcanza el umbral mínimo,
-**todo se devuelve automáticamente** — nadie persigue al organizador.
+## Run locally
 
-El problema es de la vida real: en una familia bodeguera (y en la calle, vendiendo
-ambulante), comprar de a pocos al por menor es el gasto estructural más grande.
-La interfaz está diseñada para ese usuario: soles en pantalla, un botón gigante
-por pantalla, confirmación con huella o patrón del celular, cero jerga cripto.
+Use **Node.js 22.18+** with `node:sqlite`, npm, pnpm 10 and internet access for Testnet. Start both processes from the repository root in separate terminals. No API key or seed file is required.
 
-Sistema de diseño completo en [`docs/diseno-ofelta.md`](docs/diseno-ofelta.md)
-(marca «OFERTA + Δ de baja», paleta con contrastes verificados, tipografías
-Fraunces/Nunito/IBM Plex Mono, heurísticas de Nielsen mapeadas, arquitectura de
-información landing + app bodeguero + panel).
+**Terminal 1 — API**
 
-## Cómo funciona el mecanismo
+```sh
+cd backend
+npm ci
+npm start
+```
 
-1. La asociación/distribuidora crea un pedido: producto, fecha de cierre y
-   **tres tramos de precio** (ej. desde 2 bodegas S/52, desde 4 S/47, desde 6 S/42 por caja).
-2. Cada bodega guarda su plaza depositando al **precio del primer tramo** (el peor caso).
-3. Al cierre (o al cancelar el organizador):
-   - **Si se juntó el pedido:** se paga a la distribuidora al precio del tramo
-     alcanzado y a cada bodega se le devuelve automáticamente la diferencia.
-   - **Si no se juntó:** se devuelve el 100 % a todas.
-4. Todo queda registrado on-chain: depósitos, tramos y liquidaciones son
-   verificables por cualquiera, sin un operador central de confianza.
+**Terminal 2 — browser app**
 
-## Contrato (Soroban, Rust)
-
-`contracts/ofelta-pooled/` — 5 tests (`cargo test`, todos pasando).
-
-- `create_order`, `commit`, `close_order`, `cancel_order`, `get_order`,
-  `get_commitment`, `current_price`.
-- Custodia el token (USDC SAC en la demo) por participante y liquida/refunda
-  atómicamente al cierre.
-
-**Desplegado en Stellar testnet** por la identidad del equipo `zkoster-admin`
-(`GATDWJ4KQSPP2SRREX6ZEXDW5ATVNEEEUZN6AX2LIWMEFZQXJF6BURTP`; su clave privada
-no está en este repo — vive en la wallet/CLI del dueño y solo firma
-operaciones del organizador):
-
-- Contrato: [`CA5FGHHQGDY6JAUVPKTQ3ETONAJU6YWMNQ7JF74GHDGFMXSKWUECIDDG`](https://stellar.expert/explorer/testnet/contract/CA5FGHHQGDY6JAUVPKTQ3ETONAJU6YWMNQ7JF74GHDGFMXSKWUECIDDG)
-  ([deploy](https://stellar.expert/explorer/testnet/tx/ad20d0b67613cc0e78da5cef8c7987d8583b2b2a16bf9f7c264a632adf7496b6))
-- Orden demo #1 «Aceite 1L caja x12» abierta con commit de prueba real del
-  organizador (verificado leyendo `get_order` desde la app).
-
-## Herramientas del ecosistema usadas (sin forzar)
-
-| Herramienta | Rol real en OFELTA |
-|---|---|
-| **Passkey Kit** (stellar/passkey-kit) | La cuenta del bodeguero es una smart wallet Soroban firmada con su passkey WebAuthn (huella/patrón del celular). Sin extensión, sin seed phrase. Envío fee-sponsoreado vía el relayer proxy público de SDF. Esta es la pieza que elimina la fricción de onboarding tipo wallet clásica. |
-| **Reflector** | Lectura del feed público SEP-40 (`lastprice`) para mostrar los montos en soles (PEN/USD). Si el feed no responde en el entorno, la UI cae a una tasa demo **etiquetada como tal** en el panel técnico. |
-| **USDC (SAC) en Stellar testnet** | Token de los depósitos y liquidaciones del contrato. |
-| **Stellar RPC / Horizon / Friendbot / DEX testnet** | Lecturas del contrato, fondeo de la cuenta demo (XLM → USDC vía path payment) y demo en PC sin biometría. |
-
-No se usan (a propósito): Trustless Work (nuestro contrato ya custodia con
-umbral/reembolso; sumarlo sería redundante), ZK (sin caso de uso real aquí),
-Cosmos Pay/Wallet y el track Fystack/Gaian — están pendientes de confirmación
-de los organizadores en el Q&A del hackathon, así que no son cimientos del plan.
-
-## Correr la demo
-
-```bash
+```sh
 cd frontend
-pnpm install
-pnpm dev        # http://127.0.0.1:5173
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-Flujo de demo en PC (sin huella física):
+Open [the pitch](http://localhost:5173/PPT), [the landing page](http://localhost:5173/) or [the marketplace](http://localhost:5173/bodega/ofertas). Use `localhost` for passkeys. The browser’s primary language selects Spanish for `es` and all `es-*` locales, English otherwise. Prices remain in Peruvian soles.
 
-1. `Entrar a mi pedido` → **Modo demo para PC**: crea una cuenta de prueba
-   testnet en el navegador (Friendbot XLM + trustline USDC + swap en el DEX),
-   guarda la clave solo en `localStorage`. Nunca usar con fondos reales.
-2. Elige cajas → **Guardar mi plaza** → **Sí, guardar mi plaza**: commit real
-   contra el contrato desplegado (se puede verificar en el explorador).
-3. El panel técnico (abajo) muestra contrato, origen de la lectura
-   (on-chain vs. datos demo) y el hash de la transacción.
+> **First run:** Creating a Testnet account or trustline can take time. A pending order is not a receipt. Check **My orders** before trying again. Keep `backend/data.sqlite` local: it contains test keys and order history.
 
-Con huella real: **Crear mi cuenta con huella** usa Passkey Kit contra
-testnet (en Windows, Windows Hello; en Android, huella/patrón del sistema;
-también sirve el flujo cruzado por QR con el teléfono). Esta ruta está
-implementada contra el SDK y el relayer público, pero su prueba
-biométrica end-to-end requiere la aprobación física del usuario en su
-dispositivo — no se pudo automatizar en esta sesión.
+## Verify the project
 
-## Compilar y desplegar el contrato
+| From | Command | Checks |
+| --- | --- | --- |
+| `frontend/` | `pnpm typecheck` · `pnpm lint` · `pnpm build` | TypeScript, oxlint, production bundle |
+| `backend/` | `npm run typecheck` · `npm run lint` | API and test types, server lint |
+| `backend/` | `npm run test:testnet` | Isolated database, live Testnet transfers, duplicate handling, restart and refunds |
+| `contracts/ofelta-pooled/` | `cargo test --locked` | Native Soroban tests, including rollback and payout rules |
 
-```bash
-cd contracts/ofelta-pooled
-cargo test
-stellar contract build
-stellar contract deploy --wasm target/wasm32v1-none/release/ofelta_pooled.wasm \
-  --source-account zkoster-admin --network testnet --alias ofelta-pooled
-```
+See [testing and troubleshooting](docs/TESTING.md) for prerequisites and expected results. The contract toolchain is optional for the browser demo.
 
-> Nota de dependencias: el `Cargo.lock` fija `ed25519-dalek` a 2.2.0
-> (`cargo update -p ed25519-dalek@3.0.0 --precise 2.2.0`) porque
-> soroban-env-host 26.1.3 no compila contra ed25519-dalek 3.x.
+## Project map
 
-## Estado y limitaciones honestas
-
-- **Testnet demo.** Contrato sin auditar, montos de prueba. No es producción.
-- **Reflector:** lectura implementada con fallback demo etiquetado; el feed
-  PEN no respondió desde el entorno de desarrollo (queda verificar asset/ruta
-  testnet del oráculo antes de la entrega final).
-- **Fondeo PEN→USDC en producción:** falta un socio de rampa local/anchor para
-  que el bodeguero fondee su plaza sin tocar cripto (en la demo lo resuelve el
-  swap testnet). Es el spike #1 de producto, no un detalle escondido.
-- **Checklist de elegibilidad del hackathon (pendiente del usuario):**
-  conectar GitHub en el perfil de Stellar Passport (requisito eliminatorio),
-  registrarse en el hackathon, y linkear este repo público en Passport antes
-  del 20-dic 21:59.
+- [Frontend](frontend/README.md) — routes, browser language, account access and presentation controls.
+- [Backend](backend/README.md) — local configuration, persistence and the [HTTP API](docs/API.md).
+- [Soroban](contracts/ofelta-pooled/README.md) — build, order lifecycle, deployment and read-only verification.
+- [Architecture](ARCHITECTURE.md) — service boundaries, state transitions and data ownership.
+- [Documentation index](docs/README.md) — current guides, design history and the original USDC prototype.

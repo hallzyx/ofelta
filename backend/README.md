@@ -1,22 +1,31 @@
-# OFELTA · Tienda de hackathon
+# Marketplace API · Node.js + SQLite
 
-Usa Node 22.18 o superior. Desde `backend/`, ejecuta `npm ci` y `npm start`. En otra terminal, desde `frontend/`, ejecuta `pnpm install` y `pnpm dev`. Abre http://localhost:5173. Vite sirve `/api` mediante el servidor local en 127.0.0.1:8787.
+[Home](../README.md) / [Documentation](../docs/README.md) / Backend
 
-## Dos recorridos
+[server.ts](server.ts) runs a single-process, local hackathon demo. It persists order history and test keys in SQLite, submits Stellar Testnet payments and serves JSON on `127.0.0.1:8787`.
 
-1. Ver las ofertas → aceite → Unirme a esta oferta → entrar → elegir cantidad → revisar y confirmar. La reserva aparece en Mis pedidos. Al completar el grupo se abre otra ronda de aceite con un ID distinto.
-2. En Ofertas, elige Crear colecta y selecciona un producto. Revisa el pago y confirma. La nueva ronda dura 72 horas y aparece también en Mis colectas. El catálogo público conserva su oferta independiente.
+```sh
+npm ci
+npm start
+```
 
-Cada cuenta tiene S/3000 de crédito ilustrativo. El historial usa una credencial local del navegador por identidad. Para conservar el acceso, vuelve con el mismo perfil y origen. No borres `data.sqlite`: contiene historial y secretos de prueba.
+Use Node.js 22.18+ from this directory. `npm start` passes `--hackathon` and enables Node's TypeScript stripping. A warning about experimental SQLite support is expected on some Node versions.
 
-## Qué registra el pago
+| Process variable | Default | Effect |
+| --- | --- | --- |
+| `PORT` | `8787` | If changed, update the [Vite proxy](../frontend/vite.config.ts) or set the client's `VITE_API_URL`. |
+| `OFELTA_DB` | `backend/data.sqlite` | Use an absolute path for a separate local database. |
+| `SIMULATION_ENABLED` | Enabled by the hackathon startup command | `0` prevents startup. |
+| `NODE_ENV` | Inherited | `production` prevents startup. |
 
-- La autorización de compra se firma en el navegador con una llave de acceso o con el par de claves de la opción sin huella. Reintentar el mismo identificador no crea otro pedido.
-- El backend custodia los fondos de prueba. Emite a la cuenta de reserva el equivalente a la compra en USDZ de Stellar Testnet (3,50 soles por USDZ). La interfaz solo muestra una reserva confirmada después del éxito en la red. No se debita una billetera real ni interviene el contrato USDC antiguo.
-- La sala aparece a los tres segundos; las plazas ilustrativas empiezan a sumarse a los seis. No son pagos. Se conservan las rondas terminadas y se repone el catálogo cuando una se llena o vence.
-- Al vencimiento, el servidor envía lo reservado al distribuidor de prueba o lo devuelve al emisor y libera el crédito. Si el servidor está apagado, procesa el cierre al volver. La red y el servidor deben estar disponibles.
-- El servicio exige `--hackathon` (incluido en `npm start`) y rechaza `NODE_ENV=production` o `SIMULATION_ENABLED=0`. Es exclusivo para uso local.
+Set variables in the shell before launching. The server does not read `.env` automatically. Browser origins are restricted to localhost and 127.0.0.1 on ports 5173 and 4173.
 
-## Verificación
+## Payment lifecycle
 
-`npm run typecheck` y `npm run lint`. `npm run test:testnet` utiliza el puerto 18787, una base temporal independiente y Stellar Testnet. Prueba rotación, firma, duplicados, aislamiento de historial, reinicio, devolución y liquidación.
+A shop starts with S/3,000 in illustrative credit. Every new reservation snapshots the S/3.50 exchange rate and 100-basis-point commission. Older rows retain their original terms. The source of funds is the demo issuer, not a bank or the user's passkey wallet.
+
+A worker uses RPC to confirm each reservation and, at the deadline, to settle or reverse it. A complete group pays the distributor and Ofelta in one transaction. An incomplete group returns the USDZ to its issuer and restores the shop's credit. The extra shops in the room do not make payments.
+
+**Keep the database private.** Do not commit it or reset it between demos. Use a single server per database. Sign in from the same browser profile and origin for access to existing orders.
+
+[HTTP reference](../docs/API.md) · [Run the integration test](../docs/TESTING.md) · [What the chain proves](../docs/liquidacion-usdz-v2.md)
