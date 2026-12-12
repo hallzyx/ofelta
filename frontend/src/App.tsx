@@ -5,6 +5,7 @@ import {
   Routes,
   useNavigate,
 } from "react-router-dom";
+import PitchPage from "./pages/PitchPage";
 import LandingV2 from "./LandingV2";
 import BodegueroShell from "./pages/BodegueroShell";
 import CuentaPage from "./pages/CuentaPage";
@@ -29,6 +30,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/PPT" element={<PitchPage />} />
         <Route path="/" element={<LandingPage />} />
         <Route path="/bodega" element={<BodegueroShell />}>
           <Route index element={<Navigate to="/bodega/ofertas" replace />} />
