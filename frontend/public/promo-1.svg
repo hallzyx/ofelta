@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320">
+<defs>
+<linearGradient id="shade">
+<stop stop-color="#17234f" stop-opacity=".34"/><stop offset=".15" stop-color="white" stop-opacity=".03"/><stop offset=".24" stop-color="white" stop-opacity=".45"/><stop offset=".35" stop-color="white" stop-opacity="0"/><stop offset=".7" stop-color="#331505" stop-opacity="0"/><stop offset=".94" stop-color="#30130a" stop-opacity=".28"/><stop offset="1" stop-color="white" stop-opacity=".4"/>
+</linearGradient>
+<pattern id="cap" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0v4" stroke="#011859" stroke-width="2"/></pattern>
+<linearGradient id="liquid"><stop stop-color="#69aeeb"/><stop offset=".19" stop-color="#bce6ff"/><stop offset=".4" stop-color="#f6ffff"/><stop offset=".82" stop-color="#69aeeb"/><stop offset="1" stop-color="#bce6ff"/></linearGradient>
+<g id="flower"><g fill="#ffb912"><ellipse cy="-28" rx="6" ry="15" transform="rotate(0)"/><ellipse cy="-28" rx="6" ry="15" transform="rotate(20)"/><ellipse cy="-28" rx="6" ry="15" transform="rotate(40)"/><ellipse cy="-28" rx="6" ry="15" transform="rotate(60)"/><ellipse cy="-28" rx="6" ry="15" transform="rotate(80)"/><ellipse cy="-28" rx="6" ry="15" transform="rotate(100)"/><ellipse cy="-28" rx="6" ry="15" transform="rotate(120)"/><ellipse cy="-28" rx="6" ry="15" transform="rotate(140)"/><ellipse cy="-28" rx="6" ry="15" transform="rotate(160)"/><ellipse cy="-28" rx="6" ry="15" transform="rotate(180)"/><ellipse cy="-28" rx="6" ry="15" transform="rotate(200)"/><ellipse cy="-28" rx="6" ry="15" transform="rotate(220)"/><ellipse cy="-28" rx="6" ry="15" transform="rotate(240)"/><ellipse cy="-28" rx="6" ry="15" transform="rotate(260)"/><ellipse cy="-28" rx="6" ry="15" transform="rotate(280)"/><ellipse cy="-28" rx="6" ry="15" transform="rotate(300)"/><ellipse cy="-28" rx="6" ry="15" transform="rotate(320)"/><ellipse cy="-28" rx="6" ry="15" transform="rotate(340)"/></g><circle r="19" fill="#93371a"/><circle r="12" fill="none" stroke="#f9ad34" stroke-width="8" stroke-dasharray="1 3"/></g>
+<path id="case" d="M-20 20v27c0 24-37 21-37 64v172q0 13 12 14q44 5 90 0q12-1 12-14V111c0-43-37-40-37-64V20z"/>
+<g id="bottle">
+<use href="#case" fill="url(#liquid)" stroke="#fff9" stroke-width="2"/>
+<path d="M-48 105q4-20 20-29m-20 39v23" fill="none" stroke="#fff" opacity=".8" stroke-width="6" stroke-linecap="round"/>
+<g fill="none" stroke="#573918" stroke-opacity=".24" stroke-width="3"><path d="M-56 109q56 8 112 0m-112 11q56 8 112 0m-112 11q56 8 112 0m-112 134q56 8 112 0m-112 11q56 8 112 0"/></g>
+<rect x="-24" y="4" width="48" height="25" fill="#163ac0" rx="5"/><rect x="-23" y="5" width="46" height="22" fill="url(#cap)"/><path d="M-24 32h48" stroke="#13359e" stroke-width="5"/>
+<path d="M-58 139q58 9 116 0v114q-58 10-116 0Z" fill="#fff9d9"/>
+<path d="M-57 187L-21 148 8 186 30 163 57 195V247Q0 256-57 247Z" fill="#0562b8"/><path d="M-43 184L-21 148 4 181-19 167Z" fill="#b0eaff"/><text y="219" fill="#fff" font-family="Georgia" font-size="34" font-weight="bold" font-style="italic" text-anchor="middle">Sierra</text><text y="237" fill="#fff" text-anchor="middle" font-family="Arial" font-size="10" letter-spacing="2">AGUA · 3 L</text>
+<use href="#case" fill="url(#shade)"/>
+</g>
+</defs>
+<g stroke="#fffbdf" stroke-width="4" stroke-linecap="round"><path d="M80 101l-22-7m35-14L71 59m42 3-4-18M375 237l27 7m-43 10 20 21M335 32v20m-10-10h20M52 191v16m-8-8h16"/></g>
+<use href="#bottle" transform="translate(289 24) rotate(14) scale(.87)"/><use href="#bottle" transform="translate(139 0) rotate(-12) scale(1.04)"/><g fill="#a4e7ff66" stroke="#fff" stroke-width="3"><circle cx="70" cy="241" r="27"/><circle cx="95" cy="286" r="9"/><circle cx="339" cy="243" r="17"/></g>
+</svg>

@@ -1,0 +1,95 @@
+:root {
+ --blue:#1b41c9;--sun:#ffdc49;
+ --font-sans:"DM Sans Variable",sans-serif;--font-display:"Bricolage Grotesque Variable",sans-serif;
+ --color-paper:#f6f7fc;--color-cream:#fff6cd;--color-sand:#dce0ef;--color-ink:#142350;--color-ink-soft:#48526e;
+ --color-market:var(--blue);--color-market-dark:#112f99;--color-field:var(--blue);--color-field-deep:#102b91;
+ --color-market-tint:#ecf0ff;--color-price-dark:#183cb2;--color-amber:var(--sun);--color-focus:#fc8412;
+}
+.wordmark {display:inline-flex;align-items:center;gap:8px;font:800 39px/1 var(--font-display);letter-spacing:-.075em;color:white}
+.wordmark img,.bg-brand .wordmark img {width:39px;height:39px}
+.bg-head {background:var(--blue);border:0}
+.bg-head-in {max-width:1250px;padding:12px 4%}
+.bg-tab,.bg-logout {font-size:15px;min-height:44px}
+.bg-main {max-width:760px}
+.bg-card,.mp .mp-card,.mp .mp-create,.mp .mp-sala {border:1px solid #dfe3ef;box-shadow:0 5px 20px #14235008;border-radius:22px;background:white}
+.bg .bg-h1,.bg .mp-title,.bg .mp-sala h2 {font:800 clamp(32px,4vw,46px)/1.05 var(--font-display);letter-spacing:-.05em;text-transform:none}
+.bg .bg-kicker {font:800 13px/1.5 var(--font-sans);color:var(--blue);letter-spacing:.11em;text-transform:uppercase}
+.bg .bg-btn-primary,.bg .bg-btn-ghost,.mp .mp-btn {border-radius:40px;font-size:17px;font-weight:750;box-shadow:none}
+.bg .bg-btn-primary {background:var(--blue);color:white;border:none}
+.bg .bg-btn-primary:hover {background:#123598}
+.bg .bg-btn-ghost {color:var(--blue);background:white;border:1px solid #b9c5ef}
+.bg .bg-input {border:1px solid #bbc4e0;border-radius:12px;background:#fcfcff;font-size:18px}
+.bg .bg-help {border:0;background:#f2f5ff;border-radius:14px}
+.bg .bg-note,.bg .bg-help p {font-size:15px;color:#48526e}
+.bg .bg-sub {font-size:18px}
+.bg-main:has(.mp) {max-width:1200px}
+.bg .mp {--mp-green:var(--blue);--mp-green2:#1135ad;--mp-line:#dee3f4;--mp-soft:#e5e8f2;--mp-muted:#525f79;--mp-tint:#eaf0ff;--mp-amber:var(--sun)}
+.mp .mp-head {margin:10px 0 30px}
+.mp .mp-photo {height:190px;position:relative}
+.mp .mp-card {position:relative}
+.mp .mp-body {padding:22px 22px 0}
+.mp .mp-cta {padding:0 0 22px}
+.mp .mp-save {position:absolute;top:7px;left:15px;background:var(--sun);color:#132969}
+.mp .mp-dist {font-size:11px;color:var(--blue)}
+.mp .mp-body h3 {font-size:20px;letter-spacing:-.035em}
+.mp .mp-price {font:800 36px var(--font-display);letter-spacing:-.055em}
+.mp .mp-track {background:#e7ebf9}
+.mp .mp-fill {background:var(--blue)}
+.mp .mp-warn {margin-left:4px}
+.mp .mp-create {padding:28px;background:#e7edff url(/bolsa.svg) no-repeat right 4% center / auto 95%}
+.mp .mp-create h3 {font:800 28px var(--font-display);letter-spacing:-.04em}
+.mp .mp-create-row .mp-btn {font-size:15px;padding:0 16px}
+.mp .mp-fact {background:#f2f5ff;border:none}
+.mp .mp-success {border:0}
+.mp .hint {font-size:14px;color:#526080}
+@media(min-width:981px) and (max-width:1120px){.mp .mp-body h3{min-height:50px}}
+@media(max-width:1100px){.mp .mp-create{background-image:none}.bg-tab{padding:8px 10px}.bg-head-in{gap:6px;padding-inline:2%}}
+@media(max-width:960px){.bg .bg-authchip{display:none}.bg-logout{margin-left:auto}}
+@media(max-width:760px){
+ .wordmark{font-size:31px}.wordmark img,.bg-brand .wordmark img{width:32px;height:32px}
+ .bg-head-in {padding:6px 5%}
+ .bg-main{padding-inline:16px}
+ .mp .mp-create,.mp .mp-sala {padding:20px}
+ .mp .mp-create-row .mp-btn {width:100%}
+ .mp .mp-sala h2 {font-size:27px}
+}
+.bg .bg-hint {background:#f1f4fe;border:0;color:#344981}
+.bg .bg-authchip.is-off {background:#ffffff1a;color:white;border-color:#ffffff44}
+.bg.commerce {
+  background-image: url("/bodega-pattern.svg");
+}
+@media(max-width:1149px) {
+  .commerce.signed .bg-head {display:none}
+  .commerce.signed .bg-bottomnav {display:grid}
+  .commerce.signed .bg-main {padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  html:has(.bg-bottomnav) {scroll-padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+}
+@media(max-width:760px) {
+  .bg.commerce {background-size:240px 216px}
+}
+@media(min-width:1150px){
+ .bg.commerce:has(.bg-head) {padding-left:218px}
+ .bg.commerce:has(.bg-head) .bg-head {position:fixed;inset:0 auto 0 0;width:218px;background:white;border-right:1px solid #dee3ef}
+ .bg.commerce:has(.bg-head) .bg-head-in {padding:24px 16px;height:100%;flex-direction:column;align-items:stretch}
+ .bg.commerce:has(.bg-head) .bg-brand {padding:0 14px;margin:0}
+ .bg.commerce:has(.bg-head) .wordmark {color:var(--blue)}
+ .bg.commerce:has(.bg-head) .bg-tabs {margin:28px 0 auto;flex-direction:column;align-items:stretch;gap:8px}
+ .bg.commerce:has(.bg-head) .bg-tab {padding:14px 16px;color:#475678;gap:12px;border-radius:14px}
+ .bg.commerce:has(.bg-head) .bg-tab:hover {background:#edf1ff}
+ .bg.commerce:has(.bg-head) .bg-tab.is-on {background:var(--blue);color:white}
+ .bg.commerce:has(.bg-head) :is(.bg-authchip,.bg-logout) {background:#f3f5fc;color:#344678;text-align:center;border:none}
+ .bg-main:has(.mp) {padding-inline:3%}
+ .mp .mp-photo {height:clamp(156px,13vw,200px)}
+ .mp .mp-body {padding-inline:18px}
+ .mp .mp-btn {font-size:16px}
+}
+@media(min-width:1150px) and (max-width:1410px){
+ .mp .mp-body h3{min-height:50px}
+ .mp .mp-create {background-image:none}
+}
+
+@media(max-width:520px){
+ .bg .bg-card:has(#cuenta-title) {padding:22px 18px}
+ .bg .bg-card:has(#cuenta-title) button {font-size:16px;padding-inline:12px}
+ .bg .bg-card:has(#cuenta-title) .bg-hint {font-size:14px;padding:8px 10px}
+}

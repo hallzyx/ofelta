@@ -1,0 +1,136 @@
+/*
+ * OFELTA — Design tokens
+ * Sistema de diseño para compras agrupadas de bodegueros peruanos.
+ * Uso en app del bodeguero: SOLO fondos claros, texto en soles, un botón
+ * primario enorme por pantalla. Nunca mostrar jerga cripto en esta superficie.
+ *
+ * Contraste verificado (WCAG 2.x, fórmula de luminancia relativa):
+ *  ink #17251D sobre paper #FFFBF0  = 15.40:1  (AAA texto)
+ *  blanco sobre market #146B45      = 6.52:1   (AA texto)
+ *  blanco sobre market-dark #0B4A2F = 10.32:1  (AAA texto)
+ *  price-dark #B33E08 sobre paper   = 5.63:1   (AA texto)
+ *  price #D9480F sobre paper        = 4.16:1   (solo texto grande ≥24px / negrita ≥19px)
+ *  error #B42318 sobre paper        = 6.36:1   (AA texto)
+ *  warning-ink #7A4A00 sobre #FEF3C7= 6.72:1   (AA texto)
+ */
+
+:root {
+  /* ---------- Color: mercado peruano (toldo, papel, madera) ---------- */
+  --color-paper: #fffbf0;          /* fondo principal app: papel cálido, legible a pleno sol */
+  --color-white: #ffffff;          /* tarjetas y superficies elevadas */
+  --color-cream: #fff3dc;          /* fondo alterno / zonas de pedido activo */
+  --color-sand: #f3e9d2;           /* bordes suaves, separadores, sombras cálidas */
+
+  --color-ink: #17251d;            /* texto principal (17px+ siempre) */
+  --color-ink-soft: #3d4a42;       /* texto secundario sobre claro (≥17px y solo apoyo) */
+
+  --color-market: #146b45;         /* verde toldo: botón primario, estados OK, isotipo */
+  --color-market-dark: #0b4a2f;    /* hover/pressed del primario, wordmark, foco fuerte */
+  --color-market-tint: #dce8dd;    /* fondos de estado "guardado/confirmado" */
+
+  --color-price: #d9480f;          /* naranja precio: SOLO monto gigante, flecha y A del logo */
+  --color-price-dark: #b33e08;     /* naranja para texto chico sobre claro (AA 5.63:1) */
+  --color-price-tint: #ffe8d6;     /* fondo de la zona de precio/precio rebajado */
+
+  --color-amber: #e8a317;          /* madera/ámbar: decorativo grande o sobre tinta (7.34:1) */
+  --color-amber-bright: #f28c28;   /* flecha del isotipo: gráfico, nunca texto */
+
+  --color-error: #b42318;          /* error / acción destructiva sobre claro (AA 6.36:1) */
+  --color-error-tint: #fdecea;     /* fondo de error suave */
+  --color-warning-ink: #7a4a00;    /* texto de advertencia sobre warning-tint (AA 6.72:1) */
+  --color-warning-tint: #fef3c7;   /* fondo de advertencia: "faltan 4 bodegas" */
+
+  --color-focus: #b33e08;          /* anillo de foco visible: 3px sólido + offset (nunca solo color) */
+
+  /* ---------- Tipografía ---------- */
+  /* Cargar vía <link> en index.html (Google Fonts):
+     Fraunces 900 (solo landing) · Nunito 400/600/700/800/900 · IBM Plex Mono 500/600 */
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;      /* SOLO titulares de landing */
+  --font-sans: "Nunito", "Segoe UI", system-ui, -apple-system, Arial, sans-serif; /* app bodeguero + panel */
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace; /* códigos/timers en panel */
+
+  --text-display: 44px;   /* landing H1 (Fraunces) */
+  --text-h1: 32px;        /* titular de pantalla app (Nunito 900) */
+  --text-h2: 26px;        /* secciones app / panel */
+  --text-price-hero: 56px;/* monto gigante estilo Yape: 1 por pantalla, tabular */
+  --text-price: 34px;     /* precio por caja en detalle de pedido */
+  --text-body: 18px;      /* cuerpo app: mínimo usable 45+ años */
+  --text-small: 17px;     /* apoyo app: piso absoluto en superficie bodeguero */
+  --text-panel-small: 16px; /* solo panel asociación (escritorio, usuario experto) */
+  --text-caption: 17px;   /* nunca menor en app; en landing se permite 16px legal */
+
+  --leading-tight: 1.12;  /* titulares */
+  --leading-body: 1.45;   /* lectura sostenida con luz de sol */
+  --leading-ui: 1.3;      /* botones y filas */
+
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+  --weight-black: 900;
+
+  /* ---------- Espaciado (base 4px, ritmo de pulgar) ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;   /* separación mínima entre targets táctiles */
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ---------- Tamaños táctiles y layout app ---------- */
+  --touch-min: 48px;          /* piso WCAG/uso real con manos ocupadas */
+  --touch-primary: 64px;      /* botón primario inferior (una acción por pantalla) */
+  --touch-row: 56px;          /* filas de pedido/contacto */
+  --app-max-width: 480px;     /* columna tipo celular, centrada también en desktop */
+  --app-pad-x: 20px;
+
+  /* ---------- Radios: caja de mercado, no burbuja cripto ---------- */
+  --radius-sm: 10px;
+  --radius-md: 16px;    /* botones secundarios, inputs */
+  --radius-lg: 20px;    /* tarjetas de pedido */
+  --radius-xl: 28px;    /* hojas/modales inferiores */
+  --radius-full: 999px; /* chips de estado, botón primario si aplica */
+
+  /* ---------- Bordes y sombras (tinta cálida, sin brillo azul) ---------- */
+  --border-strong: 2px solid var(--color-ink);
+  --border-soft: 2px solid var(--color-sand);
+  --border-market: 2px solid var(--color-market);
+
+  --shadow-card: 0 2px 0 0 #e7dcc3;            /* tarjeta "papel sobre mostrador" */
+  --shadow-primary: 0 4px 0 0 #07301f;         /* botón primario: relieve que se hunde al tocar */
+  --shadow-primary-active: 0 1px 0 0 #07301f;  /* estado pressed del primario */
+  --shadow-sheet: 0 -6px 24px rgba(23, 37, 29, 0.18); /* hoja inferior / confirmación */
+
+  /* ---------- Movimiento ---------- */
+  --motion-fast: 120ms ease-out;    /* feedback de toque */
+  --motion-panel: 220ms ease-out;   /* hojas y cambios de estado */
+  /* Respetar prefers-reduced-motion: desactivar ambos en ese caso. */
+
+  /* ---------- Capas ---------- */
+  --z-sticky-action: 30;  /* barra inferior con botón primario */
+  --z-sheet: 50;          /* confirmación / hoja inferior */
+  --z-toast: 60;          /* avisos simples, nunca bloqueantes */
+}
+
+/* Utilidades de lectura segura (consumir desde componentes) */
+.ofelta-price {
+  font-family: var(--font-sans);
+  font-weight: var(--weight-black);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+.ofelta-focus:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-panel: 0ms;
+  }
+}

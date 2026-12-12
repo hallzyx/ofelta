@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 96" role="img" aria-labelledby="title desc">
+  <title id="title">OFELTA</title>
+  <desc id="desc">Isotipo de escalones descendentes y wordmark OFELTA. La A final, triangular como el símbolo delta, marca la baja de precio.</desc>
+  <!-- Isotipo -->
+  <g>
+    <rect x="4" y="8" width="80" height="80" rx="18" fill="#146B45"/>
+    <rect x="17" y="34" width="13" height="40" rx="4" fill="#FFFBF0"/>
+    <rect x="38" y="46" width="13" height="28" rx="4" fill="#FFFBF0"/>
+    <rect x="59" y="58" width="13" height="16" rx="4" fill="#FFFBF0"/>
+    <path d="M18 27 L38 38 L58 49 L71 59" fill="none" stroke="#F28C28" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M71 59 L61 58.5 M71 59 L70.5 49" fill="none" stroke="#F28C28" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Wordmark: la A triangular (delta) en naranja = baja de precio -->
+  <text x="102" y="66" font-family="Nunito, 'Arial Rounded MT Bold', Arial, sans-serif" font-size="54" font-weight="900" letter-spacing="1" fill="#0B4A2F">OFELT<tspan fill="#D9480F">A</tspan></text>
+</svg>

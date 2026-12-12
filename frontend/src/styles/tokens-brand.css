@@ -1,0 +1,163 @@
+/*
+ * OFELTA — tokens canónicos v3 (fuente propuesta en design/)
+ * Deriva de v1 (app bodeguero, tokens.css) + v2 (landing, tokens-v2.css):
+ * conserva TODOS los nombres que frontend/src/styles/app.css ya consume
+ * (--color-paper, --color-market, --color-price-dark, --touch-primary, ...)
+ * y agrega familias semánticas de estado del pedido.
+ * Para reemplazar tokens.css + tokens-v2.css: importar SOLO este archivo
+ * antes de app.css (mismo orden que hoy: tokens -> app).
+ *
+ * Contrastes: NO afirmar sin correr `node design/contrast.cjs`.
+ * Resumen verificado: 30/31 pares AA+; el único FAIL es el par
+ * prohibido price/field (2.20:1) incluido para que nadie lo use en texto.
+ */
+
+/* ---------- Tema claro (app bodeguero + secciones papel) ---------- */
+:root {
+  --color-paper: #fff6e3;          /* fondo app/landing clara. Era #FFFBF0 en v1 */
+  --color-white: #ffffff;          /* tarjetas */
+  --color-cream: #ffefc9;          /* fondo alterno cálido (sección "tu plata") */
+  --color-sand: #ead9ae;           /* bordes suaves y separadores. Era #F3E9D2 en v1 */
+
+  --color-ink: #17251d;            /* texto principal ≥17px */
+  --color-ink-soft: #3d4a42;       /* texto de apoyo ≥17px (8.66:1 sobre paper) */
+
+  /* Verde mercado: --color-market se conserva de v1 porque btn-primary lo usa.
+     --color-field es el campo pleno del hero (v2), más profundo que market. */
+  --color-market: #146b45;         /* botón primario app, dots, bordes de estado */
+  --color-market-dark: #0b4a2f;    /* hover/pressed, enlaces sobre claro */
+  --color-market-tint: #dce8dd;    /* fondo estado "guardada" */
+  --color-field: #0a5c36;          /* campo hero/cierre (v2) */
+  --color-field-deep: #084c2c;    /* telón distribuidora + footer */
+  --color-field-tint: #dce8dd;    /* alias de market-tint para superficies field claras */
+
+  --color-price: #e4572e;          /* SOLO monto ≥24px/negrita ≥19px; prohibido sobre field */
+  --color-price-dark: #b33e08;     /* precio en texto normal sobre claro (5.41:1) */
+  --color-price-tint: #ffe3d3;     /* fondo tag de precio final / estado devuelta */
+
+  --color-amber: #ffc53d;          /* ámbar v2: botón hero, sello, palabra acento sobre field */
+  --color-amber-wood: #e8a317;     /* ámbar v1 degradado: solo gráficos grandes sobre tinta */
+  --color-amber-bright: #f28c28;   /* trazo de flecha en ilustraciones (gráfico, nunca texto) */
+  --color-toldo-red: #c1272d;      /* franjas de toldo en ilustraciones (decorativo) */
+
+  --color-error: #b42318;
+  --color-error-tint: #fdecea;
+  --color-warning-ink: #7a4a00;
+  --color-warning-tint: #fef3c7;
+  --color-focus: #b33e08;          /* anillo 3px + offset 3px */
+
+  /* ---------- Familias semánticas por estado del pedido ---------- */
+  /* Siempre texto + glifo/patrón además del color (nunca color solo). */
+  --state-saved-ink: #0b4a2f;      /* plaza guardada */
+  --state-saved-bg: #dce8dd;
+  --state-progress-ink: #7a4a00;   /* en curso / faltan bodegas */
+  --state-progress-bg: #fef3c7;
+  --state-done-ink: #fff6e3;       /* pedido juntado (sobre field) */
+  --state-done-bg: #0a5c36;
+  --state-done-ink-alt: #17251d;   /* juntada en superficie clara */
+  --state-done-bg-alt: #dce8dd;
+  --state-refund-ink: #b33e08;     /* devolución por umbral no alcanzado */
+  --state-refund-bg: #ffe3d3;
+  --state-failed-ink: #b42318;     /* alias de error */
+  --state-failed-bg: #fdecea;
+
+  /* ---------- Tipografía ---------- */
+  /* Google Fonts (index.html / preview): Anton · Nunito 400..900 · IBM Plex Mono 500/600/700 */
+  --font-display: "Anton", "Archivo Black", "Arial Black", Arial, sans-serif; /* landing SOLO */
+  --font-sans: "Nunito", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  --hero-size: clamp(54px, 8.5vw, 124px);
+  --hero-leading: 0.98;
+  --hero-tracking: 0.005em;
+  --text-display: 44px;            /* compat v1 (hero viejo); landing usa --hero-size */
+  --text-h1: 32px;                 /* título de pantalla app */
+  --text-h2: clamp(38px, 4.6vw, 68px); /* titular de sección landing (Anton). En app, .app-title usa 28px propios */
+  --text-price-hero: 56px;
+  --text-price: 34px;
+  --text-body: 18px;               /* piso app bodeguero */
+  --text-small: 17px;              /* piso absoluto app */
+  --text-panel-small: 16px;        /* solo panel escritorio */
+  --text-caption: 17px;
+  --text-label: 15px;              /* SOLO etiquetas mono de landing/panel */
+
+  --leading-tight: 1.12;
+  --leading-ui: 1.3;
+  --leading-body: 1.45;
+  --tracking-label: 0.14em;
+
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+  --weight-black: 900;
+
+  /* ---------- Espaciado / layout ---------- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --section-pad-y: clamp(72px, 10vw, 140px);
+  --gutter: clamp(20px, 6vw, 96px);
+  --container: 1180px;
+
+  /* ---------- Táctil ---------- */
+  --touch-min: 48px;
+  --touch-primary: 64px;
+  --touch-row: 56px;
+  --app-max-width: 480px;
+  --app-pad-x: 20px;
+
+  /* ---------- Radios / bordes / sombras ---------- */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-tag: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 999px;
+
+  --border-strong: 2px solid var(--color-ink);
+  --border-soft: 2px solid var(--color-sand);
+  --border-market: 2px solid var(--color-market);
+
+  --shadow-card: 0 2px 0 0 #e3d3a4;
+  --shadow-primary: 0 4px 0 0 #07301f;
+  --shadow-primary-active: 0 1px 0 0 #07301f;
+  --shadow-tag: 4px 4px 0 0 rgba(23, 37, 29, 0.9);
+  --shadow-sheet: 0 -6px 24px rgba(23, 37, 29, 0.18);
+
+  /* ---------- Motion nombrado ---------- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-settle: cubic-bezier(0.2, 0.9, 0.25, 1.2); /* la etiqueta "cae" a su tramo con leve rebote */
+  --dur-press: 120ms;
+  --dur-panel: 220ms;
+  --dur-tag: 240ms;
+  --dur-count: 600ms;
+  --motion-fast: var(--dur-press) ease-out;          /* compat: app.css lo consume */
+  --motion-panel: var(--dur-panel) ease-out;         /* compat */
+  --motion-tag-settle: var(--dur-tag) var(--ease-settle);
+
+  /* ---------- Capas ---------- */
+  --z-sticky-action: 30;
+  --z-sheet: 50;
+  --z-toast: 60;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-panel: 0ms;
+    --motion-tag-settle: 0ms;
+    --dur-press: 0ms;
+    --dur-panel: 0ms;
+    --dur-tag: 0ms;
+    --dur-count: 0ms;
+  }
+}

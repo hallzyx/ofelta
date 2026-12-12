@@ -1,0 +1,151 @@
+/*
+ * OFELTA v2 — Design tokens
+ * Dirección v2: "La escalera de la madrugada".
+ * Campo verde mercado a pantalla completa en hero, papel cálido en secciones,
+ * etiquetas de precio reales como sistema gráfico. Nada de gradientes de color:
+ * solo color plano, bordes de tinta y el festón del toldo como patrón.
+ *
+ * Contraste verificado (WCAG 2.x):
+ *  paper #FFF6E3 sobre field #0A5C36   = 7.53:1 (AAA)
+ *  blanco sobre field #0A5C36          = 8.09:1 (AAA)
+ *  paper sobre field-deep #084C2C      = 9.39:1 (AAA)
+ *  ink #17251D sobre paper #FFF6E3     = 14.82:1 (AAA)
+ *  ink sobre amber #FFC53D             = 10.09:1 (AAA)
+ *  price-dark #B33E08 sobre paper      = 5.41:1 (AA texto normal)
+ *  price #E4572E sobre paper           = 3.43:1 (AA solo texto grande ≥24px)
+ *  amber #FFC53D sobre field           = 5.12:1 (AA texto/palabra acento)
+ *  error #B42318 sobre paper           = 6.12:1 (AA)
+ *  warning #7A4A00 sobre #FEF3C7       = 6.72:1 (AA)
+ *  price #E4572E sobre field           = 2.20:1 (PROHIBIDO en texto: usar amber ahí)
+ */
+
+:root {
+  /* ---------- Color ---------- */
+  --color-paper: #fff6e3;        /* fondo de secciones claras: papel de afiche, más cálido que v1 */
+  --color-white: #ffffff;        /* tarjetas sobre paper */
+  --color-cream: #ffefc9;        /* fondo alterno cálido */
+  --color-sand: #ead9ae;         /* bordes suaves, guías punteadas de apoyo */
+
+  --color-field: #0a5c36;        /* CAMPO HERO: verde mercado profundo, pantalla completa */
+  --color-field-deep: #084c2c;   /* pie del hero / franjas oscuras de sección */
+  --color-field-tint: #dce8dd;   /* estados confirmados sobre claro */
+
+  --color-ink: #17251d;          /* tinta de afiche: texto, bordes, ilustración */
+  --color-ink-soft: #3d4a42;     /* secundaria ≥17px */
+
+  --color-price: #e4572e;        /* naranja quemado: precio gigante y detalles (solo ≥24px en texto) */
+  --color-price-dark: #b33e08;   /* precio en texto normal sobre claro (AA) */
+  --color-price-tint: #ffe3d3;   /* fondo suave de la etiqueta de precio final */
+
+  --color-amber: #ffc53d;        /* ámbar etiqueta: fondo de tag final y acento sobre field */
+  --color-amber-bright: #f28c28; /* trazo de flecha en ilustraciones (gráfico, no texto) */
+
+  --color-toldo-red: #c1272d;    /* franjas del toldo en ilustraciones (decorativo, no texto) */
+
+  --color-error: #b42318;
+  --color-error-tint: #fdecea;
+  --color-warning-ink: #7a4a00;
+  --color-warning-tint: #fef3c7;
+  --color-focus: #b33e08;
+
+  /* ---------- Tipografía ---------- */
+  /* Cargar en index.html (Google Fonts):
+     Anton · Nunito 400/600/700/800/900 · IBM Plex Mono 500/600/700 */
+  --font-display: "Anton", "Archivo Black", "Arial Black", Arial, sans-serif; /* landing: rótulo de mercado, MAYÚSCULAS */
+  --font-sans: "Nunito", "Segoe UI", system-ui, -apple-system, Arial, sans-serif; /* app bodeguero (sin cambio v1) + panel */
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace; /* etiquetas de precio, sellos, timestamps, panel */
+
+  --hero-size: clamp(54px, 8.5vw, 124px);  /* H1 landing: nunca bajar de 54px en móvil */
+  --hero-leading: 0.98;
+  --hero-tracking: 0.005em;                /* Anton ya es angosta: casi sin tracking negativo */
+
+  --text-h2: clamp(38px, 4.6vw, 68px);     /* titulares de sección landing (Anton) */
+  --text-h1-app: 32px;                     /* pantalla app (Nunito 900, se conserva de v1) */
+  --text-price-hero: 56px;                 /* monto gigante app (Nunito 900 tabular) */
+  --text-body: 18px;                       /* piso app bodeguero — NO negociar */
+  --text-small: 17px;                      /* piso absoluto app */
+  --text-label: 15px;                      /* SOLO etiquetas mono en mayúsculas sobre landing/panel */
+  --text-panel-small: 16px;                /* solo panel escritorio */
+
+  --leading-body: 1.45;
+  --leading-tight: 1.05;        /* display Anton */
+  --tracking-label: 0.14em;     /* etiquetas mono tipo sello de caja */
+
+  /* ---------- Espaciado y aire (ritmo de viñeta: una idea por vista) ---------- */
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --section-pad-y: clamp(72px, 10vw, 140px); /* respiro entre secciones (anti-columna-pegada) */
+  --gutter: clamp(20px, 6vw, 96px);          /* margen lateral desktop: el contenido respira, no flota */
+
+  /* ---------- Táctil y layout (se conserva lo no-negociable de v1) ---------- */
+  --touch-min: 48px;
+  --touch-primary: 64px;
+  --touch-row: 56px;
+  --app-max-width: 480px;
+  --app-pad-x: 20px;
+
+  /* ---------- Forma ---------- */
+  --radius-tag: 12px;     /* etiquetas de precio (ligero giro -3°..3° en hero) */
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 999px;
+
+  /* ---------- Bordes y sombras de tinta ---------- */
+  --border-ink: 2px solid var(--color-ink);
+  --border-ink-heavy: 3px solid var(--color-ink); /* tarjetas del mecanismo, tags */
+  --shadow-card: 0 3px 0 0 #e3d3a4;
+  --shadow-primary: 0 4px 0 0 #052e1b;
+  --shadow-tag: 4px 4px 0 0 rgba(23, 37, 29, 0.9); /* etiqueta de cartón con sombra de tinta */
+  --shadow-sheet: 0 -6px 24px rgba(23, 37, 29, 0.18);
+
+  /* ---------- Movimiento (una sola coreografía: la baja de precio) ---------- */
+  --motion-tag-settle: 240ms cubic-bezier(0.2, 0.9, 0.25, 1.2); /* la etiqueta "cae" a su tramo */
+  --motion-panel: 220ms ease-out;
+  --motion-count: 600ms ease-out; /* contador "faltan X bodegas" */
+  /* prefers-reduced-motion: todo a 0ms y el precio se lee en texto, sin animar. */
+
+  --z-sticky-action: 30;
+  --z-sheet: 50;
+  --z-toast: 60;
+}
+
+/* Festón del toldo como divisor decorativo (patrón plano, no gradiente de color) */
+.ofelta-scallop {
+  height: 24px;
+  background-image: radial-gradient(circle at 12px -4px, transparent 14px, currentColor 15px);
+  background-size: 48px 24px;
+  background-repeat: repeat-x;
+}
+
+.ofelta-price {
+  font-family: var(--font-sans);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.ofelta-tag-label {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.ofelta-focus:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-tag-settle: 0ms;
+    --motion-panel: 0ms;
+    --motion-count: 0ms;
+  }
+}

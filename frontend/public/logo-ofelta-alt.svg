@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 120" role="img" aria-labelledby="title desc">
+  <title id="title">OFELTA sobre campo verde</title>
+  <desc id="desc">Versión hero: isotipo de toldo con etiquetas que bajan y wordmark crema sobre el verde de mercado; la A final va en ámbar.</desc>
+  <rect x="2" y="2" width="416" height="116" rx="20" fill="#0A5C36"/>
+  <g>
+    <rect x="22" y="26" width="68" height="68" rx="15" fill="#FFF6E3"/>
+    <rect x="31" y="34" width="50" height="10" rx="3" fill="#0A5C36"/>
+    <circle cx="40" cy="45" r="5.5" fill="#0A5C36"/>
+    <circle cx="52" cy="45" r="5.5" fill="#0A5C36"/>
+    <circle cx="64" cy="45" r="5.5" fill="#0A5C36"/>
+    <circle cx="76" cy="45" r="5.5" fill="#0A5C36"/>
+    <path d="M40 47 L40 52 M56 47 L56 58 M72 47 L72 64" stroke="#0A5C36" stroke-width="2.6" stroke-linecap="round"/>
+    <g transform="rotate(-6 40 60)"><rect x="32" y="52" width="16" height="18" rx="3.5" fill="#17251D"/><circle cx="40" cy="57" r="1.8" fill="#FFF6E3"/></g>
+    <g transform="rotate(2 56 64)"><rect x="48" y="58" width="16" height="15" rx="3.5" fill="#17251D"/><circle cx="56" cy="62.5" r="1.8" fill="#FFF6E3"/></g>
+    <g transform="rotate(7 72 69)"><rect x="64" y="64" width="16" height="14" rx="3.5" fill="#E4572E"/><circle cx="72" cy="68.5" r="1.8" fill="#FFF6E3"/></g>
+  </g>
+  <text x="108" y="80" font-family="Anton, 'Archivo Black', 'Arial Black', Arial, sans-serif" font-size="54" letter-spacing="1.5" fill="#FFF6E3">OFELT<tspan fill="#FFC53D">A</tspan></text>
+</svg>

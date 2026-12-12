@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-labelledby="title desc">
+  <title id="title">Recoges tu caja en el puesto</title>
+  <desc id="desc">Una bodeguera recibe su caja de mercadería en el mostrador del puesto, con el check de entrega confirmada.</desc>
+  <!-- Toldo del puesto -->
+  <path d="M52 84 H428 V118 a24 24 0 0 1 -48 0 a24 24 0 0 1 -48 0 a24 24 0 0 1 -48 0 a24 24 0 0 1 -48 0 a24 24 0 0 1 -48 0 a24 24 0 0 1 -48 0 a24 24 0 0 1 -48 0 a24 24 0 0 1 -48 0 Z" fill="#FFF6E3" stroke="#17251D" stroke-width="7" stroke-linejoin="round"/>
+  <g>
+    <rect x="109" y="84" width="48" height="58" fill="#C1272D"/>
+    <rect x="205" y="84" width="48" height="58" fill="#C1272D"/>
+    <rect x="301" y="84" width="48" height="58" fill="#C1272D"/>
+  </g>
+  <rect x="76" y="118" width="12" height="196" rx="5" fill="#8A5A2B" stroke="#17251D" stroke-width="6"/>
+  <rect x="392" y="118" width="12" height="196" rx="5" fill="#8A5A2B" stroke="#17251D" stroke-width="6"/>
+  <!-- Mostrador -->
+  <rect x="56" y="244" width="368" height="74" rx="10" fill="#C98A4B" stroke="#17251D" stroke-width="7"/>
+  <path d="M56 272 H424" stroke="#17251D" stroke-width="5" opacity="0.45"/>
+  <!-- Bodeguera recibiendo la caja -->
+  <circle cx="330" cy="196" r="27" fill="#F2C49B" stroke="#17251D" stroke-width="6"/>
+  <path d="M330 169 a27 27 0 0 1 26 22 l-5 6 h-42 l-5 -6 a27 27 0 0 1 26 -22z" fill="#17251D"/>
+  <path d="M292 270 a40 40 0 0 1 76 0 l6 34 h-88 Z" fill="#E4572E" stroke="#17251D" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M306 246 L262 262 M374 246 L392 258" stroke="#17251D" stroke-width="10" stroke-linecap="round"/>
+  <!-- Caja entregada -->
+  <rect x="196" y="206" width="116" height="74" rx="9" fill="#D9A05B" stroke="#17251D" stroke-width="7"/>
+  <path d="M196 232 H312 M254 206 V280" stroke="#17251D" stroke-width="5" opacity="0.5"/>
+  <!-- Check de entrega -->
+  <circle cx="150" cy="196" r="34" fill="#0A5C36" stroke="#17251D" stroke-width="6"/>
+  <path d="M132 197 L147 212 L172 182" fill="none" stroke="#FFF6E3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">Se juntan, baja el precio, recoges — o te devuelven</title>
+  <desc id="desc">Viñeta 1: tres bodeguitas distinguibles convergen con flechas punteadas a una caja común rotulada PEDIDO. Viñeta 2: etiquetas S/52, S/46 y S/41 descienden en cascada con la flecha detrás. Viñeta 3: bajo un toldo de franjas, la caja con check de entrega. Abajo: si no se juntan, la plata vuelve.</desc>
+  <defs>
+    <clipPath id="toldoClipM3">
+      <path d="M856 118 H1128 V156 a24 24 0 0 1 -48 0 a24 24 0 0 1 -48 0 a24 24 0 0 1 -48 0 a24 24 0 0 1 -48 0 a24 24 0 0 1 -48 0 a24 24 0 0 1 -48 0 Z"/>
+    </clipPath>
+    <style>
+      .tag-fall { transform-box: fill-box; transform-origin: 50% 0%; animation: settle 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.2) both; }
+      .tag-1 { animation-delay: 0.2s; }
+      .tag-2 { animation-delay: 0.35s; }
+      .tag-3 { animation-delay: 0.5s; }
+      @keyframes settle { from { transform: translateY(-28px) rotate(-2.5deg); opacity: 0; } to { transform: translateY(0) rotate(0deg); opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) { .tag-fall { animation: none !important; } }
+    </style>
+  </defs>
+
+  <!-- ===== Viñeta 1: tres bodeguitas → caja común PEDIDO ===== -->
+  <rect x="32" y="28" width="352" height="332" rx="28" fill="#FFFFFF" stroke="#17251D" stroke-width="6"/>
+  <circle cx="82" cy="78" r="27" fill="#0A5C36"/><text x="82" y="90" text-anchor="middle" font-family="Anton, 'Archivo Black', Arial, sans-serif" font-size="30" fill="#FFF6E3">1</text>
+  <!-- flechas punteadas de convergencia (detrás de la caja) -->
+  <path d="M128 198 C150 232, 162 256, 176 280 M292 190 C272 226, 258 254, 244 280 M212 268 V284" fill="none" stroke="#E4572E" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 15"/>
+  <path d="M176 280 L165 269 M176 280 L173 265 M244 280 L232 266 M244 280 L255 269 M212 288 L203 276 M212 288 L221 276" fill="none" stroke="#E4572E" stroke-width="7" stroke-linecap="round"/>
+  <!-- bodeguita A (roja) -->
+  <g>
+    <path d="M64 146 H168 L156 116 H76 Z" fill="#C1272D" stroke="#17251D" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="86" cy="147" r="10" fill="#C1272D" stroke="#17251D" stroke-width="5"/>
+    <circle cx="112" cy="147" r="10" fill="#FFF6E3" stroke="#17251D" stroke-width="5"/>
+    <circle cx="138" cy="147" r="10" fill="#C1272D" stroke="#17251D" stroke-width="5"/>
+    <circle cx="162" cy="147" r="10" fill="#FFF6E3" stroke="#17251D" stroke-width="5"/>
+    <rect x="84" y="156" width="64" height="44" rx="6" fill="#FFF6E3" stroke="#17251D" stroke-width="6"/>
+  </g>
+  <!-- bodeguita B (crema) -->
+  <g>
+    <path d="M248 140 H352 L342 112 H258 Z" fill="#FFF6E3" stroke="#17251D" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="270" cy="141" r="10" fill="#FFF6E3" stroke="#17251D" stroke-width="5"/>
+    <circle cx="296" cy="141" r="10" fill="#C1272D" stroke="#17251D" stroke-width="5"/>
+    <circle cx="322" cy="141" r="10" fill="#FFF6E3" stroke="#17251D" stroke-width="5"/>
+    <circle cx="346" cy="141" r="10" fill="#C1272D" stroke="#17251D" stroke-width="5"/>
+    <rect x="268" y="150" width="64" height="44" rx="6" fill="#FFF6E3" stroke="#17251D" stroke-width="6"/>
+  </g>
+  <!-- bodeguita C (verde) -->
+  <g>
+    <path d="M160 218 H264 L254 190 H170 Z" fill="#0A5C36" stroke="#17251D" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="182" cy="219" r="10" fill="#0A5C36" stroke="#17251D" stroke-width="5"/>
+    <circle cx="208" cy="219" r="10" fill="#FFF6E3" stroke="#17251D" stroke-width="5"/>
+    <circle cx="234" cy="219" r="10" fill="#0A5C36" stroke="#17251D" stroke-width="5"/>
+    <circle cx="258" cy="219" r="10" fill="#FFF6E3" stroke="#17251D" stroke-width="5"/>
+    <rect x="180" y="228" width="64" height="40" rx="6" fill="#FFF6E3" stroke="#17251D" stroke-width="6"/>
+  </g>
+  <!-- caja común -->
+  <rect x="118" y="288" width="180" height="56" rx="8" fill="#C98A4B" stroke="#17251D" stroke-width="6"/>
+  <text x="208" y="326" text-anchor="middle" font-family="Anton, 'Archivo Black', Arial, sans-serif" font-size="27" fill="#17251D">PEDIDO</text>
+
+  <!-- ===== Viñeta 2: flecha DETRÁS de las etiquetas ===== -->
+  <rect x="424" y="28" width="352" height="332" rx="28" fill="#FFF6E3" stroke="#17251D" stroke-width="6"/>
+  <circle cx="474" cy="78" r="27" fill="#0A5C36"/><text x="474" y="90" text-anchor="middle" font-family="Anton, 'Archivo Black', Arial, sans-serif" font-size="30" fill="#FFF6E3">2</text>
+  <circle cx="578" cy="116" r="10" fill="#E4572E"/>
+  <path d="M578 116 L662 184 L716 258 L728 358" fill="none" stroke="#E4572E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M728 358 L692 344 M728 358 L724 330" fill="none" stroke="#E4572E" stroke-width="10" stroke-linecap="round"/>
+  <g class="tag-fall tag-1"><g transform="rotate(-6 518 162)">
+    <rect x="448" y="126" width="140" height="72" rx="14" fill="#FFFFFF" stroke="#17251D" stroke-width="6"/>
+    <circle cx="468" cy="144" r="6" fill="#0A5C36"/>
+    <text x="522" y="178" text-anchor="middle" font-family="Anton, 'Archivo Black', Arial, sans-serif" font-size="33" fill="#17251D">S/52</text>
+  </g></g>
+  <g class="tag-fall tag-2"><g transform="rotate(-2 610 226)">
+    <rect x="540" y="190" width="140" height="72" rx="14" fill="#FFFFFF" stroke="#17251D" stroke-width="6"/>
+    <circle cx="560" cy="208" r="6" fill="#0A5C36"/>
+    <text x="614" y="242" text-anchor="middle" font-family="Anton, 'Archivo Black', Arial, sans-serif" font-size="33" fill="#17251D">S/46</text>
+  </g></g>
+  <g class="tag-fall tag-3"><g transform="rotate(5 698 292)">
+    <rect x="628" y="256" width="140" height="72" rx="14" fill="#FFC53D" stroke="#17251D" stroke-width="6"/>
+    <circle cx="648" cy="274" r="6" fill="#0A5C36"/>
+    <text x="702" y="308" text-anchor="middle" font-family="Anton, 'Archivo Black', Arial, sans-serif" font-size="33" fill="#17251D">S/41</text>
+  </g></g>
+  <g>
+    <circle cx="508" cy="322" r="15" fill="#0A5C36"/><circle cx="540" cy="322" r="15" fill="#0A5C36"/><circle cx="572" cy="322" r="15" fill="#0A5C36"/><circle cx="604" cy="322" r="15" fill="#FFC53D" stroke="#17251D" stroke-width="4"/>
+    <path d="M596 322 H612 M604 314 V330" stroke="#17251D" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- ===== Viñeta 3: festón de toldo con franjas sobre la caja con check ===== -->
+  <rect x="816" y="28" width="352" height="332" rx="28" fill="#FFFFFF" stroke="#17251D" stroke-width="6"/>
+  <circle cx="866" cy="78" r="27" fill="#0A5C36"/><text x="866" y="90" text-anchor="middle" font-family="Anton, 'Archivo Black', Arial, sans-serif" font-size="30" fill="#FFF6E3">3</text>
+  <path d="M856 118 H1128 V156 a24 24 0 0 1 -48 0 a24 24 0 0 1 -48 0 a24 24 0 0 1 -48 0 a24 24 0 0 1 -48 0 a24 24 0 0 1 -48 0 a24 24 0 0 1 -48 0 Z" fill="#FFF6E3" stroke="#17251D" stroke-width="6" stroke-linejoin="round"/>
+  <g clip-path="url(#toldoClipM3)">
+    <rect x="920" y="118" width="48" height="64" fill="#C1272D"/>
+    <rect x="1016" y="118" width="48" height="64" fill="#C1272D"/>
+    <rect x="1112" y="118" width="48" height="64" fill="#C1272D"/>
+  </g>
+  <rect x="874" y="162" width="12" height="150" rx="5" fill="#8A5A2B" stroke="#17251D" stroke-width="5"/>
+  <rect x="1098" y="162" width="12" height="150" rx="5" fill="#8A5A2B" stroke="#17251D" stroke-width="5"/>
+  <rect x="856" y="198" width="272" height="114" rx="10" fill="#C98A4B" stroke="#17251D" stroke-width="6"/>
+  <path d="M856 238 H1128 M856 274 H1128" stroke="#17251D" stroke-width="4" opacity="0.45"/>
+  <circle cx="992" cy="258" r="34" fill="#0A5C36" stroke="#17251D" stroke-width="6"/>
+  <path d="M974 258 L988 273 L1014 242" fill="none" stroke="#FFF6E3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M876 342 H1108" stroke="#17251D" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 14" opacity="0.55"/>
+
+  <!-- ===== Ruta alternativa: si no se juntan, vuelve ===== -->
+  <rect x="32" y="396" width="1136" height="128" rx="28" fill="#0A5C36" stroke="#17251D" stroke-width="6"/>
+  <circle cx="120" cy="460" r="34" fill="#FFC53D" stroke="#17251D" stroke-width="6"/>
+  <text x="120" y="474" text-anchor="middle" font-family="Anton, 'Archivo Black', Arial, sans-serif" font-size="30" fill="#17251D">S/</text>
+  <path d="M180 450 C320 412, 520 492, 700 450 C820 424, 940 446, 1030 458" fill="none" stroke="#FFF6E3" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 16"/>
+  <path d="M1030 458 L1006 449 M1030 458 L1024 436" fill="none" stroke="#FFF6E3" stroke-width="7" stroke-linecap="round"/>
+  <g transform="rotate(-4 1086 452)">
+    <rect x="1036" y="424" width="100" height="56" rx="10" fill="#FFF6E3" stroke="#17251D" stroke-width="6"/>
+    <path d="M1070 424 a16 9 0 0 1 32 0" fill="none" stroke="#17251D" stroke-width="6"/>
+    <text x="1086" y="464" text-anchor="middle" font-family="Anton, 'Archivo Black', Arial, sans-serif" font-size="24" fill="#17251D">S/600</text>
+  </g>
+</svg>

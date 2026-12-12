@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">OFELTA — etiquetas de precio que bajan en el puesto</title>
+  <desc id="desc">Un toldo de mercado del que cuelgan tres etiquetas de precio cada vez más bajas; la última, ámbar, es el precio final.</desc>
+  <!-- Azulejo verde mercado -->
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#17251D"/>
+  <!-- Toldo: banda + festón -->
+  <rect x="8" y="9" width="48" height="9" rx="3" fill="#FFF6E3"/>
+  <circle cx="15" cy="19" r="5.5" fill="#FFF6E3"/>
+  <circle cx="25.3" cy="19" r="5.5" fill="#FFF6E3"/>
+  <circle cx="35.7" cy="19" r="5.5" fill="#FFF6E3"/>
+  <circle cx="46" cy="19" r="5.5" fill="#FFF6E3"/>
+  <!-- Cuerdas -->
+  <path d="M16 22 L16 27 M32 22 L32 32 M48 22 L48 38" stroke="#FFF6E3" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Etiquetas que bajan -->
+  <g transform="rotate(-6 16 37)">
+    <rect x="8" y="27" width="16" height="20" rx="4" fill="#FFF6E3"/>
+    <circle cx="16" cy="32.5" r="2.2" fill="#17251D"/>
+  </g>
+  <g transform="rotate(2 32 41)">
+    <rect x="24" y="32" width="16" height="18" rx="4" fill="#FFF6E3"/>
+    <circle cx="32" cy="37" r="2.2" fill="#17251D"/>
+  </g>
+  <g transform="rotate(7 48 46)">
+    <rect x="40" y="38" width="16" height="17" rx="4" fill="#17251D"/>
+    <circle cx="48" cy="43" r="2.2" fill="#17251D"/>
+  </g>
+</svg>

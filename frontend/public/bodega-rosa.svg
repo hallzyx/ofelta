@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 470">
+ <defs>
+  <pattern id="awning" width="80" height="80" patternUnits="userSpaceOnUse" x="60" y="110">
+   <path fill="#ff563b" d="M0 0h40v54a20 20 0 0 1-40 0Z"/>
+   <path fill="#fff7db" d="M40 0h40v54a20 20 0 0 1-40 0Z"/>
+   <path fill="#872633" opacity=".2" d="M0 50h80v5H0z"/>
+  </pattern>
+  <pattern id="stock" width="66" height="62" patternUnits="userSpaceOnUse" y="186">
+   <path fill="#fbc928" d="M4 47V24l5-6V5h9v13l5 6v23zm24 0V24l5-6V5h9v13l5 6v23z"/>
+   <path fill="#fff6da" d="M4 27h19v13H4zm24 0h19v13H28zM52 9h12v38H52z"/>
+   <path fill="#ea492c" d="M8 4h11v6H8zm24 0h11v6H32zM52 17h12v21H52z"/>
+   <path fill="#b57346" d="M0 47h66v9H0z"/>
+  </pattern>
+  <pattern id="brick" width="60" height="30" patternUnits="userSpaceOnUse"><path fill="none" stroke="#fff0c1" stroke-width="2" d="M0 0h60M0 15h60M12 0v15m30 0v15"/></pattern>
+ </defs>
+ <rect width="600" height="470" rx="36" fill="#bedfff"/>
+ <circle cx="491" cy="84" r="58" fill="#ffdb48"/>
+ <path fill="#fff9e8" d="M10 92q0-26 29-22Q53 18 91 65q36-9 43 27ZM420 122q7-28 45-23Q497 46 523 98q30-7 43 24Z"/>
+ <path d="M0 248Q75 102 157 198T362 178Q505 66 600 214v214H0Z" fill="#90abee"/>
+ <path d="M0 254h39v-27h87v176H0zm496-37h78v31h26v155H496z" fill="#ff9f6c"/>
+ <path d="M0 254h39v-27h87v176H0zm496-37h78v31h26v155H496z" fill="url(#brick)"/>
+ <path d="M0 394h600v40q0 36-36 36H36Q0 470 0 434Z" fill="#ffdb96"/>
+ <ellipse cx="300" cy="406" rx="265" ry="25" fill="#d88d58"/>
+ <rect x="84" y="110" width="432" height="295" fill="#ffcf3b"/>
+ <rect x="105" y="165" width="390" height="236" fill="#152a65"/>
+ <rect x="112" y="186" width="245" height="178" fill="url(#stock)"/>
+ <path fill="#254cc2" d="M360 175h16v226h-16zM390 194h91v196h-91z"/>
+ <path fill="#99deef" d="M397 202h77v112h-77z"/>
+ <path fill="#dffaff" d="M397 292l61-90h16l-75 112h-2zm27 22 50-74v18l-38 56z"/>
+ <g transform="rotate(6 435 266)">
+  <path stroke="#162f82" fill="none" stroke-width="2" d="M399 254l36-32 37 32"/>
+  <rect x="398" y="251" width="76" height="31" rx="4" fill="#fffbed"/>
+  <text x="436" y="272" font-family="Arial" font-weight="bold" font-size="14" text-anchor="middle" fill="#193ebc">ABIERTO</text>
+ </g>
+ <circle cx="404" cy="333" r="6" fill="#ffe36c"/>
+ <path d="M165 333q-24-40 7-90c10-56 92-61 105 1l17 90" fill="#352340"/>
+ <path d="M149 343q3-59 74-59t73 59Z" fill="#fb6643"/>
+ <path d="M187 290h13v19h48v-19h12v49h-73Z" fill="#274fc6"/>
+ <path d="M210 270v24q14 16 28 0v-24" fill="#bc643b"/>
+ <circle cx="224" cy="249" r="40" fill="#e89559"/>
+ <path d="M182 249q-8-52 41-49t43 50q-27-6-38-29-18 28-46 28" fill="#352340"/>
+ <path d="M208 251v4m31-4v4m-25 12q10 9 20 0" stroke-linecap="round" fill="none" stroke="#432033" stroke-width="4"/>
+ <path d="M89 336h275v70H89Z" fill="#214acc"/>
+ <path d="M82 331h289v13H82Z" fill="#fff5cd"/>
+ <path d="M109 356h232v38H109Z" stroke="#739bfd" stroke-width="3" fill="none"/>
+ <rect x="129" y="43" width="342" height="90" rx="14" fill="#1239b6"/>
+ <rect x="136" y="50" width="328" height="76" rx="10" fill="none" stroke="#8199ff" stroke-width="2"/>
+ <text x="300" y="94" font-family="Georgia" font-size="41" font-weight="bold" font-style="italic" text-anchor="middle" fill="#fff5ce">Bodega Rosa</text>
+ <path d="M60 110h480v80H60Z" fill="url(#awning)"/>
+ <path d="M60 110h480v9H60Z" fill="#6a2635" opacity=".18"/>
+ <g transform="translate(504 409)">
+  <path fill="#15836a" d="M5-42Q-62-84-36-113Q-5-111 5-42Q-21-134 16-140Q42-115 5-42Q19-93 55-95Q66-63 5-42"/>
+  <path d="M-32-56h75l-12 56h-51Z" fill="#ea5435"/><path fill="#ff8654" d="M-36-60h84v14h-84z"/>
+ </g>
+ <path d="M48 359h108v59H48Z" fill="#b26536"/>
+ <g fill="#ff921f"><circle cx="65" cy="355" r="16"/><circle cx="96" cy="352" r="17"/><circle cx="126" cy="349" r="19"/><circle cx="143" cy="356" r="12"/></g>
+ <path fill="#efae5b" d="M43 359h118v15H43zm0 20h118v15H43zm0 20h118v15H43z"/>
+</svg>

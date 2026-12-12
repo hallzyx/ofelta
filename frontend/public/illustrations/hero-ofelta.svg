@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="180 30 880 540" role="img" aria-labelledby="title desc">
+  <title id="title">Bodegas que se juntan al amanecer y el precio baja por tramos</title>
+  <desc id="desc">El sol sale sobre un puesto de mercado. Bodeguitas llegan por un sendero punteado y se suman; sobre las cajas cuelgan etiquetas de precio cada vez más bajas: S/52, S/46, S/41.</desc>
+  <defs>
+    <clipPath id="toldoClip">
+      <path d="M430 168 H762 V206 a20 20 0 0 1 -40 0 a20 20 0 0 1 -40 0 a20 20 0 0 1 -40 0 a20 20 0 0 1 -40 0 a20 20 0 0 1 -40 0 a20 20 0 0 1 -40 0 a20 20 0 0 1 -40 0 a20 20 0 0 1 -40 0 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Sol de madrugada -->
+  <g stroke="#FFC53D" stroke-width="7" stroke-linecap="round">
+    <path d="M985 28 V46 M1052 52 L1040 68 M1072 118 H1054 M1048 184 L1036 168 M985 208 V190 M918 184 L930 168 M898 118 H916 M922 52 L934 68"/>
+  </g>
+  <circle cx="985" cy="118" r="52" fill="#FFC53D" stroke="#17251D" stroke-width="6"/>
+  <!-- Pájaros -->
+  <path d="M120 92 q14 -12 28 0 q14 -12 28 0 M210 62 q11 -10 22 0 q11 -10 22 0" fill="none" stroke="#FFF6E3" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Sendero de las que llegan -->
+  <path d="M86 512 C240 470, 360 500, 452 478" fill="none" stroke="#FFF6E3" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 18"/>
+  <path d="M86 552 C260 518, 380 540, 452 518" fill="none" stroke="#FFF6E3" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 18" opacity="0.65"/>
+
+  <!-- Bodeguitas que se suman (mini puestos) -->
+  <g>
+    <path d="M196 330 H292 L283 304 H205 Z" fill="#FFF6E3" stroke="#17251D" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="212" cy="331" r="9" fill="#FFF6E3" stroke="#17251D" stroke-width="5"/>
+    <circle cx="234" cy="331" r="9" fill="#C1272D" stroke="#17251D" stroke-width="5"/>
+    <circle cx="256" cy="331" r="9" fill="#FFF6E3" stroke="#17251D" stroke-width="5"/>
+    <circle cx="278" cy="331" r="9" fill="#C1272D" stroke="#17251D" stroke-width="5"/>
+    <rect x="210" y="340" width="68" height="52" rx="6" fill="#FFF6E3" stroke="#17251D" stroke-width="6"/>
+    <rect x="224" y="355" width="40" height="23" rx="4" fill="#C98A4B" stroke="#17251D" stroke-width="5"/>
+  </g>
+  <!-- Signos + de las que se suman -->
+  <g stroke="#FFC53D" stroke-width="7" stroke-linecap="round">
+    <path d="M308 372 V398 M295 385 H321"/>
+  </g>
+
+  <!-- Puesto principal -->
+  <rect x="462" y="236" width="14" height="300" rx="6" fill="#8A5A2B" stroke="#17251D" stroke-width="6"/>
+  <rect x="716" y="236" width="14" height="300" rx="6" fill="#8A5A2B" stroke="#17251D" stroke-width="6"/>
+  <path d="M430 168 H762 V206 a20 20 0 0 1 -40 0 a20 20 0 0 1 -40 0 a20 20 0 0 1 -40 0 a20 20 0 0 1 -40 0 a20 20 0 0 1 -40 0 a20 20 0 0 1 -40 0 a20 20 0 0 1 -40 0 a20 20 0 0 1 -40 0 Z" fill="#FFF6E3" stroke="#17251D" stroke-width="6" stroke-linejoin="round"/>
+  <g clip-path="url(#toldoClip)">
+    <rect x="510" y="168" width="40" height="58" fill="#C1272D"/>
+    <rect x="590" y="168" width="40" height="58" fill="#C1272D"/>
+    <rect x="670" y="168" width="40" height="58" fill="#C1272D"/>
+  </g>
+  <!-- Vendedor tras el mostrador -->
+  <circle cx="596" cy="392" r="26" fill="#F2C49B" stroke="#17251D" stroke-width="6"/>
+  <path d="M556 452 a42 42 0 0 1 80 0 l6 34 H550 Z" fill="#0A5C36" stroke="#17251D" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Mostrador -->
+  <rect x="452" y="438" width="304" height="104" rx="10" fill="#C98A4B" stroke="#17251D" stroke-width="6"/>
+  <path d="M452 474 H756 M452 508 H756" stroke="#17251D" stroke-width="4" opacity="0.45"/>
+
+  <!-- Cajas en escalera descendente sobre el mostrador -->
+  <g stroke="#17251D" stroke-width="6" stroke-linejoin="round">
+    <rect x="478" y="366" width="86" height="72" rx="6" fill="#D9A05B"/>
+    <rect x="588" y="386" width="80" height="52" rx="6" fill="#D9A05B"/>
+    <rect x="686" y="404" width="68" height="34" rx="6" fill="#E8B878"/>
+  </g>
+  <path d="M478 390 H564 M478 414 H564 M588 404 H668 M588 422 H668" stroke="#17251D" stroke-width="4" opacity="0.5"/>
+
+  <!-- Flecha de baja: detrás de las etiquetas para no tachar los precios -->
+  <path d="M556 286 L618 306 L678 332 L706 352" fill="none" stroke="#F28C28" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M706 352 L690 350 M706 352 L704 336" fill="none" stroke="#F28C28" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Etiquetas de precio colgando (bajan) -->
+  <path d="M500 224 L500 258 M630 226 L630 282 M716 228 L716 322" stroke="#FFF6E3" stroke-width="5" stroke-linecap="round"/>
+  <g transform="rotate(-6 500 284)">
+    <rect x="452" y="258" width="96" height="52" rx="10" fill="#FFF6E3" stroke="#17251D" stroke-width="6"/>
+    <circle cx="466" cy="272" r="5" fill="#0A5C36"/>
+    <text x="500" y="298" text-anchor="middle" font-family="Anton, 'Archivo Black', Arial, sans-serif" font-size="27" fill="#17251D">S/52</text>
+  </g>
+  <g transform="rotate(-2 630 308)">
+    <rect x="582" y="282" width="96" height="52" rx="10" fill="#FFF6E3" stroke="#17251D" stroke-width="6"/>
+    <circle cx="596" cy="296" r="5" fill="#0A5C36"/>
+    <text x="630" y="322" text-anchor="middle" font-family="Anton, 'Archivo Black', Arial, sans-serif" font-size="27" fill="#17251D">S/46</text>
+  </g>
+  <g transform="rotate(5 716 348)">
+    <rect x="668" y="322" width="96" height="52" rx="10" fill="#FFC53D" stroke="#17251D" stroke-width="6"/>
+    <circle cx="682" cy="336" r="5" fill="#0A5C36"/>
+    <text x="716" y="362" text-anchor="middle" font-family="Anton, 'Archivo Black', Arial, sans-serif" font-size="27" fill="#17251D">S/41</text>
+  </g>
+  <!-- Bodeguera que recoge su caja -->
+  <circle cx="852" cy="418" r="27" fill="#F2C49B" stroke="#17251D" stroke-width="6"/>
+  <path d="M852 390 a27 27 0 0 1 26 22 l-5 6 h-42 l-5 -6 a27 27 0 0 1 26 -22z" fill="#17251D"/>
+  <rect x="843" y="438" width="18" height="38" fill="#F2C49B" stroke="#17251D" stroke-width="5"/>
+  <path d="M812 516 a44 44 0 0 1 80 0 l8 40 h-96 Z" fill="#E4572E" stroke="#17251D" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M828 478 L792 500 M876 478 L902 492" stroke="#17251D" stroke-width="10" stroke-linecap="round"/>
+  <rect x="786" y="488" width="92" height="58" rx="8" fill="#D9A05B" stroke="#17251D" stroke-width="6"/>
+  <path d="M786 508 H878 M832 488 V546" stroke="#17251D" stroke-width="4" opacity="0.5"/>
+
+  <!-- Suelo -->
+  <path d="M36 556 H1164" stroke="#FFF6E3" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 20"/>
+</svg>

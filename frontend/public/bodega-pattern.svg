@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="288" viewBox="0 0 320 288" fill="none" stroke="#1b41c9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <g opacity=".105">
+    <!-- Canasta -->
+    <g transform="translate(34 36) rotate(-12)">
+      <rect x="-20" y="-5" width="40" height="6" rx="3"/>
+      <path d="M-17 1l4 15h26l4-15M-12-5l8-12M12-5L4-17M-7 5l1 6M0 5v6M7 5l-1 6"/>
+    </g>
+    <!-- Etiqueta -->
+    <g transform="translate(188 41) rotate(13)">
+      <path d="M-16-13h15L16 4 3 17-14 0z"/>
+      <circle cx="-8" cy="-6" r="2.5"/>
+      <path d="M-1 1l6 6"/>
+    </g>
+    <!-- Botella -->
+    <g transform="translate(109 108) rotate(18)">
+      <path d="M-4-15v6q-6 4-6 10v15q0 4 4 4H6q4 0 4-4V1q0-6-6-10v-6M-10 0h20M-10 12h20"/>
+      <rect x="-6" y="-20" width="12" height="5" rx="2"/>
+    </g>
+    <!-- Bolsa -->
+    <g transform="translate(269 106) rotate(-10)">
+      <path d="M-14-10h28l3 27h-34zM-7-5v-7a7 7 0 0 1 14 0v7M-5 5q5 7 10 0"/>
+    </g>
+    <!-- Tienda -->
+    <g transform="translate(39 181) rotate(9)">
+      <path d="M-18-3l5-12h26l5 12q-4 9-9 1-5 8-9 0-4 8-9 0-5 8-9-1zM-9-2l2-13M0-2v-13M9-2L7-15M-14 2v13h28V2M-6 15V7h7v8"/>
+    </g>
+    <!-- Carrito -->
+    <g transform="translate(195 179) rotate(-12)">
+      <path d="M-21-15h6l6 23h22M-13-9h31L14 3h-24M-3-4h12"/>
+      <circle cx="-6" cy="15" r="3"/><circle cx="11" cy="15" r="3"/>
+    </g>
+    <!-- Caja y lata -->
+    <g transform="translate(111 244) rotate(-8)">
+      <path d="M0-17l17 9V9L0 18-17 9V-8zM-17-8L0 1l17-9M0 1v17M-9-12L8-3v7"/>
+    </g>
+    <g transform="translate(268 247) rotate(15)">
+      <ellipse cy="-13" rx="13" ry="4"/>
+      <path d="M-13-13v26c0 6 26 6 26 0v-26M-13 8q13 7 26 0M-13-7q13 7 26 0"/>
+    </g>
+    <path d="M98 31h10m-5-5v10M242 174h10m-5-5v10M45 247h8m-4-4v8M185 114h8m-4-4v8"/>
+    <circle cx="264" cy="38" r="2"/><circle cx="116" cy="177" r="2"/>
+    <circle cx="42" cy="104" r="2"/><circle cx="186" cy="250" r="2"/>
+  </g>
+</svg>

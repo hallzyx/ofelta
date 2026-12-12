@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" role="img" aria-labelledby="title desc">
+  <title id="title">Bodegas que se suman al amanecer y el precio baja de S/52 a S/41</title>
+  <desc id="desc">Arriba a la izquierda queda cielo libre para el sello SE JUNTÓ. Bodeguitas llegan por un sendero punteado, se suman con signos más, y tres etiquetas de precio cuelgan cada vez más abajo del toldo: S/52, S/46 y S/41. Una bodeguera recibe su caja junto al mostrador.</desc>
+  <defs>
+    <clipPath id="toldoClip3">
+      <path d="M548 148 H948 V192 a26 26 0 0 1 -52 0 a26 26 0 0 1 -52 0 a26 26 0 0 1 -52 0 a26 26 0 0 1 -52 0 a26 26 0 0 1 -52 0 a26 26 0 0 1 -52 0 a26 26 0 0 1 -52 0 a26 26 0 0 1 -52 0 Z"/>
+    </clipPath>
+    <mask id="senderoMask">
+      <path class="mask-path" d="M74 524 C230 478, 390 508, 548 496" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/>
+    </mask>
+    <style>
+      .mask-path { stroke-dasharray: 430; stroke-dashoffset: 0; animation: drawpath 1.2s ease-out 0.1s both; }
+      @keyframes drawpath { from { stroke-dashoffset: 430; } to { stroke-dashoffset: 0; } }
+      .tag-fall { transform-box: fill-box; transform-origin: 50% 0%; animation: settle 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.2) both; }
+      .tag-1 { animation-delay: 0.2s; }
+      .tag-2 { animation-delay: 0.35s; }
+      .tag-3 { animation-delay: 0.5s; }
+      @keyframes settle { from { transform: translateY(-28px) rotate(-2.5deg); opacity: 0; } to { transform: translateY(0) rotate(0deg); opacity: 1; } }
+      .plus { transform-box: fill-box; transform-origin: center; animation: pop 0.35s ease-out 0.95s both; }
+      @keyframes pop { 0% { transform: scale(0); } 70% { transform: scale(1.25); } 100% { transform: scale(1); } }
+      @media (prefers-reduced-motion: reduce) {
+        .mask-path, .tag-fall, .plus { animation: none !important; }
+      }
+    </style>
+  </defs>
+
+  <!-- Sol de madrugada (arriba a la derecha, dentro del lienzo, lejos del sello) -->
+  <g stroke="#FFC53D" stroke-width="7" stroke-linecap="round">
+    <path d="M905 22 V40 M962 40 L950 56 M978 96 H958 M960 152 L948 136 M905 168 V150 M850 152 L862 136 M832 96 H852 M850 40 L862 56"/>
+  </g>
+  <circle cx="905" cy="96" r="40" fill="#FFC53D" stroke="#17251D" stroke-width="6"/>
+
+  <!-- Sendero punteado que se dibuja (máscara animada; pensado sobre field verde) -->
+  <path d="M74 524 C230 478, 390 508, 548 496" fill="none" stroke="#FFF6E3" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 17" mask="url(#senderoMask)"/>
+
+  <!-- Bodeguitas que llegan (izquierda, zona sacrificable en móvil) -->
+  <g>
+    <path d="M44 468 H184 L170 432 H58 Z" fill="#C1272D" stroke="#17251D" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="68" cy="470" r="11" fill="#C1272D" stroke="#17251D" stroke-width="5"/>
+    <circle cx="96" cy="470" r="11" fill="#FFF6E3" stroke="#17251D" stroke-width="5"/>
+    <circle cx="124" cy="470" r="11" fill="#C1272D" stroke="#17251D" stroke-width="5"/>
+    <circle cx="152" cy="470" r="11" fill="#FFF6E3" stroke="#17251D" stroke-width="5"/>
+    <rect x="66" y="480" width="96" height="66" rx="7" fill="#FFF6E3" stroke="#17251D" stroke-width="6"/>
+    <rect x="86" y="500" width="56" height="30" rx="5" fill="#C98A4B" stroke="#17251D" stroke-width="5"/>
+  </g>
+  <g>
+    <path d="M226 422 H338 L328 394 H236 Z" fill="#FFF6E3" stroke="#17251D" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="248" cy="423" r="10" fill="#FFF6E3" stroke="#17251D" stroke-width="5"/>
+    <circle cx="274" cy="423" r="10" fill="#C1272D" stroke="#17251D" stroke-width="5"/>
+    <circle cx="300" cy="423" r="10" fill="#FFF6E3" stroke="#17251D" stroke-width="5"/>
+    <circle cx="324" cy="423" r="10" fill="#C1272D" stroke="#17251D" stroke-width="5"/>
+    <rect x="242" y="432" width="80" height="56" rx="7" fill="#FFF6E3" stroke="#17251D" stroke-width="6"/>
+    <rect x="260" y="449" width="44" height="25" rx="5" fill="#C98A4B" stroke="#17251D" stroke-width="5"/>
+  </g>
+  <g>
+    <path d="M376 380 H464 L457 358 H383 Z" fill="#0A5C36" stroke="#17251D" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="394" cy="381" r="9" fill="#0A5C36" stroke="#17251D" stroke-width="5"/>
+    <circle cx="416" cy="381" r="9" fill="#FFF6E3" stroke="#17251D" stroke-width="5"/>
+    <circle cx="438" cy="381" r="9" fill="#0A5C36" stroke="#17251D" stroke-width="5"/>
+    <circle cx="458" cy="381" r="9" fill="#FFF6E3" stroke="#17251D" stroke-width="5"/>
+    <rect x="388" y="389" width="64" height="46" rx="6" fill="#FFF6E3" stroke="#17251D" stroke-width="6"/>
+  </g>
+  <g class="plus" stroke="#FFC53D" stroke-width="8" stroke-linecap="round">
+    <path d="M196 468 V496 M182 482 H210"/>
+  </g>
+  <g class="plus" stroke="#FFC53D" stroke-width="8" stroke-linecap="round" style="animation-delay:1.1s">
+    <path d="M356 424 V450 M343 437 H369"/>
+  </g>
+  <g class="plus" stroke="#FFC53D" stroke-width="8" stroke-linecap="round" style="animation-delay:1.25s">
+    <path d="M484 398 V422 M472 410 H496"/>
+  </g>
+
+  <!-- Puesto principal (ocupación del tercio derecho) -->
+  <rect x="588" y="216" width="16" height="344" rx="7" fill="#8A5A2B" stroke="#17251D" stroke-width="6"/>
+  <rect x="892" y="216" width="16" height="344" rx="7" fill="#8A5A2B" stroke="#17251D" stroke-width="6"/>
+  <path d="M548 148 H948 V192 a26 26 0 0 1 -52 0 a26 26 0 0 1 -52 0 a26 26 0 0 1 -52 0 a26 26 0 0 1 -52 0 a26 26 0 0 1 -52 0 a26 26 0 0 1 -52 0 a26 26 0 0 1 -52 0 a26 26 0 0 1 -52 0 Z" fill="#FFF6E3" stroke="#17251D" stroke-width="6" stroke-linejoin="round"/>
+  <g clip-path="url(#toldoClip3)">
+    <rect x="652" y="148" width="52" height="70" fill="#C1272D"/>
+    <rect x="756" y="148" width="52" height="70" fill="#C1272D"/>
+    <rect x="860" y="148" width="52" height="70" fill="#C1272D"/>
+  </g>
+
+  <!-- Vendedor: torso tras el mostrador, cabeza despejada sobre las cajas -->
+  <path d="M632 472 L642 438 Q672 424 702 438 L712 472 Z" fill="#0A5C36" stroke="#17251D" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="662" y="400" width="20" height="40" fill="#F2C49B" stroke="#17251D" stroke-width="5"/>
+  <circle cx="672" cy="382" r="25" fill="#F2C49B" stroke="#17251D" stroke-width="6"/>
+  <path d="M648 374 a25 25 0 0 1 48 0 l-4 5 h-40 Z" fill="#17251D"/>
+
+  <!-- Mostrador -->
+  <rect x="572" y="472" width="356" height="88" rx="10" fill="#C98A4B" stroke="#17251D" stroke-width="6"/>
+  <path d="M572 502 H928 M572 532 H928" stroke="#17251D" stroke-width="4" opacity="0.45"/>
+  <!-- Caja de mercadería a la izquierda del vendedor (no tapa su cara) -->
+  <rect x="596" y="420" width="86" height="52" rx="7" fill="#D9A05B" stroke="#17251D" stroke-width="6"/>
+  <path d="M596 446 H682" stroke="#17251D" stroke-width="4" opacity="0.5"/>
+
+  <!-- Cuerdas -->
+  <path d="M563 218 L563 254 M713 218 L713 288 M838 218 L838 340" stroke="#FFF6E3" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Etiquetas que caen a su sitio y quedan (sin flecha sobre los textos) -->
+  <g class="tag-fall tag-1">
+    <g transform="rotate(-5 620 291)">
+      <rect x="545" y="252" width="150" height="78" rx="14" fill="#FFF6E3" stroke="#17251D" stroke-width="7"/>
+      <circle cx="563" cy="268" r="7" fill="#0A5C36"/>
+      <text x="628" y="306" text-anchor="middle" font-family="Anton, 'Archivo Black', Arial, sans-serif" font-size="36" fill="#17251D">S/52</text>
+    </g>
+  </g>
+  <g class="tag-fall tag-2">
+    <g transform="rotate(-2 770 325)">
+      <rect x="695" y="286" width="150" height="78" rx="14" fill="#FFF6E3" stroke="#17251D" stroke-width="7"/>
+      <circle cx="713" cy="302" r="7" fill="#0A5C36"/>
+      <text x="778" y="340" text-anchor="middle" font-family="Anton, 'Archivo Black', Arial, sans-serif" font-size="36" fill="#17251D">S/46</text>
+    </g>
+  </g>
+  <g class="tag-fall tag-3">
+    <g transform="rotate(4 895 377)">
+      <rect x="820" y="338" width="150" height="78" rx="14" fill="#FFC53D" stroke="#17251D" stroke-width="7"/>
+      <circle cx="838" cy="354" r="7" fill="#0A5C36"/>
+      <text x="903" y="392" text-anchor="middle" font-family="Anton, 'Archivo Black', Arial, sans-serif" font-size="36" fill="#17251D">S/41</text>
+    </g>
+  </g>
+
+  <!-- Bodeguera completa recibiendo su caja (derecha, sin amputar) -->
+  <path d="M902 560 L914 488 Q940 472 966 488 L978 560 Z" fill="#E4572E" stroke="#17251D" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="932" y="464" width="16" height="28" fill="#F2C49B" stroke="#17251D" stroke-width="5"/>
+  <circle cx="940" cy="446" r="24" fill="#F2C49B" stroke="#17251D" stroke-width="6"/>
+  <path d="M917 438 a24 24 0 0 1 46 0 l-4 5 h-38 Z" fill="#17251D"/>
+  <path d="M918 496 L896 508 M962 496 L940 512" stroke="#17251D" stroke-width="10" stroke-linecap="round"/>
+  <rect x="804" y="478" width="110" height="64" rx="8" fill="#D9A05B" stroke="#17251D" stroke-width="6"/>
+  <path d="M804 502 H914 M859 478 V542" stroke="#17251D" stroke-width="4" opacity="0.5"/>
+
+  <!-- Suelo -->
+  <path d="M24 578 H976" stroke="#FFF6E3" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 20"/>
+</svg>
