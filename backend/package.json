@@ -1,0 +1,21 @@
+{
+  "name": "ofelta-backend",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "scripts": {
+    "start": "node --experimental-strip-types server.ts --hackathon",
+    "dev": "npm start",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint server.ts",
+    "test:testnet": "node --experimental-strip-types --test integration.test.ts"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "16.4.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "oxlint": "^1.97.0",
+    "typescript": "^5.9.3"
+  }
+}
