@@ -1,0 +1,285 @@
+/*
+ * OFELTA — componentes v3 (clases of-*)
+ * Derivados 1:1 de frontend/src/styles/app.css actual (.btn-primary, .card,
+ * .price-hero, .dots, .tier-item, .alert-*, .success-check, .v2-stamp...).
+ * Este archivo NO lo importa hoy la app: es la fuente canónica que el
+ * agente principal integrará renombrando clases. Hasta entonces, preview.html
+ * es su consumidor de referencia. Cada componente documenta anatomía,
+ * estados y microcopy exacta en comentarios.
+ *
+ * Requiere tokens.css (design/tokens.css) cargado antes.
+ */
+
+/* ---------- Base / foco ---------- */
+.of-focusable:focus-visible,
+.of-btn-primary:focus-visible,
+.of-btn-amber:focus-visible,
+.of-btn-ghost:focus-visible,
+.of-btn-outline-paper:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* ---------- Botón primario de app (verde mercado) ----------
+ * Anatomía: alto 64px (--touch-primary), padding-x 24px, radio full,
+ * texto Nunito 20px/900 centrado, sombra dura 0 4px que se hunde a 1px.
+ * Estados: hover market-dark · active translateY(3px)+sombra 1px ·
+ * disabled opacity .55 + cursor wait (durante guardado, NO re-tocar).
+ * Microcopy: "Guardar mi plaza" / cargando "Guardando…" /
+ * ya con cuenta "Confirmar con tu huella". Nunca "Confirmar transacción". */
+.of-btn-primary {
+  min-height: var(--touch-primary);
+  padding: 14px var(--space-6);
+  border: 0; border-radius: var(--radius-full);
+  background: var(--color-market); color: var(--color-white);
+  font-family: var(--font-sans); font-size: 20px; font-weight: var(--weight-black);
+  line-height: 1.15; text-align: center;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-3);
+  box-shadow: var(--shadow-primary);
+  transition: transform var(--motion-fast), box-shadow var(--motion-fast), background var(--motion-fast);
+  text-decoration: none; cursor: pointer;
+}
+.of-btn-primary:hover { background: var(--color-market-dark); }
+.of-btn-primary:active { transform: translateY(3px); box-shadow: var(--shadow-primary-active); }
+.of-btn-primary:disabled { opacity: 0.55; cursor: wait; transform: none; }
+.of-btn-primary.is-block { width: 100%; }
+.of-btn-primary.is-small { min-height: var(--touch-min); font-size: var(--text-small); padding: 0 var(--space-4); }
+
+/* ---------- Botón ámbar (hero sobre field) ----------
+ * Anatomía: alto 64px en hero (--touch-primary vía .is-big), 52px en nav,
+ * fondo amber, texto ink 21px/900, sombra de etiqueta de tinta que se
+ * desplaza al presionar (translate 2px,2px + sombra 2px).
+ * Microcopy: "Guardar mi plaza →" / nav "Guardar mi plaza". */
+.of-btn-amber {
+  min-height: 52px; padding: 0 var(--space-5);
+  border: 0; border-radius: var(--radius-full);
+  background: var(--color-amber); color: var(--color-ink);
+  font-family: var(--font-sans); font-size: 18px; font-weight: var(--weight-black);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  box-shadow: var(--shadow-tag); cursor: pointer; text-decoration: none;
+  transition: transform var(--motion-fast), box-shadow var(--motion-fast), background var(--motion-fast);
+}
+.of-btn-amber:hover { background: #ffd35e; }
+.of-btn-amber:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 0 rgba(23, 37, 29, 0.9); }
+.of-btn-amber.is-big { min-height: var(--touch-primary); padding: 0 var(--space-6); font-size: 21px; }
+
+/* ---------- Botón outline sobre field + ghost sobre claro ----------
+ * Outline-paper: borde papel 3px, texto papel 19px/900, alto 64px (hero).
+ * Ghost: borde ink 2px, texto ink 18px/800, alto 48px (--touch-min).
+ * Ghost bloque = "Salir sin guardar" / "Ver el pedido" (salida siempre visible). */
+.of-btn-outline-paper {
+  min-height: var(--touch-primary); padding: 0 var(--space-6);
+  border: 3px solid var(--color-paper); border-radius: var(--radius-full);
+  background: transparent; color: var(--color-paper);
+  font-family: var(--font-sans); font-size: 19px; font-weight: var(--weight-black);
+  display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
+}
+.of-btn-outline-paper:hover { background: rgba(255, 246, 227, 0.14); }
+.of-btn-ghost {
+  min-height: var(--touch-min); padding: 0 var(--space-5);
+  border: 2px solid var(--color-ink); border-radius: var(--radius-full);
+  background: transparent; color: var(--color-ink);
+  font-family: var(--font-sans); font-size: var(--text-body); font-weight: var(--weight-extrabold);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  text-decoration: none; cursor: pointer;
+}
+.of-btn-ghost.is-block { width: 100%; }
+
+/* ---------- Precio héroe (app y demo landing) ----------
+ * Anatomía: Nunito 900 tabular, 56px base (--text-price-hero), clamp a 72px en demo desktop.
+ * Color: --color-price SOLO porque ≥24px (AA large). El tachado va en ink-soft 24px/800.
+ * Microcopy vecina: etiqueta mono "Pedido de hoy · Aceite 1L, caja x12" encima;
+ * debajo, estado "Entraron 15 bodegas · Faltan 5 para S/41". */
+.of-price-hero {
+  font-family: var(--font-sans); font-weight: var(--weight-black);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--text-price-hero); line-height: 1.05;
+  color: var(--color-price); margin: var(--space-1) 0;
+}
+.of-price-hero.is-demo { font-size: clamp(48px, 6vw, 72px); }
+.of-price-was {
+  font-size: 24px; font-weight: var(--weight-extrabold);
+  color: var(--color-ink-soft); text-decoration: line-through;
+  margin-left: var(--space-2); font-variant-numeric: tabular-nums;
+}
+.of-price-label {
+  font-weight: var(--weight-extrabold); color: var(--color-ink-soft);
+  font-size: var(--text-small); margin: 0;
+}
+
+/* ---------- Etiqueta de precio (tag de cartón) ----------
+ * Anatomía: cartón blanco/paper, borde ink 3px, radio 12px, sombra de tinta
+ * desplazada 4px, argolla superior centrada (14px con borde ink).
+ * Giro de afiche: -3°..3° solo en landing; en app, 0° (sin mareo).
+ * Variante final ámbar para el precio alcanzado (S/41), nunca para el inicial. */
+.of-price-tag {
+  position: relative; display: inline-block;
+  background: var(--color-white); border: 3px solid var(--color-ink);
+  border-radius: var(--radius-tag); box-shadow: var(--shadow-tag);
+  padding: 28px 40px 22px; text-align: center; min-width: 240px;
+}
+.of-price-tag::before {
+  content: ""; position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--color-paper); border: 3px solid var(--color-ink);
+}
+.of-price-tag__amount {
+  display: block; font-size: 64px; font-weight: var(--weight-black); line-height: 1;
+  color: var(--color-price-dark); font-variant-numeric: tabular-nums;
+}
+.of-price-tag__label {
+  display: block; margin-top: 8px;
+  font-family: var(--font-mono); font-size: 14px; font-weight: 700;
+  letter-spacing: var(--tracking-label); color: var(--color-ink-soft);
+  text-transform: uppercase;
+}
+.of-price-tag.is-final { background: var(--color-amber); }
+.of-price-tag.is-final .of-price-tag__amount { color: var(--color-ink); }
+
+/* ---------- Sello circular ----------
+ * Anatomía: disco 118px (96px móvil), borde dashed ink 3px, fondo ámbar,
+ * texto mono 14px centrado en 2 líneas, giro -6° fijo, sombra de etiqueta.
+ * Entrada: escala .92→1 + giro -10°→-6° con --ease-settle (reduced-motion: estático).
+ * Copys válidos: "SE JUNTÓ / 32 BODEGAS", "FALTAN / 4 BODEGAS". Nunca más de 2 líneas. */
+.of-stamp {
+  width: 118px; height: 118px; border-radius: 50%;
+  background: var(--color-amber); color: var(--color-ink);
+  border: 3px dashed var(--color-ink);
+  display: grid; place-items: center; text-align: center;
+  font-family: var(--font-mono); font-size: 14px; font-weight: 700;
+  letter-spacing: 0.08em; line-height: 1.35;
+  transform: rotate(-6deg); box-shadow: var(--shadow-tag);
+}
+@media (max-width: 640px) { .of-stamp { width: 96px; height: 96px; font-size: 11px; } }
+
+/* ---------- Dots de progreso ("faltan X bodegas") ----------
+ * Anatomía: punto 16px, borde market 2px, relleno = bodega dentro.
+ * Siempre acompañado de texto (Nielsen #1): "Entraron 15 · Faltan 5 para S/41".
+ * El conteo anima con --dur-count; en reduced-motion salta al valor final. */
+.of-dots { display: flex; gap: 6px; flex-wrap: wrap; margin: var(--space-3) 0 var(--space-2); }
+.of-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--color-market); background: transparent; }
+.of-dot.is-on { background: var(--color-market); }
+
+/* ---------- Lista de tramos (tier-list) ----------
+ * Anatomía: fila cream con borde sand 2px, radio 16px, padding 12px 16px;
+ * precio a la derecha 23px tabular. Alcanzado: borde market + fondo tint
+ * + precio en price-dark. Texto izquierdo: "Desde 10 bodegas · S/46 / caja". */
+.of-tier-list { display: grid; gap: 8px; margin: var(--space-3) 0 var(--space-5); }
+.of-tier-item {
+  display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3);
+  background: var(--color-cream); border: 2px solid var(--color-sand);
+  border-radius: var(--radius-md); padding: 12px 16px; font-weight: var(--weight-extrabold);
+}
+.of-tier-item strong { font-size: 23px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.of-tier-item.is-reached { border-color: var(--color-market); background: var(--color-market-tint); }
+.of-tier-item.is-reached strong { color: var(--color-price-dark); }
+
+/* ---------- Tarjeta de pedido / tarjeta general ----------
+ * Anatomía: fondo white, borde sand 2px, radio 20px, sombra-papel 0 2px,
+ * padding 28px (20px en móvil chico). Una tarjeta = un paso (cuenta,
+ * pedido, confirmar, mis pedidos). Nunca dos acciones primarias dentro. */
+.of-card {
+  background: var(--color-white); border: 2px solid var(--color-sand);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-card); padding: 28px;
+}
+@media (max-width: 480px) { .of-card { padding: 20px; } }
+
+/* ---------- Sheet de confirmación (lectura de vuelta) ----------
+ * Anatomía: hoja inferior radio-top 28px, sombra-sheet; bloque readback
+ * cream con bodega + producto + monto grande 26px; acciones apiladas:
+ * primario 64px y ghost "Salir sin guardar" siempre visible.
+ * Microcopy de cierre: "Tu plata no se mueve hasta que confirmes." */
+.of-sheet {
+  background: var(--color-white); border-top: 3px solid var(--color-ink);
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  box-shadow: var(--shadow-sheet); padding: var(--space-6) var(--space-5) var(--space-8);
+}
+.of-readback {
+  background: var(--color-cream); border-radius: var(--radius-md);
+  padding: var(--space-4); font-weight: var(--weight-extrabold); margin-bottom: var(--space-4);
+}
+.of-readback .of-readback__big { font-size: 26px; font-variant-numeric: tabular-nums; }
+
+/* ---------- Avisos y estados (familias semánticas) ----------
+ * Regla: fondo tint + texto ink de la familia + ícono/texto. Nunca color solo.
+ * Chip de estado de cuenta/pedido: alto ≥40px en panel; en app bodeguero,
+ * el estado va en frase de 20px/900 dentro de la tarjeta, no solo en chip. */
+.of-alert-error {
+  background: var(--state-failed-bg); color: var(--state-failed-ink);
+  border-radius: var(--radius-md); padding: var(--space-4);
+  font-weight: var(--weight-extrabold); margin-bottom: var(--space-4);
+}
+.of-alert-warn {
+  background: var(--state-progress-bg); color: var(--state-progress-ink);
+  border-radius: var(--radius-md); padding: var(--space-4);
+  font-weight: var(--weight-extrabold); margin-bottom: var(--space-4);
+}
+.of-chip-state {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px; border-radius: var(--radius-full);
+  font-size: var(--text-small); font-weight: var(--weight-extrabold);
+}
+.of-chip-state.is-saved { background: var(--state-saved-bg); color: var(--state-saved-ink); }
+.of-chip-state.is-progress { background: var(--state-progress-bg); color: var(--state-progress-ink); }
+.of-chip-state.is-done { background: var(--state-done-bg); color: var(--state-done-ink); }
+.of-chip-state.is-refund { background: var(--state-refund-bg); color: var(--state-refund-ink); }
+.of-chip-state.is-failed { background: var(--state-failed-bg); color: var(--state-failed-ink); }
+
+/* ---------- Éxito / vacío ----------
+ * Éxito: check 96px verde + frase de estado completa (20px/900) debajo.
+ * Vacío: texto centrado ink-soft 17px con padding 16px; jamás pantalla en blanco. */
+.of-success { display: grid; place-items: center; padding: var(--space-4) 0; text-align: center; }
+.of-success p { font-weight: var(--weight-black); font-size: 20px; margin: var(--space-3) 0 0; }
+.of-empty { text-align: center; padding: var(--space-4) var(--space-2); }
+
+/* ---------- Cantidad (stepper) ----------
+ * Botones circulares 64px con borde ink 2px (targets ≥48px holgados),
+ * número 34px tabular entre ambos. Etiquetas aria-label obligatorias
+ * ("Quitar una caja" / "Agregar una caja"): el signo solo no basta. */
+.of-qty { display: flex; align-items: center; gap: var(--space-3); }
+.of-qty__btn {
+  width: 64px; height: 64px; border-radius: 50%;
+  border: 2px solid var(--color-ink); background: var(--color-white);
+  font-size: 30px; font-weight: var(--weight-black);
+  display: grid; place-items: center; cursor: pointer;
+}
+.of-qty__btn:active { background: var(--color-cream); }
+.of-qty__num { font-size: 34px; font-weight: var(--weight-black); font-variant-numeric: tabular-nums; min-width: 64px; text-align: center; }
+
+/* ---------- Campo de texto (nombre de bodega) ----------
+ * Alto 64px, borde sand 2px (ink al foco), radio 16px, texto 20px/700.
+ * Label siempre visible arriba (17px/900), nunca placeholder como única etiqueta. */
+.of-field__label { display: block; font-weight: var(--weight-black); margin-bottom: var(--space-2); }
+.of-input {
+  width: 100%; min-height: 64px;
+  border: 2px solid var(--color-sand); border-radius: var(--radius-md);
+  background: var(--color-white); color: var(--color-ink);
+  font-family: inherit; font-size: 20px; font-weight: var(--weight-bold);
+  padding: 0 var(--space-4);
+}
+.of-input:focus { border-color: var(--color-ink); }
+
+/* ---------- Fila de pedido / avatar ----------
+ * Avatar circular 48px con inicial (fondo tint, inicial market-dark 20px/900),
+ * nombre de bodega 18-20px/800; el estado va en texto al lado, no en el avatar. */
+.of-order-row { display: flex; align-items: center; gap: var(--space-3); min-height: var(--touch-row); padding: 10px 0; border-top: 2px solid var(--color-sand); }
+.of-avatar {
+  width: 48px; height: 48px; border-radius: 50%; flex: 0 0 auto;
+  background: var(--color-market-tint); color: var(--color-market-dark);
+  display: grid; place-items: center; font-weight: var(--weight-black); font-size: 20px;
+}
+
+/* ---------- Festón del toldo (divisor) y panel técnico ----------
+ * Festón: patrón de semicírculos en color plano (sin gradiente de color).
+ * Dev-panel: SOLO demo — mono 13px, borde dashed; prohibido en producción bodeguero. */
+.of-scallop {
+  height: 24px;
+  background-image: radial-gradient(circle at 12px -4px, transparent 14px, currentColor 15px);
+  background-size: 48px 24px; background-repeat: repeat-x;
+}
+.of-dev-panel {
+  font-family: var(--font-mono); font-size: 13px; line-height: 1.6;
+  border: 2px dashed var(--color-sand); border-radius: var(--radius-md);
+  padding: var(--space-4); color: var(--color-ink-soft); background: var(--color-white);
+  word-break: break-all;
+}

@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OFELTA v2.5 — Mock marketplace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fff6e3; --cream:#ffefc9; --sand:#ead9ae; --ink:#17251d; --ink-soft:#3d4a42;
+    --field:#0a5c36; --deep:#084c2c; --market:#146b45; --market-dark:#0b4a2f;
+    --amber:#ffc53d; --price:#b33e08; --white:#ffffff; --tint:#dce8dd; --warn-tint:#fef3c7; --warn-ink:#7a4a00;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:Nunito,system-ui,sans-serif}
+  .page{max-width:1280px;margin:0 auto;padding:34px 22px 80px}
+  .mock-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:6px}
+  .mock-head h1{font-family:Anton,Arial,sans-serif;font-size:34px;letter-spacing:.02em;margin:0;text-transform:uppercase}
+  .mock-head .tag{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.12em;background:var(--amber);border:2px solid var(--ink);border-radius:999px;padding:5px 12px}
+  .mock-sub{color:var(--ink-soft);font-size:17px;margin:4px 0 26px;max-width:62em}
+  .frame-label{font-family:"IBM Plex Mono",monospace;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--price);margin:34px 0 12px}
+  .frame{border:3px solid var(--ink);border-radius:24px;overflow:hidden;background:var(--paper);box-shadow:10px 10px 0 rgba(8,40,24,.18)}
+  /* ---------- Desktop shell ---------- */
+  .shell{display:grid;grid-template-columns:238px 1fr;min-height:640px}
+  .side{background:var(--deep);color:var(--paper);padding:24px 18px;display:flex;flex-direction:column;gap:6px}
+  .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;border-bottom:3px solid rgba(255,246,227,.18);margin-bottom:14px}
+  .brand .mark{width:40px;height:40px;border-radius:10px;background:var(--amber);display:grid;place-items:center;font-family:Anton,sans-serif;color:var(--ink);font-size:20px;border:2px solid var(--paper)}
+  .brand .word{font-family:Anton,sans-serif;font-size:26px;letter-spacing:.03em}
+  .brand .word span{color:var(--amber)}
+  .nav-item{display:flex;align-items:center;gap:11px;padding:13px 14px;border-radius:999px;font-weight:800;font-size:16px;color:rgba(255,246,227,.88);text-decoration:none}
+  .nav-item svg{flex:0 0 auto}
+  .nav-item:hover{background:rgba(255,246,227,.12);color:#fff}
+  .nav-item.on{background:var(--amber);color:var(--ink)}
+  .nav-item .count{margin-left:auto;background:var(--amber);color:var(--ink);font-size:12px;font-weight:900;min-width:24px;height:24px;border-radius:999px;display:grid;place-items:center;padding:0 7px}
+  .nav-item.on .count{background:var(--ink);color:var(--amber)}
+  .side-card{margin-top:auto;background:rgba(255,246,227,.1);border:2px solid rgba(255,246,227,.3);border-radius:16px;padding:14px}
+  .side-card strong{display:block;font-size:15px}
+  .side-card p{margin:3px 0 0;font-size:13px;color:rgba(255,246,227,.8)}
+  .main{padding:24px 28px 30px;min-width:0}
+  .topbar{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+  .search{flex:1;display:flex;align-items:center;gap:10px;background:var(--white);border:2px solid var(--sand);border-radius:999px;padding:12px 18px;color:var(--ink-soft);font-size:15px;font-weight:700}
+  .zone{font-weight:900;font-size:14px;background:var(--tint);color:var(--market-dark);border:2px solid var(--market-dark);border-radius:999px;padding:9px 14px;white-space:nowrap}
+  .h-title{font-family:Anton,sans-serif;font-size:40px;text-transform:uppercase;letter-spacing:.01em;margin:2px 0 4px}
+  .h-sub{color:var(--ink-soft);font-size:17px;margin:0 0 16px}
+  .chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+  .chip{font-weight:900;font-size:14px;border:2px solid var(--ink);background:var(--white);border-radius:999px;padding:8px 16px}
+  .chip.on{background:var(--ink);color:var(--paper)}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--white);border:2px solid var(--ink);border-radius:20px;overflow:hidden;box-shadow:0 4px 0 var(--sand);display:flex;flex-direction:column;transition:transform .18s ease, box-shadow .18s ease}
+  .card:hover{transform:translateY(-3px);box-shadow:0 8px 0 var(--sand)}
+  .visual{height:126px;display:grid;place-items:center;border-bottom:2px dashed var(--sand)}
+  .visual.v1{background:#ffedcb}.visual.v2{background:#dcefe4}.visual.v3{background:#e3ecfd}
+  .dist{font-family:"IBM Plex Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--price);padding:14px 18px 0}
+  .card h3{margin:3px 18px 8px;font-size:21px;line-height:1.2}
+  .price-row{display:flex;align-items:baseline;gap:10px;padding:0 18px}
+  .price{font-size:32px;font-weight:900;color:var(--price);font-variant-numeric:tabular-nums}
+  .was{font-weight:800;color:var(--ink-soft);text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:var(--price)}
+  .per{font-size:14px;font-weight:800;color:var(--ink-soft)}
+  .save{margin:2px 18px 0;font-size:14px;font-weight:800;color:var(--market-dark)}
+  .slots{padding:12px 18px 0}
+  .track{height:12px;border:2px solid var(--ink);border-radius:999px;background:var(--cream);overflow:hidden}
+  .fill{height:100%;background:var(--market);border-radius:999px;transition:width .5s ease}
+  .slots p{margin:14px 0 0;font-size:14px;font-weight:800}
+  .slots p .warn{color:var(--warn-ink);background:var(--warn-tint);border-radius:999px;padding:2px 10px;white-space:nowrap}
+  .meta{display:flex;justify-content:space-between;gap:10px;margin:16px 18px 0;padding:14px 0 18px;border-top:2px dashed var(--sand);font-size:13px;font-weight:800;color:var(--ink-soft)}
+  .cta{margin:16px 18px 18px;margin-top:auto}
+  .btn{width:100%;min-height:54px;border-radius:999px;border:2px solid var(--market-dark);background:var(--market);color:#fff;font-family:inherit;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 #07301f;transition:transform .12s ease, background .12s ease}
+  .btn:hover{background:var(--market-dark)}
+  .btn:active{transform:translateY(3px);box-shadow:none}
+  /* ---------- Sala en cola ---------- */
+  .sala{margin-top:22px;background:var(--cream);border:3px dashed var(--ink);border-radius:22px;padding:24px 26px}
+  .sala-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .sala-head h3{margin:0;font-size:24px}
+  .pill{font-weight:900;font-size:14px;border:2px solid var(--ink);border-radius:999px;padding:7px 14px;background:var(--warn-tint);color:var(--warn-ink)}
+  .pill.done{background:var(--tint);color:var(--market-dark)}
+  .sala-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;margin-top:16px}
+  .slot-row{display:flex;flex-wrap:wrap;gap:9px}
+  .slot{width:52px;height:52px;border-radius:50%;border:2.5px dashed var(--sand);background:var(--white);display:grid;place-items:center;font-weight:900;font-size:13px;color:var(--ink-soft);transition:transform .25s ease, background .25s ease}
+  .slot.on{border:2.5px solid var(--market-dark);background:var(--market);color:#fff;transform:scale(1.06)}
+  .slot.you{background:var(--amber);color:var(--ink);border-color:var(--ink)}
+  .toast{min-height:30px;margin-top:14px;font-weight:900;font-size:16px;color:var(--market-dark);opacity:0;transition:opacity .3s ease}
+  .toast.show{opacity:1}
+  .fact{background:var(--white);border:2px solid var(--sand);border-radius:16px;padding:16px}
+  .fact p{margin:0 0 8px;font-size:15px}
+  .fact p:last-child{margin-bottom:0}
+  .fact strong{color:var(--market-dark)}
+  .hint{font-size:14px;color:var(--ink-soft);margin:12px 2px 0}
+  /* ---------- Mobile PWA ---------- */
+  .phone-wrap{display:flex;gap:34px;align-items:flex-start;flex-wrap:wrap}
+  .phone{width:390px;max-width:100%;border:3px solid var(--ink);border-radius:38px;overflow:hidden;background:var(--paper);box-shadow:8px 8px 0 rgba(8,40,24,.18);flex:0 0 auto}
+  .p-head{background:var(--deep);color:var(--paper);padding:16px 18px;display:flex;align-items:center;justify-content:space-between}
+  .p-head .word{font-family:Anton,sans-serif;font-size:23px}.p-head .word span{color:var(--amber)}
+  .p-chip{font-size:12px;font-weight:900;background:var(--amber);color:var(--ink);border-radius:999px;padding:6px 11px}
+  .p-body{padding:16px}
+  .p-body h3{font-family:Anton,sans-serif;text-transform:uppercase;font-size:26px;margin:2px 0 3px}
+  .p-body .h-sub{margin-bottom:12px}
+  .p-card{background:var(--white);border:2px solid var(--ink);border-radius:18px;overflow:hidden;margin-bottom:14px;box-shadow:0 3px 0 var(--sand)}
+  .p-card .visual{height:96px}
+  .p-nav{display:flex;background:var(--deep);padding:9px 10px calc(10px + env(safe-area-inset-bottom))}
+  .p-nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:rgba(255,246,227,.85);text-decoration:none;font-weight:800;font-size:12px;padding:7px 4px;border-radius:14px}
+  .p-nav a.on{background:var(--amber);color:var(--ink)}
+  .notes{flex:1;min-width:260px;background:var(--white);border:2px solid var(--sand);border-radius:18px;padding:20px}
+  .notes h3{margin:0 0 10px;font-size:20px}
+  .notes li{margin-bottom:8px;font-size:15px;line-height:1.45}
+  @media (max-width:1080px){
+    .shell{grid-template-columns:1fr}
+    .side{flex-direction:row;flex-wrap:wrap;align-items:center}
+    .side-card{display:none}
+    .cards{grid-template-columns:1fr 1fr}
+    .sala-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:680px){ .cards{grid-template-columns:1fr} .h-title{font-size:32px} }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="mock-head">
+    <h1>OFELTA v2.5</h1><span class="tag">MOCK PARA REVISIÓN</span>
+  </div>
+  <p class="mock-sub">Marketplace de colectas. Pulsa <strong>"Unirme a esta oferta"</strong> en cualquier tarjeta para ver la sala «en cola»: a los 3 segundos eres parte, y desde el segundo 6 entra una bodeguera por segundo hasta juntar el pedido.</p>
+
+  <p class="frame-label">Desktop — Marketplace</p>
+  <div class="frame">
+    <div class="shell">
+      <aside class="side">
+        <div class="brand"><span class="mark">O</span><span class="word">OFELT<span>A</span></span></div>
+        <a class="nav-item on" href="#sala"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Ofertas</a>
+        <a class="nav-item" href="#sala"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21 20c0-2.8-1.9-4.5-4.5-4.9"/></svg>Mis colectas<span class="count">1</span></a>
+        <a class="nav-item" href="#sala"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>Mis pedidos</a>
+        <a class="nav-item" href="#sala"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>Mi cuenta</a>
+        <div class="side-card"><strong>Bodega Quispe</strong><p>Cuenta con huella ✓<br>Zona norte · Grupo 4</p></div>
+      </aside>
+      <main class="main">
+        <div class="topbar">
+          <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Buscar productos, marcas, distribuidoras…</div>
+          <span class="zone">Zona norte</span>
+        </div>
+        <h2 class="h-title">Ofertas de hoy</h2>
+        <p class="h-sub">Júntate con otras bodegas y paga menos por caja. Sin fiado, sin perseguir a nadie.</p>
+        <div class="chips"><span class="chip on">Todo</span><span class="chip">Abarrotes</span><span class="chip">Bebidas</span><span class="chip">Conservas</span></div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="visual v1">
+              <svg width="96" height="96" viewBox="0 0 120 120" aria-hidden="true"><path d="M52 14h16v10l10 12v62a8 8 0 0 1-8 8H50a8 8 0 0 1-8-8V36l10-12z" fill="#f28c28" stroke="#17251d" stroke-width="4" stroke-linejoin="round"/><rect x="50" y="6" width="20" height="10" rx="3" fill="#17251d"/><rect x="44" y="52" width="32" height="34" rx="4" fill="#fff6e3" stroke="#17251d" stroke-width="3"/><text x="60" y="66" text-anchor="middle" font-family="Anton,sans-serif" font-size="11" fill="#17251d">ACEITE</text><text x="60" y="80" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="900" font-size="11" fill="#b33e08">1L x12</text></svg>
+            </div>
+            <p class="dist">Distribuidora Andina</p>
+            <h3>Aceite 1L · caja x12</h3>
+            <div class="price-row"><span class="price">S/41</span><span class="was">S/52</span><span class="per">/ caja</span></div>
+            <p class="save">Al juntarse: ahorras S/11 por caja</p>
+            <div class="slots"><div class="track"><div class="fill" style="width:60%"></div></div><p>3 de 5 bodegas <span class="warn">Faltan 2</span></p></div>
+            <div class="meta"><span>Cierra en 2 días</span></div>
+            <div class="cta"><button class="btn join-btn" data-product="Aceite 1L · caja x12" data-dist="Distribuidora Andina" data-current="3" data-target="5" data-price="S/41" data-save="S/11 por caja">Unirme a esta oferta</button></div>
+          </article>
+
+          <article class="card">
+            <div class="visual v2">
+              <svg width="96" height="96" viewBox="0 0 120 120" aria-hidden="true"><path d="M50 12h20v8l5 8v70a10 10 0 0 1-10 10h-10a10 10 0 0 1-10-10V28l5-8z" fill="#7fc8e8" stroke="#17251d" stroke-width="4" stroke-linejoin="round"/><path d="M45 44h30M45 58h30M45 72h30" stroke="#17251d" stroke-width="3" stroke-linecap="round"/><rect x="44" y="80" width="32" height="20" rx="4" fill="#fff6e3" stroke="#17251d" stroke-width="3"/><text x="60" y="95" text-anchor="middle" font-family="Anton,sans-serif" font-size="11" fill="#17251d">AGUA 3L</text></svg>
+            </div>
+            <p class="dist">Distribuidora del Pacífico</p>
+            <h3>Agua 3L · pack x6</h3>
+            <div class="price-row"><span class="price">S/31</span><span class="was">S/38</span><span class="per">/ pack</span></div>
+            <p class="save">Al juntarse: ahorras S/7 por pack</p>
+            <div class="slots"><div class="track"><div class="fill" style="width:70%"></div></div><p>7 de 10 bodegas <span class="warn">Faltan 3</span></p></div>
+            <div class="meta"><span>Cierra en 4 días</span></div>
+            <div class="cta"><button class="btn join-btn" data-product="Agua 3L · pack x6" data-dist="Distribuidora del Pacífico" data-current="7" data-target="10" data-price="S/31" data-save="S/7 por pack">Unirme a esta oferta</button></div>
+          </article>
+
+          <article class="card">
+            <div class="visual v3">
+              <svg width="104" height="96" viewBox="0 0 130 120" aria-hidden="true"><g stroke="#17251d" stroke-width="4"><rect x="14" y="48" width="34" height="46" rx="6" fill="#e8a317"/><ellipse cx="31" cy="48" rx="17" ry="7" fill="#ffd98a"/><rect x="52" y="34" width="34" height="60" rx="6" fill="#c1272d"/><ellipse cx="69" cy="34" rx="17" ry="7" fill="#ffb3b3"/><rect x="90" y="52" width="30" height="42" rx="6" fill="#146b45"/><ellipse cx="105" cy="52" rx="15" ry="6" fill="#bfe3cf"/></g><text x="69" y="72" text-anchor="middle" font-family="Anton,sans-serif" font-size="12" fill="#fff">PESCADO</text></svg>
+            </div>
+            <p class="dist">Distribuidora Mar Azul</p>
+            <h3>Conserva de pescado · caja x24</h3>
+            <div class="price-row"><span class="price">S/52</span><span class="was">S/64</span><span class="per">/ caja</span></div>
+            <p class="save">Al juntarse: ahorras S/12 por caja</p>
+            <div class="slots"><div class="track"><div class="fill" style="width:25%"></div></div><p>2 de 8 bodegas <span class="warn">Faltan 6</span></p></div>
+            <div class="meta"><span>Cierra mañana 18:00</span></div>
+            <div class="cta"><button class="btn join-btn" data-product="Conserva de pescado · caja x24" data-dist="Distribuidora Mar Azul" data-current="2" data-target="8" data-price="S/52" data-save="S/12 por caja">Unirme a esta oferta</button></div>
+          </article>
+        </div>
+
+        <section class="sala" id="sala" aria-label="Sala de espera de la oferta">
+          <div class="sala-head">
+            <h3 id="sala-title">Tu colecta</h3>
+            <span class="pill" id="sala-pill">Pulsa «Unirme a esta oferta» en una tarjeta para verlo en vivo</span>
+          </div>
+          <div class="sala-grid">
+            <div>
+              <div class="slot-row" id="slot-row"></div>
+              <p class="toast" id="toast" aria-live="polite"></p>
+            </div>
+            <div class="fact">
+              <p><strong>Precio si se junta:</strong> <span id="fact-price">—</span></p>
+              <p><strong>Si no se junta:</strong> tu plata vuelve completa al cierre.</p>
+              <p><strong>Tu pago de hoy</strong> queda guardado en la oferta, no se gasta todavía.</p>
+            </div>
+          </div>
+          <p class="hint">Ritmo de la sala: entras tú → a los 3 s estás dentro → desde el segundo 6 entra una bodeguera por segundo, con aviso, hasta juntar el pedido.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <p class="frame-label">Mobile — PWA (390)</p>
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="p-head"><span class="word">OFELT<span>A</span></span><span class="p-chip">Bodega Quispe ✓</span></div>
+      <div class="p-body">
+        <h3>Ofertas de hoy</h3>
+        <p class="h-sub">Júntate y paga menos por caja.</p>
+        <article class="p-card">
+          <div class="visual v1"><svg width="74" height="74" viewBox="0 0 120 120" aria-hidden="true"><path d="M52 14h16v10l10 12v62a8 8 0 0 1-8 8H50a8 8 0 0 1-8-8V36l10-12z" fill="#f28c28" stroke="#17251d" stroke-width="5" stroke-linejoin="round"/><rect x="44" y="52" width="32" height="34" rx="4" fill="#fff6e3" stroke="#17251d" stroke-width="4"/></svg></div>
+          <p class="dist">Distribuidora Andina</p><h3 style="font-family:Nunito,sans-serif;text-transform:none;font-size:19px;margin:3px 16px 6px">Aceite 1L · caja x12</h3>
+          <div class="price-row"><span class="price" style="font-size:26px">S/41</span><span class="was">S/52</span></div>
+          <div class="slots"><div class="track"><div class="fill" style="width:60%"></div></div><p>3 de 5 bodegas <span class="warn">Faltan 2</span></p></div>
+          <div class="meta"><span>Cierra en 2 días</span></div>
+          <div class="cta"><button class="btn join-btn" data-product="Aceite 1L · caja x12" data-dist="Distribuidora Andina" data-current="3" data-target="5" data-price="S/41" data-save="S/11 por caja">Unirme a esta oferta</button></div>
+        </article>
+        <article class="p-card">
+          <div class="visual v2"><svg width="74" height="74" viewBox="0 0 120 120" aria-hidden="true"><path d="M50 12h20v8l5 8v70a10 10 0 0 1-10 10h-10a10 10 0 0 1-10-10V28l5-8z" fill="#7fc8e8" stroke="#17251d" stroke-width="5" stroke-linejoin="round"/></svg></div>
+          <p class="dist">Distribuidora del Pacífico</p><h3 style="font-family:Nunito,sans-serif;text-transform:none;font-size:19px;margin:3px 16px 6px">Agua 3L · pack x6</h3>
+          <div class="price-row"><span class="price" style="font-size:26px">S/31</span><span class="was">S/38</span></div>
+          <div class="slots"><div class="track"><div class="fill" style="width:70%"></div></div><p>7 de 10 bodegas <span class="warn">Faltan 3</span></p></div>
+          <div class="meta"><span>Cierra en 4 días</span></div>
+          <div class="cta"><button class="btn join-btn" data-product="Agua 3L · pack x6" data-dist="Distribuidora del Pacífico" data-current="7" data-target="10" data-price="S/31" data-save="S/7 por pack">Unirme a esta oferta</button></div>
+        </article>
+      </div>
+      <nav class="p-nav" aria-label="Móvil">
+        <a class="on" href="#sala"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Ofertas</a>
+        <a href="#sala"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/></svg>Mis pedidos</a>
+        <a href="#sala"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>Cuenta</a>
+      </nav>
+    </div>
+    <aside class="notes">
+      <h3>Notas de diseño (mock)</h3>
+      <ul>
+        <li><strong>Desktop:</strong> sidebar fija con Ofertas / Mis colectas / Mis pedidos / Mi cuenta; buscador y zona arriba.</li>
+        <li><strong>Mobile:</strong> tarjetas grandes de un toque, navegación inferior fija, misma oferta sin encoger la de desktop.</li>
+        <li><strong>Respiro:</strong> cada tarjeta separa foto, precio, espacios y cierre; nada de texto pegado.</li>
+        <li><strong>Sala en cola:</strong> los slots se llenan en vivo, uno por segundo desde el segundo 6, con aviso de llegada.</li>
+        <li>Botón de entrada de la landing en v2: <strong>«Ver las ofertas»</strong> → login passkey → este marketplace.</li>
+      </ul>
+    </aside>
+  </div>
+</div>
+<script>
+  var NAMES = ["Bodega Rosa", "Bodega El Sol", "Bodega Mary", "Bodega Tito", "Bodega Luna", "Bodega Pepe", "Bodega Ana", "Bodega Rony", "Bodega Luz", "Bodega Juan"];
+  var salaTitle = document.getElementById("sala-title");
+  var salaPill = document.getElementById("sala-pill");
+  var slotRow = document.getElementById("slot-row");
+  var toast = document.getElementById("toast");
+  var factPrice = document.getElementById("fact-price");
+  var timers = [];
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+  function initialOf(name) { return name.replace("Bodega ", "").charAt(0); }
+  function renderSlots(joined, target, userIndex) {
+    slotRow.innerHTML = "";
+    for (var i = 0; i < target; i++) {
+      var d = document.createElement("div");
+      var on = i < joined;
+      d.className = "slot" + (on ? " on" : "") + (i === userIndex ? " you" : "");
+      if (i === userIndex) d.textContent = "Tú";
+      else if (on) d.textContent = initialOf(NAMES[i] || "Bodega X");
+      else d.textContent = "?";
+      slotRow.appendChild(d);
+    }
+  }
+  function setPill(text, done) {
+    salaPill.textContent = text;
+    salaPill.className = "pill" + (done ? " done" : "");
+  }
+  function showToast(text) {
+    toast.textContent = text;
+    toast.classList.add("show");
+  }
+  function joinOffer(btn) {
+    clearTimers();
+    var current = parseInt(btn.getAttribute("data-current"), 10);
+    var target = parseInt(btn.getAttribute("data-target"), 10);
+    var joined = current + 1;
+    var userIndex = current;
+    salaTitle.textContent = btn.getAttribute("data-product") + " — tu colecta";
+    factPrice.textContent = btn.getAttribute("data-price") + " por caja (" + btn.getAttribute("data-dist") + ")";
+    setPill("Ya eres parte de esta oferta ✓", false);
+    toast.classList.remove("show");
+    renderSlots(joined, target, userIndex);
+    document.getElementById("sala").scrollIntoView({ behavior: "smooth", block: "center" });
+    later(function () {
+      setPill("En cola: estamos juntando a las demás bodegas…", false);
+    }, 3000);
+    function addOne() {
+      if (joined >= target) { finish(); return; }
+      var name = NAMES[joined - 1] || "Una bodega vecina";
+      joined++;
+      renderSlots(joined, target, userIndex);
+      showToast("✓ " + name + " se unió a tu pedido");
+      if (joined < target) { later(addOne, 1000); }
+      else { later(finish, 700); }
+    }
+    function finish() {
+      setPill("¡Se juntó el pedido! ✓", true);
+      showToast("¡Se juntó! Precio final " + btn.getAttribute("data-price") + " para todas.");
+    }
+    later(addOne, 6000);
+    if (joined >= target) { later(finish, 3500); }
+  }
+  var buttons = document.querySelectorAll(".join-btn");
+  for (var i = 0; i < buttons.length; i++) {
+    buttons[i].addEventListener("click", function () { joinOffer(this); });
+  }
+  renderSlots(0, 5, -1);
+</script>
+</body>
+</html>

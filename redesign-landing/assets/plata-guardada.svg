@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-labelledby="title desc">
+  <title id="title">Tu plata guardada en la caja del pedido</title>
+  <desc id="desc">Una caja de mercadería con billetes guarda su dinero bajo un escudo con reloj: la plata solo sale cuando se junta el pedido o vuelve a ti.</desc>
+  <!-- Escudo -->
+  <path d="M240 36 L356 78 V176 C356 256 306 308 240 334 C174 308 124 256 124 176 V78 Z" fill="#0A5C36" stroke="#17251D" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M240 58 L332 92 V174 C332 238 294 280 240 302 C186 280 148 238 148 174 V92 Z" fill="none" stroke="#FFC53D" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Caja con billetes -->
+  <rect x="158" y="196" width="164" height="96" rx="10" fill="#C98A4B" stroke="#17251D" stroke-width="7"/>
+  <path d="M158 228 H322 M158 260 H322" stroke="#17251D" stroke-width="5" opacity="0.5"/>
+  <rect x="178" y="150" width="62" height="52" rx="6" fill="#FFF6E3" stroke="#17251D" stroke-width="6" transform="rotate(-8 209 176)"/>
+  <rect x="243" y="142" width="62" height="52" rx="6" fill="#FFF6E3" stroke="#17251D" stroke-width="6" transform="rotate(7 274 168)"/>
+  <text x="210" y="182" text-anchor="middle" font-family="Anton, 'Archivo Black', Arial, sans-serif" font-size="24" fill="#0A5C36" transform="rotate(-8 209 176)">S/</text>
+  <text x="275" y="174" text-anchor="middle" font-family="Anton, 'Archivo Black', Arial, sans-serif" font-size="24" fill="#0A5C36" transform="rotate(7 274 168)">S/</text>
+  <!-- Reloj-candado (tiempo) -->
+  <circle cx="332" cy="268" r="44" fill="#FFC53D" stroke="#17251D" stroke-width="7"/>
+  <path d="M332 240 V268 L354 280" fill="none" stroke="#17251D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="332" cy="268" r="6" fill="#17251D"/>
+</svg>

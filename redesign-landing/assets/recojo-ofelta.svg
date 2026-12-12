@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-labelledby="title desc">
+  <title id="title">Recoges tu caja en el puesto</title>
+  <desc id="desc">Una bodeguera completa, de pie frente al mostrador, agarra con ambas manos la caja de mercadería que acaba de recibir; el check verde confirma la entrega.</desc>
+  <defs>
+    <clipPath id="toldoClipR2">
+      <path d="M52 84 H428 V120 a23.5 23.5 0 0 1 -47 0 a23.5 23.5 0 0 1 -47 0 a23.5 23.5 0 0 1 -47 0 a23.5 23.5 0 0 1 -47 0 a23.5 23.5 0 0 1 -47 0 a23.5 23.5 0 0 1 -47 0 a23.5 23.5 0 0 1 -47 0 a23.5 23.5 0 0 1 -47 0 Z"/>
+    </clipPath>
+  </defs>
+  <!-- Toldo de franjas con festón -->
+  <path d="M52 84 H428 V120 a23.5 23.5 0 0 1 -47 0 a23.5 23.5 0 0 1 -47 0 a23.5 23.5 0 0 1 -47 0 a23.5 23.5 0 0 1 -47 0 a23.5 23.5 0 0 1 -47 0 a23.5 23.5 0 0 1 -47 0 a23.5 23.5 0 0 1 -47 0 a23.5 23.5 0 0 1 -47 0 Z" fill="#FFF6E3" stroke="#17251D" stroke-width="7" stroke-linejoin="round"/>
+  <g clip-path="url(#toldoClipR2)">
+    <rect x="146" y="84" width="47" height="70" fill="#C1272D"/>
+    <rect x="240" y="84" width="47" height="70" fill="#C1272D"/>
+    <rect x="334" y="84" width="47" height="70" fill="#C1272D"/>
+  </g>
+  <rect x="76" y="120" width="12" height="198" rx="5" fill="#8A5A2B" stroke="#17251D" stroke-width="6"/>
+  <rect x="392" y="120" width="12" height="198" rx="5" fill="#8A5A2B" stroke="#17251D" stroke-width="6"/>
+  <!-- Mostrador -->
+  <rect x="56" y="244" width="368" height="74" rx="10" fill="#C98A4B" stroke="#17251D" stroke-width="7"/>
+  <path d="M56 274 H424" stroke="#17251D" stroke-width="5" opacity="0.45"/>
+  <!-- Bodeguera (frente al mostrador, completa) -->
+  <path d="M336 318 L348 248 Q368 234 388 248 L400 318 Z" fill="#E4572E" stroke="#17251D" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="360" y="222" width="16" height="28" fill="#F2C49B" stroke="#17251D" stroke-width="5"/>
+  <circle cx="368" cy="204" r="24" fill="#F2C49B" stroke="#17251D" stroke-width="6"/>
+  <path d="M345 196 a24 24 0 0 1 46 0 l-4 5 h-38 Z" fill="#17251D"/>
+  <!-- Caja que recibe -->
+  <rect x="238" y="232" width="116" height="68" rx="9" fill="#D9A05B" stroke="#17251D" stroke-width="7"/>
+  <path d="M238 258 H354 M296 232 V300" stroke="#17251D" stroke-width="5" opacity="0.5"/>
+  <!-- Brazos sobre la caja hasta las manos -->
+  <path d="M352 254 L268 240" stroke="#F2C49B" stroke-width="14" stroke-linecap="round"/>
+  <path d="M384 254 L340 240" stroke="#F2C49B" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="260" cy="238" r="11" fill="#F2C49B" stroke="#17251D" stroke-width="5"/>
+  <circle cx="342" cy="238" r="11" fill="#F2C49B" stroke="#17251D" stroke-width="5"/>
+  <!-- Check de entrega -->
+  <circle cx="150" cy="196" r="34" fill="#0A5C36" stroke="#17251D" stroke-width="6"/>
+  <path d="M132 197 L147 212 L172 182" fill="none" stroke="#FFF6E3" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Suelo -->
+  <path d="M56 336 H424" stroke="#17251D" stroke-width="6" stroke-linecap="round" stroke-dasharray="1 16" opacity="0.6"/>
+</svg>

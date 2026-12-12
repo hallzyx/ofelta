@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OFELTA — Juntos, más barato</title>
+<meta name="description" content="Compras agrupadas para bodegueros peruanos. Varias bodegas se juntan a un pedido mayorista y el precio por caja baja. Si no se llega, tu plata vuelve completa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <p class="wordmark">OFELTA</p>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1>Juntos,<br><span class="accent">más barato.</span></h1>
+        <p class="lead">20 bodegas arman un mismo pedido y el precio por caja baja de <strong>S/52 a S/41</strong>.</p>
+        <button class="cta cta-hero" type="button" data-demo-cta aria-label="Guardar mi plaza (prototipo demo)">Guardar mi plaza</button>
+        <p class="hero-note">Si no se juntan, te devuelven todo.</p>
+      </div>
+      <figure class="hero-art">
+        <img src="assets/hero-ofelta.svg" alt="Bodeguitas que se suman a un puesto de mercado mientras las etiquetas de precio cuelgan cada vez más abajo: S/52, S/46 y S/41" width="1000" height="620">
+      </figure>
+    </div>
+  </div>
+  <div class="toldo" aria-hidden="true"></div>
+</header>
+
+<main>
+
+  <!-- 01 PROBLEMA -->
+  <section class="section" id="problema">
+    <div class="wrap split">
+      <div class="split-copy">
+        <p class="kicker">01 — El problema</p>
+        <h2>Solo, pagas de más.</h2>
+        <p class="body-text">Comprar de a pocos, madrugando al mayorista, es pagar el precio más caro por la misma caja.</p>
+      </div>
+      <div class="tag" aria-hidden="true">
+        <span class="tag-hole"></span>
+        <span class="tag-amount">S/52</span>
+        <span class="tag-label">Comprando sola</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 MECANISMO -->
+  <section class="section" id="como-baja">
+    <div class="wrap">
+      <p class="kicker">02 — Así baja</p>
+      <h2>Se juntan. Baja. Recoges.</h2>
+      <p class="body-text narrow-text">Tres pasos nomás. Y si no se llega, tu plata vuelve sola.</p>
+      <figure class="diagram">
+        <img class="diagram-desktop" src="assets/mecanismo-ofelta.svg" alt="Diagrama de tres pasos: tres bodegas convergen a un pedido común, las etiquetas de precio bajan de S/52 a S/41, y la caja se entrega con un check. Si no se juntan, la plata vuelve." width="1200" height="560" loading="lazy">
+        <img class="diagram-mobile" src="assets/mecanismo-ofelta-mobile.svg" alt="Diagrama vertical de tres pasos: las bodegas convergen a un pedido común, las etiquetas de precio bajan de S/52 a S/41, y la caja se entrega con un check. Si no se juntan, la plata vuelve." width="800" height="1170" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 03 DEMO -->
+  <section class="section section-brand" id="pruebalo">
+    <div class="wrap">
+      <p class="kicker kicker-light">03 — Pruébalo</p>
+      <h2 class="light">Mira cómo baja.</h2>
+      <p class="body-text light narrow-text">Ejemplo con aceite de 1L, caja x12. Toca el botón y mira qué pasa.</p>
+
+      <div class="demo-card">
+        <p class="demo-label">Aceite 1L · Caja x12 · Precio por caja</p>
+        <p class="demo-price-row">
+          <span class="demo-price" id="demoPrice">S/52</span>
+          <span class="demo-was" id="demoWas" hidden>S/52</span>
+        </p>
+        <div class="demo-track" aria-hidden="true">
+          <div class="demo-fill" id="demoFill"></div>
+          <span class="demo-tick" style="left:25%"></span>
+          <span class="demo-tick" style="left:60%"></span>
+        </div>
+        <p class="demo-scale" aria-hidden="true">
+          <span id="scale1" class="reached">5 bodegas · S/52</span>
+          <span id="scale2">12 bodegas · S/46</span>
+          <span id="scale3">20 bodegas · S/41</span>
+        </p>
+        <p class="demo-status" id="demoStatus" aria-live="polite">Entraron 11 bodegas. Faltan 9 para el mejor precio.</p>
+        <button class="cta cta-demo" id="demoButton" type="button">+ Sumar una bodega</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 TU PLATA -->
+  <section class="section" id="tu-plata">
+    <div class="wrap split">
+      <div class="split-copy">
+        <p class="kicker">04 — Tu plata</p>
+        <h2>Si no se juntan, vuelve sola.</h2>
+        <p class="body-text">Tu plata queda guardada en el pedido. Si no llegan a 20 bodegas, <strong>vuelve completa el viernes 18:00</strong>, automática. Sin perseguir a nadie.</p>
+      </div>
+      <figure class="spot">
+        <img src="assets/plata-guardada.svg" alt="Billetes guardados en una caja de mercadería protegida por un escudo con reloj: la plata espera quieta hasta que se junte el pedido" width="480" height="360" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 05 RECOJO -->
+  <section class="section section-alt" id="recojo">
+    <div class="wrap split split-reverse">
+      <figure class="spot">
+        <img src="assets/recojo-ofelta.svg" alt="Una bodeguera recibe su caja de mercadería en el mostrador del puesto, con las dos manos y un check de entrega" width="480" height="360" loading="lazy">
+      </figure>
+      <div class="split-copy">
+        <p class="kicker">05 — El recojo</p>
+        <h2>El lunes, tu caja.</h2>
+        <p class="body-text">La distribuidora deja tu mercadería en el punto de tu asociación. Recoges lo tuyo y pagas solo el precio final, ya bajado.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 DISTRIBUIDORAS -->
+  <section class="section section-brand" id="distribuidoras">
+    <div class="wrap">
+      <p class="kicker kicker-light">06 — Para tu asociación</p>
+      <h2 class="light">Tu camión sale lleno.</h2>
+      <p class="body-text light narrow-text">Pedido juntado y pago asegurado antes de cargar. Una sola entrega por zona, sin fiado.</p>
+      <a class="quiet-link" href="#cierre">Arma un pedido con tu asociación</a>
+    </div>
+  </section>
+
+  <!-- 07 PREGUNTAS -->
+  <section class="section" id="preguntas">
+    <div class="wrap faq-wrap">
+      <p class="kicker">07 — Preguntas</p>
+      <h2>Lo que todos preguntan.</h2>
+      <details>
+        <summary>¿Y si no llegamos?</summary>
+        <p>No se compra nada y tu plata vuelve completa el viernes 18:00, automática.</p>
+      </details>
+      <details>
+        <summary>¿Dónde queda mi plata?</summary>
+        <p>Guardada en tu pedido, a la vista en la app: cuánto pusiste, a qué precio bajaría y qué día vuelve si no se junta.</p>
+      </details>
+      <details>
+        <summary>¿Necesito saber de tecnología?</summary>
+        <p>No. Abres un link y confirmas con tu huella o patrón, lo mismo que para desbloquear tu celular. Todo en soles.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CIERRE -->
+  <section class="section closing" id="cierre">
+    <div class="toldo" aria-hidden="true"></div>
+    <div class="wrap closing-in">
+      <h2 class="closing-title">Mañana baja<br>otra vez.</h2>
+      <button class="cta cta-hero" type="button" data-demo-cta aria-label="Guardar mi plaza (prototipo demo)">Guardar mi plaza</button>
+      <p class="demo-mark">Prototipo demo · Sin plata real</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <span class="footer-brand">OFELTA</span>
+    <span>Compras agrupadas para bodegueros</span>
+    <span class="footer-mono">Demo · Sin plata real</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
